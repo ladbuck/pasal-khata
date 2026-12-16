@@ -133,4 +133,6 @@
     }
   };
   window.addEventListener('load', function () { setTimeout(function () { PK.checkUpdate(false); }, 4000); });
+  var lastChk = Date.now();
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - lastChk > 20 * 60 * 1000) { lastChk = Date.now(); PK.checkUpdate(false); } });
 })();

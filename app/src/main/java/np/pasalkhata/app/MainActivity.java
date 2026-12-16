@@ -206,6 +206,28 @@ public class MainActivity extends Activity {
         }
     }
 
+    static JSONObject latestFromWeb() throws Exception {
+        HttpURLConnection c = (HttpURLConnection) new URL("https://github.com/" + REPO + "/releases/latest").openConnection();
+        c.setInstanceFollowRedirects(false);
+        c.setRequestProperty("User-Agent", "PasalKhata-Android");
+        c.setConnectTimeout(15000);
+        c.setReadTimeout(20000);
+        String loc;
+        try { c.getResponseCode(); loc = c.getHeaderField("Location"); } finally { c.disconnect(); }
+        if (loc == null || !loc.contains("/tag/")) throw new Exception("no tag");
+        String tag = loc.substring(loc.lastIndexOf("/tag/") + 5);
+        String ver = tag.replaceAll("^[vV]", "");
+        JSONObject r = new JSONObject();
+        r.put("tag_name", tag);
+        JSONArray as = new JSONArray();
+        JSONObject a = new JSONObject();
+        a.put("name", "pasal-khata-" + ver + ".apk");
+        a.put("browser_download_url", "https://github.com/" + REPO + "/releases/download/" + tag + "/pasal-khata-" + ver + ".apk");
+        as.put(a);
+        r.put("assets", as);
+        return r;
+    }
+
     static String httpGet(String u) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
         c.setRequestProperty("User-Agent", "PasalKhata-Android");
@@ -415,7 +437,12 @@ public class MainActivity extends Activity {
         public void checkUpdate(final boolean manual) {
             new Thread(() -> {
                 try {
-                    JSONObject r = new JSONObject(httpGet("https://api.github.com/repos/" + REPO + "/releases/latest"));
+                    JSONObject r;
+                    try {
+                        r = new JSONObject(httpGet("https://api.github.com/repos/" + REPO + "/releases/latest"));
+                    } catch (Exception apiErr) {
+                        r = latestFromWeb();
+                    }
                     String tag = r.optString("tag_name", "");
                     String url = null;
                     JSONArray as = r.optJSONArray("assets");
