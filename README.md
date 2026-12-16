@@ -16,7 +16,7 @@ The app checks this repository's latest release a few seconds after it opens, an
 
 1. Change the web app in `app/src/main/assets/www/` (mainly `index.html`).
 2. Commit to `main`. Each push builds a test APK (Actions → the run → Artifacts).
-3. Tag a release: `git tag v1.0.1 && git push origin v1.0.1`.
+3. Publish a release: GitHub → Releases → **Draft a new release** → tag `v1.0.1` (new tag on `main`) → **Publish release** (or push the tag with git).
    GitHub Actions builds the APK and publishes it as release **v1.0.1**; installed apps then offer the update.
 
 Version numbers must go up (1.0.0 → 1.0.1 → 1.1.0 …).
