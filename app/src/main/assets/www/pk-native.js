@@ -63,8 +63,8 @@
   var ne = function () { try { return localStorage.getItem('pk_lang') === 'ne'; } catch (e) { return false; } };
   var T = function (en, np) { return ne() ? np : en; };
   var css = document.createElement('style');
-  css.textContent = '#pkb{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:90;background:#2457e6;color:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);font:600 15px/1.4 "Plus Jakarta Sans","Noto Sans Devanagari",sans-serif;display:flex;flex-wrap:wrap;gap:10px;align-items:center}#pkb b{flex:1 1 160px}#pkb button{border:0;border-radius:12px;height:42px;padding:0 16px;font-weight:700;font-size:14px;font-family:inherit;background:#fff;color:#2457e6}#pkb button.l{background:rgba(255,255,255,.2);color:#fff}#pkb .bar{flex:1 1 100%;height:8px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden}#pkb .bar i{display:block;height:100%;background:#fff;width:0}' +
-    '#pkc{position:fixed;inset:0;z-index:95;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:20px}#pkc div{background:#fff;color:#0f172a;border-radius:22px;padding:20px;max-width:420px;font:500 15px/1.5 "Plus Jakarta Sans","Noto Sans Devanagari",sans-serif}#pkc h3{margin:0 0 8px;font-size:19px}#pkc p{margin:0 0 16px}#pkc button{border:0;border-radius:12px;height:46px;padding:0 18px;font-weight:700;font-size:15px;font-family:inherit;margin:4px 8px 0 0}#pkc .y{background:#dc2626;color:#fff}#pkc .n{background:#eef2f8;color:#0f172a}';
+  css.textContent = '#pkb{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:90;background:var(--acc,#2457e6);color:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);font:600 15px/1.4 "Plus Jakarta Sans","Noto Sans Devanagari",sans-serif;display:flex;flex-wrap:wrap;gap:10px;align-items:center}#pkb b{flex:1 1 160px}#pkb button{border:0;border-radius:12px;height:42px;padding:0 16px;font-weight:700;font-size:14px;font-family:inherit;background:#fff;color:var(--acc,#2457e6)}#pkb button.l{background:rgba(255,255,255,.2);color:#fff}#pkb .bar{flex:1 1 100%;height:8px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden}#pkb .bar i{display:block;height:100%;background:#fff;width:0}' +
+    '#pkc{position:fixed;inset:0;z-index:95;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:20px}#pkc div{background:var(--card,#fff);color:var(--ink,#0f172a);border-radius:22px;padding:20px;max-width:420px;font:500 15px/1.5 "Plus Jakarta Sans","Noto Sans Devanagari",sans-serif}#pkc h3{margin:0 0 8px;font-size:19px}#pkc p{margin:0 0 16px}#pkc button{border:0;border-radius:12px;height:46px;padding:0 18px;font-weight:700;font-size:15px;font-family:inherit;margin:4px 8px 0 0}#pkc .y{background:var(--acc,#2457e6);color:#fff}#pkc .n{background:var(--acc2,#eef2f8);color:var(--ink,#0f172a)}';
   document.head.appendChild(css);
   function banner(html) { var b = document.getElementById('pkb'); if (!b) { b = document.createElement('div'); b.id = 'pkb'; document.body.appendChild(b); } b.innerHTML = html; return b; }
   function closeBanner() { var b = document.getElementById('pkb'); if (b) b.remove(); }
@@ -89,7 +89,8 @@
       var s = document.getElementById('sbg');
       if (s && s.classList.contains('on')) { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); return true; }
       if (location.hash && location.hash !== '#home') { location.hash = 'home'; return true; }
-      return false;
+      ask(T('Exit Pasal Khata?', 'Pasal Khata बन्द गर्ने?'), T('Your data is saved on this phone.', 'तपाईंको डाटा यो फोनमा सुरक्षित छ।'), T('Exit', 'बन्द गर्नुहोस्')).then(function (y) { if (y) { if (A.exit) A.exit(); } });
+      return true;
     },
     copy: function (t) { A.copy(t); },
     checkUpdate: function (manual) { if (manual) toast(T('Checking for updates…', 'अपडेट खोज्दै…')); A.checkUpdate(!!manual); },

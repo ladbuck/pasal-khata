@@ -170,6 +170,12 @@ public class MainActivity extends Activity {
         return bo.toByteArray();
     }
 
+    static int parseCss(String css) {
+        String[] p = css.replaceAll("[^0-9,.]", "").split(",");
+        int r = Math.round(Float.parseFloat(p[0])), g = Math.round(Float.parseFloat(p[1])), b = Math.round(Float.parseFloat(p[2]));
+        return 0xFF000000 | (r << 16) | (g << 8) | b;
+    }
+
     static String mimeFor(String name) {
         String n = name.toLowerCase();
         if (n.endsWith(".png")) return "image/png";
@@ -321,6 +327,29 @@ public class MainActivity extends Activity {
         public synchronized void clearAll() {
             File[] fs = dbDir.listFiles();
             if (fs != null) for (File f : fs) f.delete();
+        }
+
+        @JavascriptInterface
+        public void exit() {
+            ui.post(() -> finish());
+        }
+
+        @JavascriptInterface
+        public void setBars(final String css, final boolean lightBg) {
+            ui.post(() -> {
+                try {
+                    int c = parseCss(css);
+                    getWindow().setStatusBarColor(c);
+                    getWindow().setNavigationBarColor(c);
+                    int f = getWindow().getDecorView().getSystemUiVisibility();
+                    f = lightBg ? (f | android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR) : (f & ~android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+                    if (Build.VERSION.SDK_INT >= 26)
+                        f = lightBg ? (f | android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR) : (f & ~android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+                    getWindow().getDecorView().setSystemUiVisibility(f);
+                    web.setBackgroundColor(c);
+                } catch (Exception ignored) {
+                }
+            });
         }
 
         @JavascriptInterface

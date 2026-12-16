@@ -20,6 +20,8 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .wrap{max-width:860px;margin:0 auto;padding:0 18px}
 svg{flex:none}
 body.busy .btn.p{opacity:.55;pointer-events:none}
+[data-acc=crimson]{--acc:#c8102e;--acc2:light-dark(#fdeaec,#3d1419)}[data-acc=green]{--acc:#15803d;--acc2:light-dark(#e6f6ec,#132f1f)}[data-acc=orange]{--acc:#ea580c;--acc2:light-dark(#fff0e6,#3a2312)}[data-acc=teal]{--acc:#0f766e;--acc2:light-dark(#e0f5f2,#102e2c)}[data-acc=slate]{--acc:#334155;--acc2:light-dark(#eef1f5,#222b38)}
+:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -35,7 +37,7 @@ body.busy .btn.p{opacity:.55;pointer-events:none}
 #sync.ok{background:#16a34a}#sync.bad{background:#dc2626}
 #note p{background:var(--redbg);color:var(--red);border-radius:14px;padding:12px 14px;font-weight:600;font-size:14px;margin:4px 0 10px}
 </style>
-<div class="top"><div class="wrap"><h1 id="ttl">Pasal Khata<small id="sub"></small></h1><button class="chip" id="langBtn" aria-label="Language"><span id="sync"></span><span id="langTx">नेपाली</span></button></div></div>
+<div class="top"><div class="wrap"><h1 id="ttl">Pasal Khata<small id="sub"></small></h1><button class="chip" data-act="themes" aria-label="Theme" style="width:40px;padding:0;justify-content:center"><span style="width:18px;height:18px;border-radius:50%;background:var(--acc);box-shadow:inset 0 0 0 3px var(--card),0 0 0 1.5px var(--acc)"></span></button><button class="chip" id="langBtn" aria-label="Language"><span id="sync"></span><span id="langTx">नेपाली</span></button></div></div>
 <div class="wrap" id="note" hidden></div>
 
 <style>
@@ -245,7 +247,7 @@ save:['Save','सेभ गर्नुहोस्'],cancel:['Cancel','रद�
 qty:['Qty','संख्या'],price:['Price','मूल्य'],sellPrice:['Selling price','बिक्री मूल्य'],buyPrice:['Cost price (per unit)','खरिद मूल्य (प्रति एकाइ)'],inStock:['in stock','बाँकी'],stockQ:['Stock','मौज्दात'],lowAt:['Warn when below','यो भन्दा कम भए'],
 name:['Name','नाम'],category:['Category','प्रकार'],unit:['Base unit','आधार एकाइ'],editProduct:['Edit product','सामान सच्याउनुहोस्'],
 packs:['Other selling options','अन्य बिक्री विकल्प'],packHelp:['e.g. Pair = 2 pcs for Rs 45, Carat = 30 pcs for Rs 560, Box = 20 for Rs 320','जस्तै जोडी = २ वटा रु ४५, क्यारेट = ३० वटा रु ५६०'],packName:['Name','नाम'],pcs:['Pieces','वटा'],addPack:['+ Add option','+ विकल्प थप्नुहोस्'],choose:['Choose','छान्नुहोस्'],add:['+ Add','+ थप'],pickPack:['How much?','कति?'],
-countDone:['Done','सकियो'],appT:['App','एप'],restoreT:['Restore from backup file','ब्याकअप फाइलबाट फर्काउनुहोस्'],restoreH:['Use the .json backup to move data to this phone','.json ब्याकअपबाट डाटा यो फोनमा ल्याउनुहोस्'],updT:['Check for updates','अपडेट जाँच्नुहोस्'],verT:['Version','संस्करण'],via:['Paid via','भुक्तानी माध्यम'],whoPaid:['Who paid','कसले तिर्‍यो'],m_cash:['Cash','नगद'],m_wallet:['Wallet','वालेट'],m_bank:['Bank','बैंक'],walletHint:['eSewa / Khalti','eSewa / Khalti'],money:['Your money','तपाईंको पैसा'],moveT:['Move money','पैसा सार्नुहोस्'],fromAc:['From','बाट'],toAc:['To','मा'],k_xfer:['Money moved','पैसा सारियो'],totalMoney:['Total money','जम्मा पैसा'],addFamOne:['Add family member','परिवारको सदस्य थप्नुहोस्'],change:['Change','बदल्नुहोस्'],countHelp:['Type the count and prices. Each box saves itself.','गन्ती र मूल्य लेख्नुहोस्। आफैं सेभ हुन्छ।'],
+countDone:['Done','सकियो'],k_lend:['Cash given','नगद दिइयो'],lendT:['Give cash','नगद दिनुहोस्'],lendFrom:['Given from','कहाँबाट दियो'],backNow:['Paid back now?','अहिले नै फिर्ता गर्‍यो?'],bNo:['Not yet (udharo)','अहिले होइन (उधारो)'],bFull:['Yes, all','हो, सबै'],bPart:['Part','केही'],backAmt:['Paid back (Rs)','फिर्ता गरेको (रु)'],backVia:['Paid back via','फिर्ता माध्यम'],feeT:['Service charge (optional)','सेवा शुल्क (ऐच्छिक)'],lendHelp:['When someone takes cash from the shop, or you pay someone on their behalf.','कसैले पसलबाट नगद लिँदा, वा उसको तर्फबाट तिर्दा।'],needCustLend:['Choose a customer — not all was paid back','ग्राहक छान्नुहोस् — सबै फिर्ता भएन'],lendSum:['Cash given to customers','ग्राहकलाई दिएको नगद'],feeSum:['Service charges earned','सेवा शुल्क आम्दानी'],theme:['Theme','थिम'],modeT:['Light or dark','उज्यालो वा अँध्यारो'],mSys:['Phone setting','फोन अनुसार'],mLight:['Light','उज्यालो'],mDark:['Dark','अँध्यारो'],colourT:['Colour','रङ'],exitQ:['Exit Pasal Khata?','Pasal Khata बन्द गर्ने?'],exitY:['Exit','बन्द गर्नुहोस्'],appT:['App','एप'],restoreT:['Restore from backup file','ब्याकअप फाइलबाट फर्काउनुहोस्'],restoreH:['Use the .json backup to move data to this phone','.json ब्याकअपबाट डाटा यो फोनमा ल्याउनुहोस्'],updT:['Check for updates','अपडेट जाँच्नुहोस्'],verT:['Version','संस्करण'],via:['Paid via','भुक्तानी माध्यम'],whoPaid:['Who paid','कसले तिर्‍यो'],m_cash:['Cash','नगद'],m_wallet:['Wallet','वालेट'],m_bank:['Bank','बैंक'],walletHint:['eSewa / Khalti','eSewa / Khalti'],money:['Your money','तपाईंको पैसा'],moveT:['Move money','पैसा सार्नुहोस्'],fromAc:['From','बाट'],toAc:['To','मा'],k_xfer:['Money moved','पैसा सारियो'],totalMoney:['Total money','जम्मा पैसा'],addFamOne:['Add family member','परिवारको सदस्य थप्नुहोस्'],change:['Change','बदल्नुहोस्'],countHelp:['Type the count and prices. Each box saves itself.','गन्ती र मूल्य लेख्नुहोस्। आफैं सेभ हुन्छ।'],
 stockValue:['Stock value','मौज्दात मूल्य'],products:['products','सामान'],
 phone:['Phone','फोन'],address:['Address','ठेगाना'],due:['due','बाँकी'],oldDue:['Old due','पुरानो बाँकी'],amount:['Amount (Rs)','रकम (रु)'],note:['Note (optional)','टिप्पणी (ऐच्छिक)'],
 family:['Family members','परिवारका सदस्य'],famHelp:['Family members can take goods on this same account.','परिवारका सदस्यले यही खातामा सामान लिन सक्छन्।'],addFam:['Add','थप'],takenBy:['Taken by','लिने व्यक्ति'],self:['Self','आफैं'],familyOf:['family of','को परिवार'],
@@ -368,7 +370,7 @@ const vlist=()=>[...V.entries()].map(([id,v])=>({id,...v,b:bal(v)}));
 const isLow=p=>num(p.lo)>0&&num(p.q)<=num(p.lo);
 const packsOf=p=>[{l:p.u||'pcs',x:1,r:num(p.s)},...(Array.isArray(p.packs)?p.packs.filter(k=>k&&num(k.x)>0):[]).map(k=>({l:k.l,x:num(k.x),r:num(k.r)}))];
 function chg(p){const h=Array.isArray(p.ph)?p.ph:[];for(let i=h.length-1;i>=0;i--){const x=h[i];if(x&&x.ps!==undefined&&num(x.ps)!==num(x.s)&&daysBetween(x.d,today())<=14)return x}return null}
-function acctBal(m){let b=0;for(const e of entries()){if(e.k==='xfer'){if(e.from===m)b-=num(e.a);if(e.to===m)b+=num(e.a);continue}if((e.m||'cash')!==m)continue;if(e.k==='sale')b+=num(e.paid);else if(e.k==='pay')b+=num(e.a);else if(e.k==='buy')b-=num(e.paid);else if(e.k==='vpay'||e.k==='exp')b-=num(e.a);else if(e.k==='cash')b+=(e.dir==='out'?-1:1)*num(e.a)}return r2(b)}
+function acctBal(m){let b=0;for(const e of entries()){if(e.k==='xfer'){if(e.from===m)b-=num(e.a);if(e.to===m)b+=num(e.a);continue}if((e.m||'cash')!==m)continue;if(e.k==='sale')b+=num(e.paid);else if(e.k==='pay')b+=num(e.a);else if(e.k==='buy')b-=num(e.paid);else if(e.k==='vpay'||e.k==='exp')b-=num(e.a);else if(e.k==='cash')b+=(e.dir==='out'?-1:1)*num(e.a);else if(e.k==='lend')b-=num(e.a)}for(const e of entries())if(e.k==='lend'&&num(e.back)>0&&(e.bm||'cash')===m)b+=num(e.back);return r2(b)}
 const cashBal=()=>acctBal('cash');const MS=['cash','wallet','bank'];
 const mpick=(id,sel,lbl)=>`<label>${lbl||t('via')}</label><div class="pick" id="${id}" style="grid-template-columns:repeat(3,minmax(0,1fr))">${MS.map(m=>`<button data-pm="${m}" class="${m===(sel||'cash')?'on':''}">${t('m_'+m)}${m==='wallet'?`<small>${t('walletHint')}</small>`:''}</button>`).join('')}</div>`;
 const getM=(id='pm')=>($('#'+id+' .on')||{}).dataset?.pm||'cash';
@@ -380,6 +382,15 @@ const units=i=>(num(i.x)||1)*num(i.q);
 const iname=i=>i.n+(i.pl&&num(i.x)>1?' ('+i.pl+')':'');
 
 /* ================= nav ================= */
+const ACC={blue:'#2457e6',crimson:'#c8102e',green:'#15803d',orange:'#ea580c',teal:'#0f766e',slate:'#334155'};
+let TH={m:'sys',a:'blue'};try{TH={...TH,...JSON.parse(localStorage.getItem('pk_theme')||'{}')}}catch(e){}
+function applyTheme(){const r=document.documentElement;if(TH.m==='sys')delete r.dataset.mode;else r.dataset.mode=TH.m;if(TH.a==='blue')delete r.dataset.acc;else r.dataset.acc=TH.a;
+  try{if(window.AndroidPK&&AndroidPK.setBars){const bg=getComputedStyle(document.body).backgroundColor;const m=bg.match(/\d+/g)||[244,246,250];const lum=(+m[0]*299+ +m[1]*587+ +m[2]*114)/1000;AndroidPK.setBars(bg,lum>140)}}catch(e){}}
+function setTheme(m,a){if(m)TH.m=m;if(a)TH.a=a;try{localStorage.setItem('pk_theme',JSON.stringify(TH))}catch(e){}applyTheme()}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(TH.m==='sys')applyTheme()})}catch(e){}
+function themeForm(){openSheet(t('theme'),`<label style="margin-top:0">${t('modeT')}</label><div class="pick" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[['sys','mSys'],['light','mLight'],['dark','mDark']].map(([k,l])=>`<button data-thm="${k}" class="${TH.m===k?'on':''}">${t(l)}</button>`).join('')}</div>
+  <label>${t('colourT')}</label><div class="pick" style="grid-template-columns:repeat(3,minmax(0,1fr))">${Object.entries(ACC).map(([k,c])=>`<button data-tac="${k}" class="${TH.a===k?'on':''}" style="display:flex;align-items:center;justify-content:center;gap:8px"><span style="width:22px;height:22px;border-radius:50%;background:${c}"></span>${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div>
+  <div class="btns"><button class="btn p w" data-close>${t('done')}</button></div>`)}
 const SUB={home:'subHome',sell:'subSell',stock:'subStock',credit:'subCredit',book:'subBook'};
 function drawNav(){
   const nb=v=>`<button data-go="${v}" class="${v===view?'on':''}" aria-label="${t(v)}">${I[v]}${t(v)}</button>`;
@@ -398,7 +409,7 @@ function render(){
 
 /* ================= stats ================= */
 function stats(from,to){
-  const r={sales:0,cashSales:0,credit:0,coll:0,buy:0,buyPaid:0,vpay:0,exp:0,cin:0,cout:0,gross:0,cost:0,noCost:0,bills:0};
+  const r={sales:0,cashSales:0,credit:0,coll:0,buy:0,buyPaid:0,vpay:0,exp:0,cin:0,cout:0,gross:0,cost:0,noCost:0,bills:0,lend:0,lback:0,fee:0};
   for(const e of entries()){if(e.d<from||e.d>to)continue;
     if(e.k==='sale'){r.bills++;r.sales+=num(e.tot);r.cashSales+=num(e.paid);r.credit+=Math.max(0,num(e.tot)-num(e.paid));
       for(const i of e.items||[]){if(num(i.b)>0){r.gross+=num(i.r)*num(i.q)-itemCost(i);r.cost+=itemCost(i)}else r.noCost++}}
@@ -406,23 +417,25 @@ function stats(from,to){
     else if(e.k==='buy'){r.buy+=num(e.tot);r.buyPaid+=num(e.paid)}
     else if(e.k==='vpay')r.vpay+=num(e.a);
     else if(e.k==='exp')r.exp+=num(e.a);
-    else if(e.k==='cash'){if(e.dir==='out')r.cout+=num(e.a);else r.cin+=num(e.a)}}
-  r.in=r.cashSales+r.coll+r.cin;r.out=r.buyPaid+r.vpay+r.exp+r.cout;return r;
+    else if(e.k==='cash'){if(e.dir==='out')r.cout+=num(e.a);else r.cin+=num(e.a)}
+    else if(e.k==='lend'){r.lend+=num(e.a);r.lback+=num(e.back);r.fee+=num(e.fee)}}
+  r.in=r.cashSales+r.coll+r.cin+r.lback;r.out=r.buyPaid+r.vpay+r.exp+r.cout+r.lend;return r;
 }
 
 /* ================= home ================= */
-const KI={xfer:['cash','a'],sale:['sell',''],pay:['pay','g'],buy:['buy','r'],exp:['exp','r'],vpay:['payout','r'],cash:['cash','a']};
+const KI={lend:['payout','r'],xfer:['cash','a'],sale:['sell',''],pay:['pay','g'],buy:['buy','r'],exp:['exp','r'],vpay:['payout','r'],cash:['cash','a']};
 function eLine(e,delBtn){
-  let title=t('k_'+e.k),sub='',amt=e.k==='sale'||e.k==='buy'?e.tot:e.a,neg=['buy','exp','vpay'].includes(e.k)||(e.k==='cash'&&e.dir==='out');
+  let title=t('k_'+e.k),sub='',amt=e.k==='sale'||e.k==='buy'?e.tot:e.a,neg=['buy','exp','vpay','lend'].includes(e.k)||(e.k==='cash'&&e.dir==='out');
   if(e.k==='sale'){sub=(e.items||[]).map(i=>i.q+'× '+iname(i)).join(', ');if(e.cn)title+=' · '+e.cn+(e.by?' ('+e.by+')':'')}
   if(e.k==='buy')sub=(e.party?e.party+' · ':'')+(e.items||[]).map(i=>i.q+'× '+iname(i)).join(', ');
   if(e.k==='pay'){title=(e.cn||title)+(e.by?' ('+e.by+')':'');sub=t('k_pay')+(e.note?' · '+e.note:'')}
   if(e.k==='vpay'){title=e.party||title;sub=t('k_vpay')+(e.note?' · '+e.note:'')}
   if(e.k==='exp'){title=e.cat||title;sub=t('k_exp')+(e.note?' · '+e.note:'')}
   if(e.k==='cash'){title=e.cat||title;sub=t(e.dir==='out'?'cashOutT':'cashInT')+(e.note?' · '+e.note:'')}
+  if(e.k==='lend'){title+=' · '+(e.cn||t('c_walk'))+(e.by?' ('+e.by+')':'');sub=t('lendFrom')+': '+t('m_'+(e.m||'cash'))+(num(e.back)>0?' · '+t('backAmt').replace(' (Rs)','').replace(' (रु)','')+' '+rs2(e.back)+' ('+t('m_'+(e.bm||'cash'))+')':'')+(num(e.fee)>0?' · fee '+rs2(e.fee):'')+(e.note?' · '+e.note:'')}
   if(e.k==='xfer'){sub=t('m_'+e.from)+' → '+t('m_'+e.to)+(e.note?' · '+e.note:'')}
-  if(e.k!=='xfer'&&e.k!=='cash')sub=mTag(e)+sub;else if(e.k==='cash')sub=mTag(e)+sub;
-  const tag=e.k==='sale'?(()=>{const ty=billType(e);return ty==='cash'?`<small>${hm(e.ts)}</small>`:`<small class="red">${t('due')} ${rs2(num(e.tot)-num(e.paid))}</small>`})():`<small>${hm(e.ts)}</small>`;
+  if(e.k!=='xfer'&&e.k!=='cash'&&e.k!=='lend')sub=mTag(e)+sub;else if(e.k==='cash')sub=mTag(e)+sub;
+  const ldue=e.k==='lend'?num(e.a)+num(e.fee)-num(e.back):0;const tag=e.k==='lend'&&ldue>0?`<small class="red">${t('due')} ${rs2(ldue)}</small>`:e.k==='sale'?(()=>{const ty=billType(e);return ty==='cash'?`<small>${hm(e.ts)}</small>`:`<small class="red">${t('due')} ${rs2(num(e.tot)-num(e.paid))}</small>`})():`<small>${hm(e.ts)}</small>`;
   const [ic,cl]=KI[e.k]||KI.sale;
   return `<div class="row"><span class="ic sm ${cl}">${I[ic]}</span><div class="t"><b>${esc(title)}</b><small>${esc(sub)}</small></div><div class="amt ${neg?'red':e.k==='pay'||e.k==='cash'?'grn':''}">${neg?'−':e.k==='pay'||e.k==='cash'?'+':''}${rs2(amt)}${tag}</div>${delBtn?`<button class="del" data-del="${esc(e.id)}" data-day="${esc(e.d)}" aria-label="${t('del')}">${I.trash}</button>`:''}</div>`;
 }
@@ -431,7 +444,7 @@ function rHome(){
   const low=plist().filter(isLow);
   const tod=entries().filter(e=>e.d===d);
   const dues=clist().filter(c=>c.b>0),vd=vlist().filter(v=>v.b>0),op=[...O.values()].filter(o=>o.st==='open');
-  const qa=[['sale','sell','newSale',''],['pay','pay','recvPay','g'],['buy','buy','purchase',''],['exp','exp','expense','r'],['cashio','cash','cashIO','a'],['newpo','po','newPO',''],['newc','user','addCust1',''],['newp','plus','addProd1',''],['countgo','count','countMode',''],['salesgo','list','salesReg',''],['repgo','chart','reports',''],['vendgo','truck','suppliers','']];
+  const qa=[['sale','sell','newSale',''],['pay','pay','recvPay','g'],['buy','buy','purchase',''],['exp','exp','expense','r'],['cashio','cash','cashIO','a'],['newpo','po','newPO',''],['newc','user','addCust1',''],['newp','plus','addProd1',''],['countgo','count','countMode',''],['salesgo','list','salesReg',''],['repgo','chart','reports',''],['lend','payout','lendT','r']];
   $('#v-home').innerHTML=`<div class="hero"><div class="l">${t('todaySales')}</div><div class="n">${rs(s.sales)}</div>
   <div class="s"><div><b>${rs(s.in)}</b><span>${t('cashIn')}</span></div><div><b>${rs(s.credit)}</b><span>${t('creditGiven')}</span></div><button data-act="cashio"><b>${rs(cashBal())}</b><span>${t('drawer')} ›</span></button></div></div>
   <h2>${t('quick')}</h2><div class="qa">${qa.map(([a,ic,lb,cl])=>`<button data-act="${a}"><span class="ic ${cl}">${I[ic]}</span>${t(lb)}</button>`).join('')}</div>
@@ -635,6 +648,28 @@ function vpayForm(vid){ck.vid=vid||'';
 async function doVPay(){const vid=ck.vid,a=num($('#pa').value);if(!vid){$('#cmsg').textContent=t('needVendor');return}if(a<=0)return;const note=$('#pn').value.trim(),d=edate();
   const ok=await guard(async()=>{const e={id:uid(),ts:tsFor(d),k:'vpay',m:getM(),a,vid,party:(V.get(vid)||{}).n||'',note};await addEntry(d,e);await led('vendors',vid,{id:e.id,d,ts:e.ts,t:'pay',a,m:e.m,note})});
   if(ok){toast(t('saved')+' ✓');openVend(vid)}}
+let lb='no';
+function lendForm(cid){ck.cust=cid||'';ck.by='';ck.byL='takenBy';lb='no';
+  openSheet(t('lendT'),`<p class="help" style="margin-top:0">${t('lendHelp')}</p><label for="la">${t('amount')}</label><input class="in" id="la" inputmode="decimal" style="font-size:22px;font-weight:800">
+  ${mpick('pm','cash',t('lendFrom'))}
+  <label>${t('backNow')}</label><div class="pick" id="lbk" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button data-lb="no" class="on">${t('bNo')}</button><button data-lb="full">${t('bFull')}</button><button data-lb="part">${t('bPart')}</button></div>
+  <div id="lbbox" hidden><div id="lbamt" hidden><label for="lba">${t('backAmt')}</label><input class="in" id="lba" inputmode="decimal"></div>${mpick('pmb','wallet',t('backVia'))}</div>
+  <label for="lf">${t('feeT')}</label><input class="in" id="lf" inputmode="decimal" placeholder="0">
+  <div class="duebox" id="ldue"><span>${t('balDue')}</span><b id="lduev">Rs 0</b></div>
+  <label>${t('customer')}</label>${pickerHTML('c')}
+  <label for="edate">${t('date')}</label><input class="in" type="date" id="edate" value="${today()}" max="${today()}"><label for="ln">${t('note')}</label><input class="in" id="ln">
+  <p id="cmsg" class="red" style="font-weight:700"></p><div class="btns"><button class="btn p w" data-act="dolend">${I.payout} ${t('save')}</button></div>`);drawPicker('c');lendCalc()}
+function lendVals(){const a=num($('#la').value),fee=Math.max(0,num($('#lf').value));const back=lb==='no'?0:lb==='full'?a+fee:Math.min(a+fee,Math.max(0,num($('#lba').value)));return{a,fee,back,due:r2(a+fee-back)}}
+function lendCalc(){const v=lendVals();$('#lbbox').hidden=lb==='no';$('#lbamt').hidden=lb!=='part';document.querySelectorAll('#lbk button').forEach(b=>b.classList.toggle('on',b.dataset.lb===lb));$('#lduev').textContent=rs2(v.due);$('#ldue').style.display=v.due>0?'flex':'none'}
+async function doLend(){const v=lendVals();if(v.a<=0)return;const hasNew=$('#nn-c')&&$('#nn-c').value.trim();
+  if(v.due>0&&!ck.cust&&!hasNew){$('#cmsg').textContent=t('needCustLend');return}
+  const m=getM('pm'),bm=getM('pmb'),note=$('#ln').value.trim(),d=edate();
+  const ok=await guard(async()=>{if(!ck.cust&&hasNew)ck.cust=await resolveInline('c');const cid=ck.cust||'';
+    const e={id:uid(),ts:tsFor(d),k:'lend',a:v.a,m,fee:v.fee,back:v.back,bm:v.back>0?bm:'',cust:cid,cn:cid?(C.get(cid)||{}).n||'':'',by:ck.by||'',note};
+    await addEntry(d,e);
+    if(cid)await led('customers',cid,{id:e.id,d,ts:e.ts,t:'lend',a:v.due,by:ck.by||'',note:t('k_lend')+' '+rs2(v.a)+(v.fee?' + fee '+rs2(v.fee):'')+(v.back?' − '+rs2(v.back)+' ('+t('m_'+bm)+')':'')+(note?' · '+note:'')});
+  });
+  if(ok){toast(t('saved')+' ✓');if(ck.cust)openCust(ck.cust);else{closeSheet();render()}}}
 function expForm(){const ty=t('expTypes').split(',');
   openSheet(t('expense'),`<label for="ea">${t('amount')}</label><input class="in" id="ea" inputmode="decimal" style="font-size:22px;font-weight:800"><label>${t('type')}</label><div class="pick" id="etp">${ty.map((x,i)=>`<button data-et="${esc(x)}" class="${i===0?'on':''}">${esc(x)}</button>`).join('')}</div>${mpick('pm')}<label for="edate">${t('date')}</label><input class="in" type="date" id="edate" value="${today()}" max="${today()}"><label for="en">${t('note')}</label><input class="in" id="en"><div class="btns"><button class="btn p w" data-act="doexp">${t('save')}</button></div>`)}
 async function doExp(){const a=num($('#ea').value);if(a<=0)return;const cat=($('#etp .on')||{}).dataset?.et||'',d=edate();const ok=await guard(()=>addEntry(d,{id:uid(),ts:tsFor(d),k:'exp',m:getM(),a,cat,note:$('#en').value.trim()}));if(ok){closeSheet();toast(t('saved')+' ✓');render()}}
@@ -700,7 +735,7 @@ function rCredit(){
   if(sec.dataset.sh!==String(L)+ui.ctab){sec.dataset.sh=String(L)+ui.ctab;
     sec.innerHTML=`<div class="seg"><button data-ctab="c" class="${isC?'on':''}">${t('customersT')}</button><button data-ctab="v" class="${!isC?'on':''}">${t('suppliersT')}</button></div>
     <div class="hero" style="background:var(--ink);color:var(--bg);box-shadow:var(--sh)"><div class="l">${t(isC?'toCollect':'toPay')}</div><div class="n" id="ctotal" style="margin-bottom:6px"></div><div class="l" id="ccount"></div></div>
-    <div class="abar">${isC?`<button class="btn p" data-act="pay">${I.pay}${t('recvPay')}</button><button class="btn" data-act="newc">${I.user}${t('addCust1')}</button>`:`<button class="btn p" data-act="vpay">${I.payout}${t('payVendor')}</button><button class="btn" data-act="newv">${I.truck}${t('newVendor')}</button>`}</div>
+    <div class="abar">${isC?`<button class="btn p" data-act="pay">${I.pay}${t('recvPay')}</button><button class="btn" data-act="lend">${I.payout}${t('lendT')}</button><button class="btn" data-act="newc">${I.user}${t('addCust1')}</button>`:`<button class="btn p" data-act="vpay">${I.payout}${t('payVendor')}</button><button class="btn" data-act="newv">${I.truck}${t('newVendor')}</button>`}</div>
     <div class="sticky"><div class="srch">${I.search}<input id="cq" type="search" placeholder="${t('searchC')}" value="${esc(ui.cq)}" aria-label="${t('searchC')}"></div></div>
     <div class="card" id="clist"></div>${isC?`<div class="btns"><button class="btn" data-act="copydues">${I.copy}${t('copyDues')}</button><button class="btn" data-act="agego">${I.chart}${t('r_age')}</button></div>`:''}`;
     $('#cq').addEventListener('input',e=>{ui.cq=e.target.value;clistR()});
@@ -716,11 +751,11 @@ function statement(c,isV){const b=bal(c);const lines=ledger(c).slice(-15).map(x=
   return `*${S.name||'Pasal Khata'}*${S.phone?' · '+S.phone:''}\n${t('stHead')} — ${c.n}\n${nice(today())}\n\n${lines.join('\n')}\n\n*${t('stDue')}: ${rs2(b)}*${isV?'':'\n'+t('stThanks')}`}
 function stTables(c,isV){return [{t:'',h:[t('c_date'),t('c_type'),t('c_items'),t('c_total')],n:[3],w:[2],r:ledger(c).map(x=>[short(x.d),t('k_'+(x.t==='pay'?(isV?'vpay':'pay'):x.t))+(x.by?' ('+x.by+')':''),x.note||'',(x.t==='pay'?'−':'+')+nf(x.a)]),f:['','','',t('stDue')+': '+rs2(bal(c))]}]}
 function partyHead(c){return `<span style="display:flex;align-items:center;gap:12px"><span class="av">${esc(ini(c.n))}</span><span>${esc(c.n)}<small style="display:block;font-size:13px;color:var(--mut);font-weight:600">${esc(c.ph||'')}${c.addr?' · '+esc(c.addr):''}</small></span></span>`}
-function histHTML(c,isV){const L2=ledger(c).reverse();return `<div class="card">${L2.length?L2.map(x=>`<div class="row"><span class="ic sm ${x.t==='pay'?'g':'r'}">${x.t==='pay'?I[isV?'payout':'pay']:I[isV?'buy':'sell']}</span><div class="t"><b>${t('k_'+(x.t==='pay'?(isV?'vpay':'pay'):x.t))}${x.by?' · '+esc(x.by):''}</b><small>${nice(x.d)}${x.m&&x.m!=='cash'?' · '+t('m_'+x.m):''}${x.note?' · '+esc(x.note):''}</small></div><span class="amt ${x.t==='pay'?'grn':'red'}">${x.t==='pay'?'−':'+'}${rs2(x.a)}</span></div>`).join(''):`<div class="empty">${t('nothing')}</div>`}</div>`}
+function histHTML(c,isV){const L2=ledger(c).reverse();return `<div class="card">${L2.length?L2.map(x=>`<div class="row"><span class="ic sm ${x.t==='pay'?'g':'r'}">${x.t==='pay'?I[isV?'payout':'pay']:x.t==='lend'?I.payout:I[isV?'buy':'sell']}</span><div class="t"><b>${t('k_'+(x.t==='pay'?(isV?'vpay':'pay'):x.t))}${x.by?' · '+esc(x.by):''}</b><small>${nice(x.d)}${x.m&&x.m!=='cash'?' · '+t('m_'+x.m):''}${x.note?' · '+esc(x.note):''}</small></div><span class="amt ${x.t==='pay'?'grn':'red'}">${x.t==='pay'?'−':'+'}${rs2(x.a)}</span></div>`).join(''):`<div class="empty">${t('nothing')}</div>`}</div>`}
 function openCust(id,keep){const c=C.get(id);if(!c)return;const b=bal(c);const wn=waNum(c.ph);const msg=statement(c);
   openSheet(partyHead(c),`<div class="tot" style="margin-top:0"><span>${t('balance')}</span><b class="${b>0?'red':''}">${rs2(b)}</b></div>
   ${Array.isArray(c.fam)&&c.fam.length?`<p class="help">${t('family')}: <b>${esc(c.fam.join(', '))}</b></p>`:''}
-  <div class="btns" style="margin-top:12px"><button class="btn p" data-act="paycust" data-id="${esc(id)}">${I.pay}${t('receive')}</button><button class="btn" data-act="olddue" data-id="${esc(id)}">${I.plus}${t('oldDue')}</button></div>
+  <div class="btns" style="margin-top:12px"><button class="btn p" data-act="paycust" data-id="${esc(id)}">${I.pay}${t('receive')}</button><button class="btn" data-act="lendc" data-id="${esc(id)}">${I.payout}${t('lendT')}</button><button class="btn" data-act="olddue" data-id="${esc(id)}">${I.plus}${t('oldDue')}</button></div>
   <h2>${t('share')}</h2><div class="btns" style="margin-top:0">${wn?`<a class="btn wa" href="https://wa.me/${wn}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${I.wa}WhatsApp</a>`:`<p class="help" style="flex:1 1 100%;margin:0">${t('noPhone')}</p>`}<button class="btn" data-act="copyst" data-id="${esc(id)}">${I.copy}${t('copy')}</button><button class="btn" data-act="stimg" data-id="${esc(id)}">${I.img}${t('image')}</button><button class="btn" data-act="stpdf" data-id="${esc(id)}">${I.dl}PDF</button></div>
   <h2>${t('history')}</h2>${histHTML(c)}
   <div class="btns"><button class="btn" data-act="editc" data-id="${esc(id)}">${t('edit')}</button></div>`,{live:'c:'+id,keep});}
@@ -814,7 +849,7 @@ function tSlow(){const ls=lastSold(),td=today();const A=plist().filter(p=>num(p.
 function tPrice(){const r=[];for(const p of plist())for(const h of (Array.isArray(p.ph)?p.ph:[]))if(h.d>=ui.rf&&h.d<=ui.rt)r.push([h.d,p.n,nf(h.ps),nf(h.s),nf(h.pb),nf(h.b),num(h.s)>num(h.ps)?'red':num(h.s)<num(h.ps)?'grn':'']);
   r.sort((a,b)=>b[0].localeCompare(a[0]));return{t:t('r_price'),h:[t('c_date'),t('c_item'),t('c_old'),t('c_new'),t('c_oc'),t('c_nc')],n:[2,3,4,5],w:[1],r:r.map(x=>{const row=[short(x[0]),x[1],x[2],x[3],x[4],x[5]];row.rc={3:x[6]};return row})}}
 function repTables(){const s=stats(ui.rf,ui.rt);
-  if(ui.rp==='sum')return[{t:t('r_sum'),h:['',t('c_total')],n:[1],r:[[t('sales'),nf(s.sales)],[t('cashSales'),nf(s.cashSales)],[t('creditSales'),nf(s.credit)],[t('collected'),nf(s.coll)],[t('c_cost'),nf(s.cost)],[t('gross'),nf(s.gross)],[t('expenses'),nf(s.exp)],[t('net'),nf(s.gross-s.exp)],[t('purchases'),nf(s.buy)],[t('k_vpay'),nf(s.vpay)],[t('cashIn'),nf(s.in)],...MS.map(m=>[(m==='cash'?t('drawer'):t('m_'+m))+' ('+t('today').toLowerCase()+')',nf(acctBal(m))]),...MS.map(m=>[t('cashIn')+' · '+t('m_'+m),nf(sum(inRange().filter(e=>(e.m||'cash')===m),e=>e.k==='sale'?e.paid:e.k==='pay'?e.a:0))]),[t('toCollect'),nf(sum(clist(),c=>Math.max(0,c.b)))],[t('toPay'),nf(sum(vlist(),c=>Math.max(0,c.b)))]]},tItems(inRange().filter(e=>e.k==='sale'))];
+  if(ui.rp==='sum')return[{t:t('r_sum'),h:['',t('c_total')],n:[1],r:[[t('sales'),nf(s.sales)],[t('cashSales'),nf(s.cashSales)],[t('creditSales'),nf(s.credit)],[t('collected'),nf(s.coll)],[t('c_cost'),nf(s.cost)],[t('gross'),nf(s.gross)],[t('expenses'),nf(s.exp)],[t('net'),nf(s.gross-s.exp+s.fee)],[t('purchases'),nf(s.buy)],[t('k_vpay'),nf(s.vpay)],[t('lendSum'),nf(s.lend)],[t('feeSum'),nf(s.fee)],[t('cashIn'),nf(s.in)],...MS.map(m=>[(m==='cash'?t('drawer'):t('m_'+m))+' ('+t('today').toLowerCase()+')',nf(acctBal(m))]),...MS.map(m=>[t('cashIn')+' · '+t('m_'+m),nf(sum(inRange().filter(e=>(e.m||'cash')===m),e=>e.k==='sale'?e.paid:e.k==='pay'?e.a:0))]),[t('toCollect'),nf(sum(clist(),c=>Math.max(0,c.b)))],[t('toPay'),nf(sum(vlist(),c=>Math.max(0,c.b)))]]},tItems(inRange().filter(e=>e.k==='sale'))];
   if(ui.rp==='prod')return[tItems(inRange().filter(e=>e.k==='sale'))];
   if(ui.rp==='cust')return[tCust()];if(ui.rp==='month')return[tMonth()];if(ui.rp==='stock')return[tStock()];
   if(ui.rp==='age')return[tAge(0),tAge(1),tSlow()];if(ui.rp==='price')return[tPrice()];return[]}
@@ -839,7 +874,7 @@ function rBook(){
   if(ui.seg==='rep'){const rps=[['sum','r_sum'],['prod','r_prod'],['cust','r_cust'],['month','r_month'],['stock','r_stock'],['age','r_age'],['price','r_price']];
     const s=stats(ui.rf,ui.rt);
     h+=`<div class="chips" style="padding-top:0">${rps.map(([k,l])=>`<button data-rp="${k}" class="${ui.rp===k?'on':''}">${t(l)}</button>`).join('')}</div>`+(['stock','age'].includes(ui.rp)?'':rangeUI())+
-    (ui.rp==='sum'?`<div class="stat" style="margin-top:12px"><div class="hi"><b>${rs(s.sales)}</b><span>${t('sales')}</span></div><div class="dk"><b>${rs(s.gross-s.exp)}</b><span>${t('net')}</span></div><div><b class="grn">${rs(s.gross)}</b><span>${t('gross')}</span></div><div><b class="red">${rs(s.exp)}</b><span>${t('expenses')}</span></div></div>${s.noCost?`<p class="help">${t('costNote')}</p>`:''}`:'')+
+    (ui.rp==='sum'?`<div class="stat" style="margin-top:12px"><div class="hi"><b>${rs(s.sales)}</b><span>${t('sales')}</span></div><div class="dk"><b>${rs(s.gross-s.exp+s.fee)}</b><span>${t('net')}</span></div><div><b class="grn">${rs(s.gross)}</b><span>${t('gross')}</span></div><div><b class="red">${rs(s.exp)}</b><span>${t('expenses')}</span></div></div>${s.noCost?`<p class="help">${t('costNote')}</p>`:''}`:'')+
     (ui.rp==='stock'?`<p class="help">${t('lowMargin')}</p>`:'')+
     repTables().map(tblBlock).join('')+`<div class="btns"><button class="btn p w" data-act="exportrep">${I.dl}${t('export')}</button></div>`}
   if(ui.seg==='set'){h+=`<div class="card" style="padding:4px 16px 16px"><h2 style="margin:14px 0 0">${t('settings')}</h2><label for="sn">${t('shopName')}</label><input class="in" id="sn" value="${esc(S.name||'')}"><label for="sp">${t('shopPhone')}</label><input class="in" id="sp" value="${esc(S.phone||'')}" inputmode="tel"><div class="btns"><button class="btn p" data-act="saveshop">${t('save')}</button></div></div>
@@ -895,6 +930,9 @@ document.addEventListener('click',e=>{
   if(ds.et){document.querySelectorAll('#etp button').forEach(x=>x.classList.toggle('on',x===b));return}
   if(ds.pm){b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
   if(ds.cd){cdir=ds.cd;drawReasons();return}
+  if(ds.lb){lb=ds.lb;lendCalc();return}
+  if(ds.thm){setTheme(ds.thm,null);themeForm();return}
+  if(ds.tac){setTheme(null,ds.tac);themeForm();return}
   if(ds.cr2){document.querySelectorAll('#crs button').forEach(x=>x.classList.toggle('on',x===b));return}
   if(ds.xc){document.querySelectorAll('#xc button').forEach(x=>x.classList.toggle('on',x===b));return}
   if(ds.xf){doExport(ds.xf);return}
@@ -948,6 +986,7 @@ document.addEventListener('click',e=>{
     exportrep:()=>{const nm={sum:'r_sum',prod:'r_prod',cust:'r_cust',month:'r_month',stock:'r_stock',age:'r_age',price:'r_price'}[ui.rp];exportSheet({name:`Report ${fnSafe(W[nm][0])} ${today()}`,title:t('reports')+' — '+t(nm),sub:['stock','age'].includes(ui.rp)?nice(today()):rangeLabel(),tables:()=>repTables()})},
     exportcs:()=>{const x=expCS;if(!x)return;exportSheet({name:`Sales ${fnSafe(x.nm)} ${ui.rf} to ${ui.rt}`,title:t('salesTo')+' '+x.nm,sub:rangeLabel(),opts:[['item',t('itemV')],['bills',t('billsV')],['both',t('both')]],tables:o=>o==='item'?[tItems(x.sl)]:o==='bills'?[x.bills]:[tItems(x.sl),x.bills]})},
     restore:()=>window.PK&&PK.restore(),checkupd:()=>window.PK&&PK.checkUpdate(true),
+    lend:()=>lendForm(''),lendc:()=>lendForm(ds.id),dolend:doLend,themes:themeForm,
     copydues:()=>copy(duesText()),
     saveshop:async()=>{const d={name:$('#sn').value.trim(),phone:$('#sp').value.trim()};if(await guard(()=>db.doc('settings/shop').set(d))){S=d;drawNav();toast(t('saved')+' ✓')}},
     dlcsv:()=>saveFile(`Pasal entries ${today()}.csv`,csv([['date','time','type','paid by','customer/supplier','taken by','items','total','paid','due','note'],...entries().reverse().map(e=>[e.d,hm(e.ts),e.k+(e.dir?'-'+e.dir:''),e.k==='xfer'?e.from+'>'+e.to:(e.m||'cash'),e.cn||e.party||e.cat||'',e.by||'',(e.items||[]).map(i=>i.q+'x '+iname(i)+' @'+i.r).join('; '),e.tot??e.a,e.paid??'',e.k==='sale'||e.k==='buy'?r2(e.tot-e.paid):'',e.note||''])])),
@@ -968,6 +1007,7 @@ document.addEventListener('change',async e=>{const x=e.target;
 });
 document.addEventListener('input',e=>{const x=e.target;
   if(x.id==='cpaid'){x.dataset.touched='1';refreshTot();return}
+  if(x.id==='la'||x.id==='lf'||x.id==='lba'){lendCalc();return}
   if(x.dataset.cq){const c=cart[mode].get(x.dataset.cq);if(c){c.q=Math.max(0,num(x.value));if(!c.q)cart[mode].delete(x.dataset.cq);refreshTot();cartBar();grid()}return}
   if(x.dataset.cr){const c=cart[mode].get(x.dataset.cr);if(c){c.r=Math.max(0,num(x.value));refreshTot();cartBar();grid();mgUpd(x.dataset.cr)}return}
   if(x.dataset.ns){const c=cart[mode].get(x.dataset.ns);if(c){c.ns=num(x.value);mgUpd(x.dataset.ns)}return}
@@ -979,6 +1019,7 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view){c
 /* ================= data ================= */
 function note(m){const n=$('#note');n.hidden=!m;n.innerHTML=m?`<p>${esc(m)}</p>`:''}
 document.documentElement.lang=L?'ne':'en';
+applyTheme();
 go(location.hash.slice(1)||'home');
 (async()=>{
   const slow=setTimeout(()=>{note(t('slow'))},10000);
