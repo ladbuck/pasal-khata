@@ -148,6 +148,7 @@ main svg,.sheet svg,#cartbar svg{width:22px;height:22px}
 .tb tfoot td{font-weight:800;border-bottom:0;background:color-mix(in srgb,var(--bg) 60%,var(--card))}
 .tb tr:last-child td{border-bottom:0}
 .lnk{color:var(--acc);font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:2px 0;text-align:left}
+.bsl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-size:13.5px;font-weight:700;color:var(--acc)}.bsl button{color:var(--acc);font-weight:700;font-size:13px;padding:4px 10px;border-radius:99px;background:var(--acc2)}.bsp{display:grid;grid-template-columns:1.1fr 1.3fr 1fr;gap:6px;width:100%}.bsp .in{min-height:44px;padding:8px}
 .tt{font-weight:800;font-size:16px;margin:18px 0 8px}
 .rng{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
 .rng label{margin:0 0 4px}
@@ -236,7 +237,7 @@ label{display:block;font-weight:700;font-size:13.5px;margin:14px 0 6px;color:var
 /* ================= words ================= */
 const W={home:['Home','गृहपृष्ठ'],sell:['Sell','बेच्नुहोस्'],stock:['Stock','सामान'],credit:['Udharo','उधारो'],book:['Hisab','हिसाब'],
 todaySales:["Today's sales",'आजको बिक्री'],cashIn:['Cash in','नगद आयो'],creditGiven:['Udharo given','उधारो दियो'],drawer:['Cash in drawer','गल्लामा नगद'],
-quick:['What do you want to do?','के गर्ने?'],newSale:['New sale','नयाँ बिक्री'],recvPay:['Receive udharo','उधारो असुली'],purchase:['Purchase','खरिद'],expense:['Expense','खर्च'],
+quick:['What do you want to do?','के गर्ने?'],newSale:['New sale','नयाँ बिक्री'],recvPay:['Receive payment','भुक्तानी लिनुहोस्'],purchase:['Purchase','खरिद'],expense:['Expense','खर्च'],
 cashIO:['Cash, wallet & bank','नगद, वालेट र बैंक'],newPO:['Purchase order','खरिद अर्डर'],addCust1:['New customer','नयाँ ग्राहक'],addProd1:['New product','नयाँ सामान'],countMode:['Stock count','मौज्दात गन्ती'],reports:['Reports','रिपोर्ट'],salesReg:['Sales register','बिक्री खाता'],suppliers:['Suppliers','सप्लायर'],
 attention:['Needs attention','ध्यान दिनुहोस्'],lowStock:['Low stock items','कम भएका सामान'],toCollect:['Udharo to collect','उठाउन बाँकी'],toPay:['To pay suppliers','सप्लायरलाई तिर्न बाँकी'],people:['customers','जना'],openPO:['open orders','खुला अर्डर'],
 recent:["Today's entries",'आजका कारोबार'],seeAll:['See all','सबै हेर्नुहोस्'],nothing:['Nothing here yet','अहिलेसम्म केही छैन'],
@@ -247,15 +248,15 @@ save:['Save','सेभ गर्नुहोस्'],cancel:['Cancel','रद�
 qty:['Qty','संख्या'],price:['Price','मूल्य'],sellPrice:['Selling price','बिक्री मूल्य'],buyPrice:['Cost price (per unit)','खरिद मूल्य (प्रति एकाइ)'],inStock:['in stock','बाँकी'],stockQ:['Stock','मौज्दात'],lowAt:['Warn when below','यो भन्दा कम भए'],
 name:['Name','नाम'],category:['Category','प्रकार'],unit:['Base unit','आधार एकाइ'],editProduct:['Edit product','सामान सच्याउनुहोस्'],
 packs:['Other selling options','अन्य बिक्री विकल्प'],packHelp:['e.g. Pair = 2 pcs for Rs 45, Carat = 30 pcs for Rs 560, Box = 20 for Rs 320','जस्तै जोडी = २ वटा रु ४५, क्यारेट = ३० वटा रु ५६०'],packName:['Name','नाम'],pcs:['Pieces','वटा'],addPack:['+ Add option','+ विकल्प थप्नुहोस्'],choose:['Choose','छान्नुहोस्'],add:['+ Add','+ थप'],pickPack:['How much?','कति?'],
-countDone:['Done','सकियो'],k_lend:['Cash given','नगद दिइयो'],lendT:['Give cash','नगद दिनुहोस्'],lendFrom:['Given from','कहाँबाट दियो'],backNow:['Paid back now?','अहिले नै फिर्ता गर्‍यो?'],bNo:['Not yet (udharo)','अहिले होइन (उधारो)'],bFull:['Yes, all','हो, सबै'],bPart:['Part','केही'],backAmt:['Paid back (Rs)','फिर्ता गरेको (रु)'],backVia:['Paid back via','फिर्ता माध्यम'],feeT:['Service charge (optional)','सेवा शुल्क (ऐच्छिक)'],lendHelp:['When someone takes cash from the shop, or you pay someone on their behalf.','कसैले पसलबाट नगद लिँदा, वा उसको तर्फबाट तिर्दा।'],needCustLend:['Choose a customer — not all was paid back','ग्राहक छान्नुहोस् — सबै फिर्ता भएन'],lendSum:['Cash given to customers','ग्राहकलाई दिएको नगद'],feeSum:['Service charges earned','सेवा शुल्क आम्दानी'],theme:['Theme','थिम'],modeT:['Light or dark','उज्यालो वा अँध्यारो'],mSys:['Phone setting','फोन अनुसार'],mLight:['Light','उज्यालो'],mDark:['Dark','अँध्यारो'],colourT:['Colour','रङ'],exitQ:['Exit Pasal Khata?','Pasal Khata बन्द गर्ने?'],exitY:['Exit','बन्द गर्नुहोस्'],appT:['App','एप'],restoreT:['Restore from backup file','ब्याकअप फाइलबाट फर्काउनुहोस्'],restoreH:['Use the .json backup to move data to this phone','.json ब्याकअपबाट डाटा यो फोनमा ल्याउनुहोस्'],updT:['Check for updates','अपडेट जाँच्नुहोस्'],verT:['Version','संस्करण'],via:['Paid via','भुक्तानी माध्यम'],whoPaid:['Who paid','कसले तिर्‍यो'],m_cash:['Cash','नगद'],m_wallet:['Wallet','वालेट'],m_bank:['Bank','बैंक'],walletHint:['eSewa / Khalti','eSewa / Khalti'],money:['Your money','तपाईंको पैसा'],moveT:['Move money','पैसा सार्नुहोस्'],fromAc:['From','बाट'],toAc:['To','मा'],k_xfer:['Money moved','पैसा सारियो'],totalMoney:['Total money','जम्मा पैसा'],addFamOne:['Add family member','परिवारको सदस्य थप्नुहोस्'],change:['Change','बदल्नुहोस्'],countHelp:['Type the count and prices. Each box saves itself.','गन्ती र मूल्य लेख्नुहोस्। आफैं सेभ हुन्छ।'],
+countDone:['Done','सकियो'],dateStyle:['Dates','मिति'],dsBoth:['Nepali + English','नेपाली + अंग्रेजी'],dsBS:['Nepali (BS)','नेपाली (वि.सं.)'],dsAD:['English (AD)','अंग्रेजी (ई.सं.)'],pickBS:['Pick Nepali date','नेपाली मिति छान्नुहोस्'],editEntry:['Edit entry','सच्याउनुहोस्'],delEntryQ:['Delete this entry? The balance will change.','यो मेटाउने? बाँकी रकम फेरिन्छ।'],opening:['Balance before','अघिको बाँकी'],closing:['Balance at end','अन्तिम बाँकी'],inPeriod:['In this period','यो अवधिमा'],tapEdit:['Tap an entry to edit or delete it.','सच्याउन वा मेटाउन थिच्नुहोस्।'],m3:['3 months','३ महिना'],k_lend:['Cash given','नगद दिइयो'],lendT:['Give cash','नगद दिनुहोस्'],lendFrom:['Given from','कहाँबाट दियो'],backNow:['Paid back now?','अहिले नै फिर्ता गर्‍यो?'],bNo:['Not yet (udharo)','अहिले होइन (उधारो)'],bFull:['Yes, all','हो, सबै'],bPart:['Part','केही'],backAmt:['Paid back (Rs)','फिर्ता गरेको (रु)'],backVia:['Paid back via','फिर्ता माध्यम'],feeT:['Service charge (optional)','सेवा शुल्क (ऐच्छिक)'],lendHelp:['When someone takes cash from the shop, or you pay someone on their behalf.','कसैले पसलबाट नगद लिँदा, वा उसको तर्फबाट तिर्दा।'],needCustLend:['Choose a customer — not all was paid back','ग्राहक छान्नुहोस् — सबै फिर्ता भएन'],lendSum:['Cash given to customers','ग्राहकलाई दिएको नगद'],feeSum:['Service charges earned','सेवा शुल्क आम्दानी'],theme:['Theme','थिम'],modeT:['Light or dark','उज्यालो वा अँध्यारो'],mSys:['Phone setting','फोन अनुसार'],mLight:['Light','उज्यालो'],mDark:['Dark','अँध्यारो'],colourT:['Colour','रङ'],exitQ:['Exit Pasal Khata?','Pasal Khata बन्द गर्ने?'],exitY:['Exit','बन्द गर्नुहोस्'],appT:['App','एप'],restoreT:['Restore from backup file','ब्याकअप फाइलबाट फर्काउनुहोस्'],restoreH:['Use the .json backup to move data to this phone','.json ब्याकअपबाट डाटा यो फोनमा ल्याउनुहोस्'],updT:['Check for updates','अपडेट जाँच्नुहोस्'],verT:['Version','संस्करण'],via:['Paid via','भुक्तानी माध्यम'],whoPaid:['Who paid','कसले तिर्‍यो'],m_cash:['Cash','नगद'],m_wallet:['Wallet','वालेट'],m_bank:['Bank','बैंक'],walletHint:['eSewa / Khalti','eSewa / Khalti'],money:['Your money','तपाईंको पैसा'],moveT:['Move money','पैसा सार्नुहोस्'],fromAc:['From','बाट'],toAc:['To','मा'],k_xfer:['Money moved','पैसा सारियो'],totalMoney:['Total money','जम्मा पैसा'],addFamOne:['Add family member','परिवारको सदस्य थप्नुहोस्'],change:['Change','बदल्नुहोस्'],countHelp:['Type the count and prices. Each box saves itself.','गन्ती र मूल्य लेख्नुहोस्। आफैं सेभ हुन्छ।'],
 stockValue:['Stock value','मौज्दात मूल्य'],products:['products','सामान'],
 phone:['Phone','फोन'],address:['Address','ठेगाना'],due:['due','बाँकी'],oldDue:['Old due','पुरानो बाँकी'],amount:['Amount (Rs)','रकम (रु)'],note:['Note (optional)','टिप्पणी (ऐच्छिक)'],
 family:['Family members','परिवारका सदस्य'],famHelp:['Family members can take goods on this same account.','परिवारका सदस्यले यही खातामा सामान लिन सक्छन्।'],addFam:['Add','थप'],takenBy:['Taken by','लिने व्यक्ति'],self:['Self','आफैं'],familyOf:['family of','को परिवार'],
 share:['Send statement','हिसाब पठाउनुहोस्'],copy:['Copy','कपी'],copied:['Copied','कपी भयो'],image:['Image','फोटो'],pdf:['PDF','PDF'],history:['History','विवरण'],
-k_sale:['Sale','बिक्री'],k_pay:['Udharo received','उधारो असुली'],k_add:['Old due','पुरानो बाँकी'],k_buy:['Purchase','खरिद'],k_exp:['Expense','खर्च'],k_vpay:['Paid supplier','सप्लायरलाई भुक्तानी'],k_cash:['Cash','नगद'],
+k_sale:['Sale','बिक्री'],k_pay:['Payment received','भुक्तानी प्राप्त'],k_add:['Old due','पुरानो बाँकी'],k_buy:['Purchase','खरिद'],k_exp:['Expense','खर्च'],k_vpay:['Paid supplier','सप्लायरलाई भुक्तानी'],k_cash:['Cash','नगद'],
 daybook:['Day book','दैनिक'],salesT:['Sales','बिक्री'],orders:['Orders','अर्डर'],backup:['Backup','ब्याकअप'],
 today:['Today','आज'],week:['7 days','७ दिन'],month:['This month','यो महिना'],lastm:['Last month','गत महिना'],allTime:['All time','सबै'],from:['From','देखि'],to:['To','सम्म'],
-sales:['Sales','बिक्री'],cashSales:['Cash sales','नगद बिक्री'],creditSales:['Udharo sales','उधारो बिक्री'],collected:['Udharo collected','उधारो असुली'],purchases:['Purchases','खरिद'],expenses:['Expenses','खर्च'],
+sales:['Sales','बिक्री'],cashSales:['Cash sales','नगद बिक्री'],creditSales:['Udharo sales','उधारो बिक्री'],collected:['Payments received','प्राप्त भुक्तानी'],purchases:['Purchases','खरिद'],expenses:['Expenses','खर्च'],
 gross:['Gross profit','कुल नाफा'],net:['Net profit','खुद नाफा'],supplier:['Supplier','सप्लायर'],
 shopName:['Shop name','पसलको नाम'],shopPhone:['Shop phone','पसलको फोन'],settings:['Shop details','पसलको विवरण'],
 dlBackup:['Full backup (.json)','पूरा ब्याकअप (.json)'],dlSales:['All entries (.csv)','सबै कारोबार (.csv)'],dlDues:['Udharo list (.csv)','उधारो सूची (.csv)'],copyDues:['Copy udharo list','उधारो सूची कपी'],dlStock:['Stock list (.csv)','सामान सूची (.csv)'],
@@ -344,9 +345,19 @@ const today=()=>ymd(new Date());
 const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
 const daysBetween=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
-const nice=s=>pd(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-const short=s=>pd(s).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-const mname=s=>pd(s+'-01').toLocaleDateString('en-GB',{month:'short',year:'numeric'});
+const niceAD=s=>pd(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const nice=s=>{const ds=(window.TH||{}).ds||'both';return ds==='ad'?niceAD(s):ds==='bs'?bsStr(s):bsStr(s)+' ('+niceAD(s)+')'};
+const shortAD=s=>pd(s).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const short=s=>{const ds=(window.TH||{}).ds||'both';return ds==='ad'?shortAD(s):ds==='bs'?bsStr(s,1):bsStr(s,1)+' ('+shortAD(s)+')'};
+const mname=s=>{if(s[0]==='B'){const [y,m]=s.slice(1).split('-').map(Number);return BSM[m-1][L]+' '+(L?npd(y):y)}return pd(s+'-01').toLocaleDateString('en-GB',{month:'short',year:'numeric'})};
+const mkey=d=>{if(((window.TH||{}).ds||'both')==='ad')return d.slice(0,7);const b=bsOf(d);return b?'B'+b.y+'-'+String(b.m).padStart(2,'0'):d.slice(0,7)};
+const BSD='243432221213,334333212122,334432212122,343432221123,243432221213,334333212122,334432212122,343432221123,333433122113,334333212122,334432212122,343432221123,333433122122,334333212122,334432212122,343432221123,333433122122,334333212122,343432212122,343432221213,333433212122,334333212122,343432221122,343432221213,333433212122,334333212122,343432221123,243432221213,334333212122,334342212122,343432221123,243432221213,334333212122,334432212122,343432221123,243433122113,334333212122,334432212122,343432221123,333433122122,334333212122,334432212122,343432221123,333433122122,334333212122,343432212122,343432221123,333433212122,334333212122,343432221122,343432221213,333433212122,334333212122,343432221122,343432221213,334333212122,334342212122,343432221123,243432221213,334333212122,334432212122,343432221123,243433121213,334333212122,334432212122,343432221123,333433122113,334333212122,334432212122,343432221123,333433122122,334333212122,343432212122,343432221123,333433212122,334333212122,343432221122,343432221213,333433212122,334333212122,343432221122,343432221213,334333212122,334333212122,334332221222,343423221222,243432221222,334333221222,234423221222,243432221222,243432221222'.split(',').map(r=>[...r].map(c=>+c+28));const BS0=new Date(1943,3,14);
+const BSM=[['Baisakh','बैशाख'],['Jestha','जेठ'],['Asar','असार'],['Shrawan','साउन'],['Bhadra','भदौ'],['Asoj','असोज'],['Kartik','कात्तिक'],['Mangsir','मंसिर'],['Poush','पुस'],['Magh','माघ'],['Falgun','फागुन'],['Chaitra','चैत']];
+const npd=x=>String(x).replace(/\d/g,c=>'०१२३४५६७८९'[c]);
+function bsOf(s){let n=Math.round((pd(s)-BS0)/864e5);if(n<0)return null;for(let y=0;y<BSD.length;y++)for(let m=0;m<12;m++){if(n<BSD[y][m])return{y:2000+y,m:m+1,d:n+1};n-=BSD[y][m]}return null}
+function adOf(y,m,d){let n=0;for(let i=0;i<y-2000;i++)n+=BSD[i].reduce((a,b)=>a+b,0);for(let i=0;i<m-1;i++)n+=BSD[y-2000][i];n+=d-1;const x=new Date(BS0);x.setDate(x.getDate()+n);return ymd(x)}
+const bsLen=(y,m)=>(BSD[y-2000]||[])[m-1]||30;
+const bsStr=(s,sh)=>{const b=bsOf(s);if(!b)return'';const mn=BSM[b.m-1][L];return L?npd(b.d)+' '+mn+(sh?'':' '+npd(b.y)):b.d+' '+(sh?mn.slice(0,3):mn)+(sh?'':' '+b.y)};
 const hm=ts=>{const d=new Date(ts);return pad(d.getHours())+':'+pad(d.getMinutes())};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const ini=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>[...w][0]||'').join('').toUpperCase();
@@ -359,7 +370,7 @@ let P=new Map(),C=new Map(),V=new Map(),O=new Map(),D=[],S={name:'',phone:''};
 let view='home',mode='sell';
 const cart={sell:new Map(),buy:new Map(),po:new Map()};
 const ck={way:'cash',cust:'',by:'',vid:'',po:'',date:today()};
-const ui={q:'',cat:'all',sq:'',scat:'all',count:false,cq:'',ctab:'c',seg:'day',day:today(),rg:'month',rf:today().slice(0,8)+'01',rt:today(),ty:'all',sv:'bills',rp:'sum'};
+const ui={q:'',cat:'all',sq:'',scat:'all',count:false,cq:'',ctab:'c',seg:'day',day:today(),rg:'month',rf:'',rt:today(),ty:'all',sv:'bills',rp:'sum'};
 
 function entries(){const a=[];for(const day of D){const e=day.e||{};for(const k in e){const x=e[k];if(x&&typeof x==='object'&&x.k)a.push({...x,d:day.d})}}return a.sort((a,b)=>b.d.localeCompare(a.d)||b.ts-a.ts)}
 function bal(c){let b=0;const l=(c&&c.led)||{};for(const k in l){const x=l[k];if(!x||!x.t)continue;b+=(x.t==='pay'?-1:1)*num(x.a)}return r2(b)}
@@ -383,13 +394,14 @@ const iname=i=>i.n+(i.pl&&num(i.x)>1?' ('+i.pl+')':'');
 
 /* ================= nav ================= */
 const ACC={blue:'#2457e6',crimson:'#c8102e',green:'#15803d',orange:'#ea580c',teal:'#0f766e',slate:'#334155'};
-let TH={m:'sys',a:'blue'};try{TH={...TH,...JSON.parse(localStorage.getItem('pk_theme')||'{}')}}catch(e){}
+let TH={m:'sys',a:'blue',ds:'both'};try{TH={...TH,...JSON.parse(localStorage.getItem('pk_theme')||'{}')}}catch(e){}
 function applyTheme(){const r=document.documentElement;if(TH.m==='sys')delete r.dataset.mode;else r.dataset.mode=TH.m;if(TH.a==='blue')delete r.dataset.acc;else r.dataset.acc=TH.a;
   try{if(window.AndroidPK&&AndroidPK.setBars){const bg=getComputedStyle(document.body).backgroundColor;const m=bg.match(/\d+/g)||[244,246,250];const lum=(+m[0]*299+ +m[1]*587+ +m[2]*114)/1000;AndroidPK.setBars(bg,lum>140)}}catch(e){}}
-function setTheme(m,a){if(m)TH.m=m;if(a)TH.a=a;try{localStorage.setItem('pk_theme',JSON.stringify(TH))}catch(e){}applyTheme()}
+window.TH=TH;function setTheme(m,a,ds){if(m)TH.m=m;if(a)TH.a=a;if(ds)TH.ds=ds;try{localStorage.setItem('pk_theme',JSON.stringify(TH))}catch(e){}applyTheme()}
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(TH.m==='sys')applyTheme()})}catch(e){}
 function themeForm(){openSheet(t('theme'),`<label style="margin-top:0">${t('modeT')}</label><div class="pick" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[['sys','mSys'],['light','mLight'],['dark','mDark']].map(([k,l])=>`<button data-thm="${k}" class="${TH.m===k?'on':''}">${t(l)}</button>`).join('')}</div>
   <label>${t('colourT')}</label><div class="pick" style="grid-template-columns:repeat(3,minmax(0,1fr))">${Object.entries(ACC).map(([k,c])=>`<button data-tac="${k}" class="${TH.a===k?'on':''}" style="display:flex;align-items:center;justify-content:center;gap:8px"><span style="width:22px;height:22px;border-radius:50%;background:${c}"></span>${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div>
+  <label>${t('dateStyle')}</label><div class="pick" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[['both','dsBoth'],['bs','dsBS'],['ad','dsAD']].map(([k,l])=>`<button data-tds="${k}" class="${TH.ds===k?'on':''}">${t(l)}</button>`).join('')}</div>
   <div class="btns"><button class="btn p w" data-close>${t('done')}</button></div>`)}
 const SUB={home:'subHome',sell:'subSell',stock:'subStock',credit:'subCredit',book:'subBook'};
 function drawNav(){
@@ -398,7 +410,7 @@ function drawNav(){
   $('#langTx').textContent=L?'English':'नेपाली';
   const sm=view==='sell'&&mode!=='sell';
   $('#ttl').firstChild.textContent=view==='home'?(S.name||'Pasal Khata'):sm?t(mode==='buy'?'purchase':'newPO'):t(view);
-  $('#sub').textContent=view==='home'?new Date().toLocaleDateString(L?'ne-NP':'en-GB',{weekday:'long',day:'numeric',month:'long'}):sm?t(mode==='buy'?'subBuy':'subPO'):t(SUB[view]);
+  $('#sub').textContent=view==='home'?new Date().toLocaleDateString(L?'ne-NP':'en-GB',{weekday:'long'})+', '+nice(today()):sm?t(mode==='buy'?'subBuy':'subPO'):t(SUB[view]);
 }
 function go(v){if(!['home','sell','stock','credit','book'].includes(v))v='home';view=v;try{if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}catch(e){}document.querySelectorAll('section.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));drawNav();render();scrollTo(0,0)}
 function render(){
@@ -747,24 +759,28 @@ function clistR(){const isC=ui.ctab==='c';const q=ui.cq.trim().toLowerCase();
   const cs=(isC?clist():vlist()).filter(c=>!q||String(c.n).toLowerCase().includes(q)||String(c.ph||'').includes(q)||(Array.isArray(c.fam)&&c.fam.some(f=>String(f).toLowerCase().includes(q)))).sort((a,b)=>b.b-a.b||String(a.n).localeCompare(String(b.n)));
   $('#clist').innerHTML=cs.length?cs.map(c=>`<button class="row" data-${isC?'cust':'vend'}="${esc(c.id)}"><span class="av" style="${c.b>0?'background:var(--redbg);color:var(--red)':''}">${esc(ini(c.n))}</span><div class="t"><b>${esc(c.n)}</b><small>${esc(c.ph||'—')}${Array.isArray(c.fam)&&c.fam.length?' · '+esc(c.fam.join(', ')):''}</small></div><div class="amt ${c.b>0?'red':'mut'}">${c.b>0?rs2(c.b):`<small>${t('cleared')}</small>`}</div><span class="chev">${I.chev}</span></button>`).join(''):`<div class="empty">${t(isC?'noCust':'noVend')}</div>`}
 function waNum(ph){let d=String(ph||'').replace(/\D/g,'');if(d.length===10&&d[0]==='9')d='977'+d;return d}
-function statement(c,isV){const b=bal(c);const lines=ledger(c).slice(-15).map(x=>`${short(x.d)}  ${t('k_'+(x.t==='pay'?(isV?'vpay':'pay'):x.t))}${x.by?' ['+x.by+']':''}${x.note?' ('+x.note+')':''}: ${x.t==='pay'?'-':'+'}${rs2(x.a)}`);
-  return `*${S.name||'Pasal Khata'}*${S.phone?' · '+S.phone:''}\n${t('stHead')} — ${c.n}\n${nice(today())}\n\n${lines.join('\n')}\n\n*${t('stDue')}: ${rs2(b)}*${isV?'':'\n'+t('stThanks')}`}
-function stTables(c,isV){return [{t:'',h:[t('c_date'),t('c_type'),t('c_items'),t('c_total')],n:[3],w:[2],r:ledger(c).map(x=>[short(x.d),t('k_'+(x.t==='pay'?(isV?'vpay':'pay'):x.t))+(x.by?' ('+x.by+')':''),x.note||'',(x.t==='pay'?'−':'+')+nf(x.a)]),f:['','','',t('stDue')+': '+rs2(bal(c))]}]}
+const lname=(x,isV)=>t('k_'+(x.t==='pay'?(isV?'vpay':'pay'):x.t));
+const crLabel=()=>cr.f||cr.t?nice(cr.f||'2000-01-01')+' – '+nice(cr.t||today()):'';
+function statement(c,isV){const R=ledR(c);const lines=(R.open===null?R.lines.slice(-15):R.lines).map(x=>`${short(x.d)}  ${lname(x,isV)}${x.by?' ['+x.by+']':''}${x.m&&x.m!=='cash'?' ['+t('m_'+x.m)+']':''}${x.note?' ('+x.note+')':''}: ${x.t==='pay'?'-':'+'}${rs2(x.a)}`);
+  return `*${S.name||'Pasal Khata'}*${S.phone?' · '+S.phone:''}\n${t('stHead')} — ${c.n}\n${R.open===null?nice(today()):crLabel()}\n\n${R.open!==null?t('opening')+': '+rs2(R.open)+'\n':''}${lines.join('\n')}\n\n*${R.open===null?t('stDue'):t('closing')}: ${rs2(R.close)}*${R.open!==null?'\n'+t('stDue')+' ('+nice(today())+'): '+rs2(bal(c)):''}${isV?'':'\n'+t('stThanks')}`}
+
+function stTables(c,isV){const R=ledR(c);const r=R.lines.map(x=>[short(x.d),lname(x,isV)+(x.by?' ('+x.by+')':'')+(x.m&&x.m!=='cash'?' · '+t('m_'+x.m):''),x.note||'',(x.t==='pay'?'−':'+')+nf(x.a)]);if(R.open!==null)r.unshift(['',t('opening'),'',nf(R.open)]);return [{t:'',h:[t('c_date'),t('c_type'),t('c_items'),t('c_total')],n:[3],w:[2],r,f:['','','',(R.open===null?t('stDue'):t('closing'))+': '+rs2(R.close)]}]}
 function partyHead(c){return `<span style="display:flex;align-items:center;gap:12px"><span class="av">${esc(ini(c.n))}</span><span>${esc(c.n)}<small style="display:block;font-size:13px;color:var(--mut);font-weight:600">${esc(c.ph||'')}${c.addr?' · '+esc(c.addr):''}</small></span></span>`}
-function histHTML(c,isV){const L2=ledger(c).reverse();return `<div class="card">${L2.length?L2.map(x=>`<div class="row"><span class="ic sm ${x.t==='pay'?'g':'r'}">${x.t==='pay'?I[isV?'payout':'pay']:x.t==='lend'?I.payout:I[isV?'buy':'sell']}</span><div class="t"><b>${t('k_'+(x.t==='pay'?(isV?'vpay':'pay'):x.t))}${x.by?' · '+esc(x.by):''}</b><small>${nice(x.d)}${x.m&&x.m!=='cash'?' · '+t('m_'+x.m):''}${x.note?' · '+esc(x.note):''}</small></div><span class="amt ${x.t==='pay'?'grn':'red'}">${x.t==='pay'?'−':'+'}${rs2(x.a)}</span></div>`).join(''):`<div class="empty">${t('nothing')}</div>`}</div>`}
-function openCust(id,keep){const c=C.get(id);if(!c)return;const b=bal(c);const wn=waNum(c.ph);const msg=statement(c);
+function histHTML(c,isV,pid){const R=ledR(c);const L2=[...R.lines].reverse();const kd=isV?'v':'c';
+  return `${crUI()}${R.open!==null?`<div class="stat" style="margin:10px 0"><div><b>${rs2(R.open)}</b><span>${t('opening')} ${esc(short(cr.f||'2000-01-01'))}</span></div><div class="dk"><b>${rs2(R.close)}</b><span>${t('closing')}</span></div></div>`:''}<p class="help">${t('tapEdit')}</p><div class="card">${L2.length?L2.map(x=>`<button class="row" data-led="${kd}|${esc(pid)}|${esc(x.id)}"><span class="ic sm ${x.t==='pay'?'g':'r'}">${x.t==='pay'?I[isV?'payout':'pay']:x.t==='lend'?I.payout:I[isV?'buy':'sell']}</span><div class="t"><b>${lname(x,isV)}${x.by?' · '+esc(x.by):''}</b><small>${esc(nice(x.d))}${x.m&&x.m!=='cash'?' · '+t('m_'+x.m):''}${x.note?' · '+esc(x.note):''}</small></div><span class="amt ${x.t==='pay'?'grn':'red'}">${x.t==='pay'?'−':'+'}${rs2(x.a)}</span><span class="chev">${I.chev}</span></button>`).join(''):`<div class="empty">${t('nothing')}</div>`}</div>`}
+function openCust(id,keep){const c=C.get(id);if(!c)return;if(!keep&&$('#sheet').dataset.live!=='c:'+id){cr.g='all';cr.f='';cr.t=''}const b=bal(c);const wn=waNum(c.ph);const msg=statement(c);
   openSheet(partyHead(c),`<div class="tot" style="margin-top:0"><span>${t('balance')}</span><b class="${b>0?'red':''}">${rs2(b)}</b></div>
   ${Array.isArray(c.fam)&&c.fam.length?`<p class="help">${t('family')}: <b>${esc(c.fam.join(', '))}</b></p>`:''}
   <div class="btns" style="margin-top:12px"><button class="btn p" data-act="paycust" data-id="${esc(id)}">${I.pay}${t('receive')}</button><button class="btn" data-act="lendc" data-id="${esc(id)}">${I.payout}${t('lendT')}</button><button class="btn" data-act="olddue" data-id="${esc(id)}">${I.plus}${t('oldDue')}</button></div>
   <h2>${t('share')}</h2><div class="btns" style="margin-top:0">${wn?`<a class="btn wa" href="https://wa.me/${wn}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${I.wa}WhatsApp</a>`:`<p class="help" style="flex:1 1 100%;margin:0">${t('noPhone')}</p>`}<button class="btn" data-act="copyst" data-id="${esc(id)}">${I.copy}${t('copy')}</button><button class="btn" data-act="stimg" data-id="${esc(id)}">${I.img}${t('image')}</button><button class="btn" data-act="stpdf" data-id="${esc(id)}">${I.dl}PDF</button></div>
-  <h2>${t('history')}</h2>${histHTML(c)}
+  <h2>${t('history')}</h2>${histHTML(c,0,id)}
   <div class="btns"><button class="btn" data-act="editc" data-id="${esc(id)}">${t('edit')}</button></div>`,{live:'c:'+id,keep});}
-function openVend(id,keep){const v=V.get(id);if(!v)return;const b=bal(v);const wn=waNum(v.ph);const ops=[...O.values()].filter(o=>o.vid===id&&o.st==='open');
+function openVend(id,keep){const v=V.get(id);if(!v)return;if(!keep&&$('#sheet').dataset.live!=='v:'+id){cr.g='all';cr.f='';cr.t=''}const b=bal(v);const wn=waNum(v.ph);const ops=[...O.values()].filter(o=>o.vid===id&&o.st==='open');
   openSheet(partyHead(v),`<div class="tot" style="margin-top:0"><span>${t('toPayV')}</span><b class="${b>0?'red':''}">${rs2(b)}</b></div>
   <div class="btns" style="margin-top:12px"><button class="btn p" data-act="vpayv" data-id="${esc(id)}">${I.payout}${t('payVendor')}</button><button class="btn" data-act="newpov" data-id="${esc(id)}">${I.po}${t('newPO')}</button><button class="btn" data-act="buyv" data-id="${esc(id)}">${I.buy}${t('purchase')}</button><button class="btn" data-act="voldue" data-id="${esc(id)}">${I.plus}${t('oldDue')}</button></div>
   ${ops.length?`<h2>${t('openPO')}</h2><div class="card">${ops.map(poRow).join('')}</div>`:''}
   <h2>${t('share')}</h2><div class="btns" style="margin-top:0">${wn?`<a class="btn wa" href="https://wa.me/${wn}?text=${encodeURIComponent(statement(v,1))}" target="_blank" rel="noopener">${I.wa}WhatsApp</a>`:''}<button class="btn" data-act="vstimg" data-id="${esc(id)}">${I.img}${t('image')}</button><button class="btn" data-act="vstpdf" data-id="${esc(id)}">${I.dl}PDF</button></div>
-  <h2>${t('history')}</h2>${histHTML(v,1)}
+  <h2>${t('history')}</h2>${histHTML(v,1,id)}
   <div class="btns"><button class="btn" data-act="editv" data-id="${esc(id)}">${t('edit')}</button></div>`,{live:'v:'+id,keep});}
 let famList=[],dupOK='';
 function partyForm(kind,id){const M=kind==='c'?C:V;const c=id?M.get(id):{n:'',ph:'',addr:'',fam:[]};famList=[...(Array.isArray(c.fam)?c.fam:[])];dupOK='';
@@ -805,7 +821,8 @@ const tblBlock=tb=>`${tb.t?`<div class="tt">${esc(tb.t)}</div>`:''}<div class="t
 const sum=(a,f)=>a.reduce((s,x)=>s+num(f(x)),0);
 function inRange(){return entries().filter(e=>e.d>=ui.rf&&e.d<=ui.rt)}
 function rangeLabel(){return ui.rf===ui.rt?nice(ui.rf):nice(ui.rf)+' – '+nice(ui.rt)}
-function setRange(g){const td=today();ui.rg=g;if(g==='today'){ui.rf=ui.rt=td}else if(g==='week'){ui.rf=addDays(td,-6);ui.rt=td}else if(g==='month'){ui.rf=td.slice(0,8)+'01';ui.rt=td}else if(g==='lastm'){const d=pd(td.slice(0,8)+'01');d.setDate(0);ui.rt=ymd(d);ui.rf=ui.rt.slice(0,8)+'01'}else if(g==='allTime'){const es=entries();ui.rf=es.length?es[es.length-1].d:td;ui.rt=td}}
+function monthStart(d){if(TH.ds!=='ad'){const b=bsOf(d);if(b)return adOf(b.y,b.m,1)}return d.slice(0,8)+'01'}
+function setRange(g){const td=today();ui.rg=g;if(g==='today'){ui.rf=ui.rt=td}else if(g==='week'){ui.rf=addDays(td,-6);ui.rt=td}else if(g==='month'){ui.rf=monthStart(td);ui.rt=td}else if(g==='lastm'){ui.rt=addDays(monthStart(td),-1);ui.rf=monthStart(ui.rt)}else if(g==='allTime'){const es=entries();ui.rf=es.length?es[es.length-1].d:td;ui.rt=td}}
 const rangeUI=()=>`<div class="chips" style="padding-top:0">${['today','week','month','lastm','allTime'].map(g=>`<button data-rg="${g}" class="${ui.rg===g?'on':''}">${t(g)}</button>`).join('')}</div><div class="rng"><div><label for="rf">${t('from')}</label><input class="in" type="date" id="rf" value="${ui.rf}" max="${today()}"></div><div><label for="rt">${t('to')}</label><input class="in" type="date" id="rt" value="${ui.rt}" max="${today()}"></div></div>`;
 function salesOf(){return inRange().filter(e=>e.k==='sale'&&(ui.ty==='all'||billType(e)===ui.ty))}
 function tBills(sl){const r=[...sl].reverse().map(e=>{const ty=billType(e);const row=[short(e.d),hm(e.ts),(e.cn||t('c_walk'))+(e.by?' ('+e.by+')':''),(e.items||[]).map(i=>i.q+'× '+iname(i)).join(', '),nf(e.tot),nf(e.paid),nf(Math.max(0,e.tot-e.paid)),t('t_'+ty)+(num(e.paid)>0&&e.m&&e.m!=='cash'?' · '+t('m_'+e.m):'')];row.rc={6:ty!=='cash'?'red':''};return row});
@@ -833,7 +850,7 @@ function tItems(sl){const A=itemAgg(sl).sort((a,b)=>b.v-a.v);const r=A.map(x=>{c
 function tCust(){const m=new Map();for(const e of inRange())if(e.k==='sale'){const k=e.cust||'_';const x=m.get(k)||{n:e.cust?(C.get(e.cust)||{}).n||e.cn:t('c_walk'),b:0,v:0,c:0,nc:0,paid:0};x.b++;x.v+=num(e.tot);x.paid+=num(e.paid);for(const i of e.items||[]){if(num(i.b)>0)x.c+=itemCost(i);else x.nc+=num(i.q)*num(i.r)}m.set(k,x)}
   const A=[...m.entries()].map(([k,x])=>({...x,k,due:k==='_'?0:bal(C.get(k))})).sort((a,b)=>b.v-a.v);
   return{t:t('r_cust'),h:[t('c_cust'),t('c_bills'),t('c_sales'),t('c_cost'),t('c_profit'),t('c_mg'),t('c_due')],n:[1,2,3,4,5,6],r:A.map(x=>{const pr=x.v-x.nc-x.c;const row=[x.n,x.b,nf(x.v),nf(x.c),nf(pr),(x.v-x.nc)?pct(pr/(x.v-x.nc)*100):'—',x.due?nf(x.due):'—'];row.lk={0:x.k};row.rc={4:pr<0?'red':''};return row}),f:[t('total'),sum(A,x=>x.b),nf(sum(A,x=>x.v)),nf(sum(A,x=>x.c)),nf(sum(A,x=>x.v-x.nc-x.c)),'',nf(sum(A,x=>x.due))]}}
-function tMonth(){const m=new Map();for(const e of inRange()){const k=e.d.slice(0,7);const x=m.get(k)||{v:0,c:0,nc:0,exp:0,buy:0};if(e.k==='sale'){x.v+=num(e.tot);for(const i of e.items||[]){if(num(i.b)>0)x.c+=itemCost(i);else x.nc+=num(i.q)*num(i.r)}}if(e.k==='exp')x.exp+=num(e.a);if(e.k==='buy')x.buy+=num(e.tot);m.set(k,x)}
+function tMonth(){const m=new Map();for(const e of inRange()){const k=mkey(e.d);const x=m.get(k)||{v:0,c:0,nc:0,exp:0,buy:0};if(e.k==='sale'){x.v+=num(e.tot);for(const i of e.items||[]){if(num(i.b)>0)x.c+=itemCost(i);else x.nc+=num(i.q)*num(i.r)}}if(e.k==='exp')x.exp+=num(e.a);if(e.k==='buy')x.buy+=num(e.tot);m.set(k,x)}
   const ks=[...m.keys()].sort();const A=ks.map(k=>m.get(k));
   return{t:t('r_month'),h:[t('c_month'),t('c_sales'),t('c_cost'),t('gross'),t('c_exp'),t('c_net'),t('c_buy')],n:[1,2,3,4,5,6],r:ks.map(k=>{const x=m.get(k);const g=x.v-x.nc-x.c;const row=[mname(k),nf(x.v),nf(x.c),nf(g),nf(x.exp),nf(g-x.exp),nf(x.buy)];row.rc={5:g-x.exp<0?'red':'grn'};return row}),f:[t('total'),nf(sum(A,x=>x.v)),nf(sum(A,x=>x.c)),nf(sum(A,x=>x.v-x.nc-x.c)),nf(sum(A,x=>x.exp)),nf(sum(A,x=>x.v-x.nc-x.c-x.exp)),nf(sum(A,x=>x.buy))]}}
 function lastSold(){const m=new Map();for(const e of entries())if(e.k==='sale')for(const i of e.items||[])if(!m.has(i.p))m.set(i.p,e.d);return m}
@@ -913,6 +930,36 @@ function doExport(fmt){const c=expCtx;if(!c)return;const sel=($('#xc .on')||{}).
 async function copy(text){if(window.PK&&PK.native){PK.copy(text);toast(t('copied')+' ✓');return}try{await navigator.clipboard.writeText(text);toast(t('copied')+' ✓')}catch(e){const a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(t('copied')+' ✓')}catch(x){}a.remove()}}
 const fnSafe=s=>String(s).replace(/[^\p{L}\p{N} _-]/gu,'').trim();
 
+/* ---- Nepali date under every date box ---- */
+function decorateDates(){document.querySelectorAll('input[type=date]').forEach(i=>{if(!i.id)return;let n=i.nextElementSibling;if(!n||!n.classList.contains('bsl')){n=document.createElement('div');n.className='bsl';i.after(n)}
+  const b=i.value&&bsOf(i.value);const txt=b?(L?'वि.सं. ':'BS ')+bsStr(i.value):'';if(n.dataset.v!==i.value+L){n.dataset.v=i.value+L;n.innerHTML=`<span>${esc(txt)}</span><button type="button" data-bspk="${esc(i.id)}">${t('pickBS')} ▾</button><span class="bsp" hidden></span>`}})}
+function bsPicker(id){const i=document.getElementById(id);if(!i)return;const box=i.nextElementSibling.querySelector('.bsp');if(!box.hidden){box.hidden=true;return}
+  const b=bsOf(i.value||today())||{y:2083,m:1,d:1};const maxY=bsOf(today()).y;
+  const opt=(a,v,f)=>a.map(x=>`<option value="${x}" ${x===v?'selected':''}>${f(x)}</option>`).join('');
+  const days=(y,m)=>Array.from({length:bsLen(y,m)},(_,k)=>k+1);
+  box.innerHTML=`<select class="in" data-bsy>${opt(Array.from({length:maxY-2070+1},(_,k)=>2070+k),b.y,x=>L?npd(x):x)}</select><select class="in" data-bsm>${opt([1,2,3,4,5,6,7,8,9,10,11,12],b.m,x=>BSM[x-1][L])}</select><select class="in" data-bsd>${opt(days(b.y,b.m),b.d,x=>L?npd(x):x)}</select>`;box.hidden=false;
+  box.onchange=()=>{const y=+box.querySelector('[data-bsy]').value,m=+box.querySelector('[data-bsm]').value;const dd=box.querySelector('[data-bsd]');const keep=Math.min(+dd.value,bsLen(y,m));dd.innerHTML=opt(days(y,m),keep,x=>L?npd(x):x);let v=adOf(y,m,keep);if(v>today())v=today();i.value=v;i.dispatchEvent(new Event('change',{bubbles:true}));const s=i.nextElementSibling.querySelector('span');if(s)s.textContent=(L?'वि.सं. ':'BS ')+bsStr(v)}}
+new MutationObserver(()=>decorateDates()).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('change',e=>{if(e.target.type==='date'){const n=e.target.nextElementSibling;if(n&&n.classList.contains('bsl')){const s=n.querySelector('span');if(s)s.textContent=e.target.value?(L?'वि.सं. ':'BS ')+bsStr(e.target.value):''}}},true);
+
+/* ---- edit ledger entries & customer date filter ---- */
+function ledForm(kind,pid,lid){const M=kind==='c'?C:V,col=kind==='c'?'customers':'vendors';const c=M.get(pid);const x=c&&(c.led||{})[lid];if(!x)return;
+  const back=`data-${kind==='c'?'cust':'vend'}="${esc(pid)}"`;
+  if(x.t==='add'){openSheet(t('editEntry')+' · '+t('k_add'),`<label for="oa">${t('amount')}</label><input class="in" id="oa" inputmode="decimal" value="${num(x.a)}" style="font-size:22px;font-weight:800"><label for="edate">${t('date')}</label><input class="in" type="date" id="edate" value="${esc(x.d)}" max="${today()}"><label for="on">${t('note')}</label><input class="in" id="on" value="${esc(x.note||'')}">
+    <div class="btns"><button class="btn d" data-act="ledDel" data-k="${kind}" data-p="${esc(pid)}" data-l="${esc(lid)}">${I.trash}${t('del')}</button><button class="btn p" data-act="ledSave" data-k="${kind}" data-p="${esc(pid)}" data-l="${esc(lid)}">${t('save')}</button></div><div class="btns"><button class="btn w" ${back}>${t('cancel')}</button></div>`);return}
+  openSheet(t('k_'+(x.t==='pay'&&kind==='v'?'vpay':x.t)),`<div class="card"><div class="row"><div class="t"><b>${esc(nice(x.d))}</b><small>${esc(x.note||'')}${x.by?' · '+esc(x.by):''}</small></div><span class="amt">${rs2(x.a)}</span></div></div><p>${t('delEntryQ')}</p>
+  <div class="btns"><button class="btn" ${back}>${t('cancel')}</button><button class="btn d" data-act="ledDel" data-k="${kind}" data-p="${esc(pid)}" data-l="${esc(lid)}">${I.trash}${t('del')}</button></div>`)}
+async function ledSave(kind,pid,lid){const col=kind==='c'?'customers':'vendors';const x=((kind==='c'?C:V).get(pid).led||{})[lid];const a=num($('#oa').value);if(a<=0)return;const d=edate();
+  if(await guard(()=>db.doc(col+'/'+pid).update({led:{[lid]:{...x,a,d,ts:tsFor(d),note:$('#on').value.trim()}}})))kind==='c'?openCust(pid):openVend(pid)}
+async function ledDel(kind,pid,lid){const col=kind==='c'?'customers':'vendors';const x=((kind==='c'?C:V).get(pid).led||{})[lid];if(!x)return;
+  const day=D.find(y=>y.d===x.d&&y.e&&y.e[lid]);if(day){await delEntry(lid,x.d)}else if(!await guard(()=>db.doc(col+'/'+pid).update({led:{[lid]:null}})))return;
+  kind==='c'?openCust(pid):openVend(pid)}
+const cr={g:'all',f:'',t:''};
+function custRange(g){const td=today();cr.g=g;if(g==='all'){cr.f='';cr.t=''}else if(g==='month'){cr.f=monthStart(td);cr.t=td}else if(g==='m3'){let s=monthStart(td);for(let i=0;i<2;i++)s=monthStart(addDays(s,-1));cr.f=s;cr.t=td}const sh=$('#sheet');const [k,id]=(sh.dataset.live||'').split(':');if(k==='c')openCust(id,true);if(k==='v')openVend(id,true)}
+function ledR(c){const all=ledger(c);if(!cr.f&&!cr.t)return{open:null,lines:all,close:bal(c)};const f=cr.f||'0000',to=cr.t||'9999';const sg=x=>(x.t==='pay'?-1:1)*num(x.a);
+  const open=r2(all.filter(x=>x.d<f).reduce((a,x)=>a+sg(x),0));const lines=all.filter(x=>x.d>=f&&x.d<=to);return{open,lines,close:r2(open+lines.reduce((a,x)=>a+sg(x),0))}}
+const crUI=()=>`<div class="chips" style="padding-top:0">${[['all','all'],['month','month'],['m3','m3'],['custom','from']].map(([g,l])=>`<button data-ccr="${g}" class="${cr.g===g?'on':''}">${g==='custom'?t('from')+'…':t(l)}</button>`).join('')}</div>${cr.g==='custom'?`<div class="rng"><div><label for="crf">${t('from')}</label><input class="in" type="date" id="crf" value="${cr.f}" max="${today()}"></div><div><label for="crt">${t('to')}</label><input class="in" type="date" id="crt" value="${cr.t||today()}" max="${today()}"></div></div>`:''}`;
+
 /* ================= events ================= */
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
@@ -933,6 +980,10 @@ document.addEventListener('click',e=>{
   if(ds.lb){lb=ds.lb;lendCalc();return}
   if(ds.thm){setTheme(ds.thm,null);themeForm();return}
   if(ds.tac){setTheme(null,ds.tac);themeForm();return}
+  if(ds.tds){setTheme(null,null,ds.tds);themeForm();render();drawNav();return}
+  if(ds.bspk){bsPicker(ds.bspk);return}
+  if(ds.led){const [k,pid,lid]=ds.led.split('|');ledForm(k,pid,lid);return}
+  if(ds.ccr){custRange(ds.ccr);return}
   if(ds.cr2){document.querySelectorAll('#crs button').forEach(x=>x.classList.toggle('on',x===b));return}
   if(ds.xc){document.querySelectorAll('#xc button').forEach(x=>x.classList.toggle('on',x===b));return}
   if(ds.xf){doExport(ds.xf);return}
@@ -974,10 +1025,10 @@ document.addEventListener('click',e=>{
     delparty:async()=>{if(await guard(()=>db.doc((ds.kind==='c'?'customers/':'vendors/')+ds.id).delete())){closeSheet();render()}},
     paycust:()=>payForm(ds.id),olddue:()=>oldDueForm('c',ds.id),voldue:()=>oldDueForm('v',ds.id),saveold:()=>saveOld(ds.kind,ds.id),
     copyst:()=>copy(statement(C.get(ds.id))),
-    stimg:()=>{const c=C.get(ds.id);exportAs('png',`Udharo ${fnSafe(c.n)} ${today()}`,t('stHead')+' — '+c.n,c.ph||'',stTables(c))},
-    stpdf:()=>{const c=C.get(ds.id);exportAs('pdf',`Udharo ${fnSafe(c.n)} ${today()}`,t('stHead')+' — '+c.n,c.ph||'',stTables(c))},
-    vstimg:()=>{const c=V.get(ds.id);exportAs('png',`Supplier ${fnSafe(c.n)} ${today()}`,t('suppliersT')+' — '+c.n,c.ph||'',stTables(c,1))},
-    vstpdf:()=>{const c=V.get(ds.id);exportAs('pdf',`Supplier ${fnSafe(c.n)} ${today()}`,t('suppliersT')+' — '+c.n,c.ph||'',stTables(c,1))},
+    stimg:()=>{const c=C.get(ds.id);exportAs('png',`Udharo ${fnSafe(c.n)} ${today()}`,t('stHead')+' — '+c.n,(c.ph||'')+(crLabel()?' · '+crLabel():''),stTables(c))},
+    stpdf:()=>{const c=C.get(ds.id);exportAs('pdf',`Udharo ${fnSafe(c.n)} ${today()}`,t('stHead')+' — '+c.n,(c.ph||'')+(crLabel()?' · '+crLabel():''),stTables(c))},
+    vstimg:()=>{const c=V.get(ds.id);exportAs('png',`Supplier ${fnSafe(c.n)} ${today()}`,t('suppliersT')+' — '+c.n,(c.ph||'')+(crLabel()?' · '+crLabel():''),stTables(c,1))},
+    vstpdf:()=>{const c=V.get(ds.id);exportAs('pdf',`Supplier ${fnSafe(c.n)} ${today()}`,t('suppliersT')+' — '+c.n,(c.ph||'')+(crLabel()?' · '+crLabel():''),stTables(c,1))},
     recvpo:()=>receivePO(ds.id),copypo:()=>copy(poText(O.get(ds.id))),
     poimg:()=>{const o=O.get(ds.id);exportAs('png',`Order ${o.no} ${fnSafe(o.vn)}`,t('orderTo')+' #'+o.no+' — '+o.vn,nice(o.d),poTables(o))},
     popdf:()=>{const o=O.get(ds.id);exportAs('pdf',`Order ${o.no} ${fnSafe(o.vn)}`,t('orderTo')+' #'+o.no+' — '+o.vn,nice(o.d),poTables(o))},
@@ -987,6 +1038,7 @@ document.addEventListener('click',e=>{
     exportcs:()=>{const x=expCS;if(!x)return;exportSheet({name:`Sales ${fnSafe(x.nm)} ${ui.rf} to ${ui.rt}`,title:t('salesTo')+' '+x.nm,sub:rangeLabel(),opts:[['item',t('itemV')],['bills',t('billsV')],['both',t('both')]],tables:o=>o==='item'?[tItems(x.sl)]:o==='bills'?[x.bills]:[tItems(x.sl),x.bills]})},
     restore:()=>window.PK&&PK.restore(),checkupd:()=>window.PK&&PK.checkUpdate(true),
     lend:()=>lendForm(''),lendc:()=>lendForm(ds.id),dolend:doLend,themes:themeForm,
+    ledSave:()=>ledSave(ds.k,ds.p,ds.l),ledDel:()=>ledDel(ds.k,ds.p,ds.l),
     copydues:()=>copy(duesText()),
     saveshop:async()=>{const d={name:$('#sn').value.trim(),phone:$('#sp').value.trim()};if(await guard(()=>db.doc('settings/shop').set(d))){S=d;drawNav();toast(t('saved')+' ✓')}},
     dlcsv:()=>saveFile(`Pasal entries ${today()}.csv`,csv([['date','time','type','paid by','customer/supplier','taken by','items','total','paid','due','note'],...entries().reverse().map(e=>[e.d,hm(e.ts),e.k+(e.dir?'-'+e.dir:''),e.k==='xfer'?e.from+'>'+e.to:(e.m||'cash'),e.cn||e.party||e.cat||'',e.by||'',(e.items||[]).map(i=>i.q+'x '+iname(i)+' @'+i.r).join('; '),e.tot??e.a,e.paid??'',e.k==='sale'||e.k==='buy'?r2(e.tot-e.paid):'',e.note||''])])),
@@ -1000,6 +1052,7 @@ $('#sbg').addEventListener('click',e=>{if(e.target.id==='sbg')closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();if(e.key==='Enter'&&e.target.id==='fqin'){e.preventDefault();document.querySelector('[data-act=famsave]').click()}if(e.key==='Enter'&&e.target.id==='famin'){e.preventDefault();document.querySelector('[data-act=addfam]').click()}});
 document.addEventListener('change',async e=>{const x=e.target;
   if(x.id==='bd'){ui.day=x.value||today();rBook();return}
+  if(x.id==='crf'||x.id==='crt'){cr[x.id==='crf'?'f':'t']=x.value;if(cr.f&&cr.t&&cr.f>cr.t)[cr.f,cr.t]=[cr.t,cr.f];const [k,id]=($('#sheet').dataset.live||'').split(':');setTimeout(()=>{k==='c'?openCust(id,true):openVend(id,true)},0);return}
   if(x.id==='rf'||x.id==='rt'){ui[x.id]=x.value||today();if(ui.rf>ui.rt)[ui.rf,ui.rt]=[ui.rt,ui.rf];ui.rg='';rBook();return}
   if(x.id==='edate')ck.date=x.value||today();
   if(x.dataset.pid){const f=x.dataset.f,v=num(x.value);const p=P.get(x.dataset.pid);if(!p||num(p[f])===v)return;x.style.borderColor='#f5b400';
