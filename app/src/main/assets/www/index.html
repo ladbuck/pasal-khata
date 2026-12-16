@@ -12,6 +12,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0d1117);--card:light-dark(#ffffff,#161c26);--ink:light-dark(#0f172a,#eef2f8);--mut:light-dark(#64748b,#94a3b8);--line:light-dark(#e8ecf2,#242d3a);--acc:#2457e6;--acc2:light-dark(#eaf0ff,#1b2a4d);--red:light-dark(#dc2626,#f87171);--redbg:light-dark(#fdecec,#3a1c1f);--grn:light-dark(#15803d,#4ade80);--grnbg:light-dark(#e8f7ee,#16301f);--amb:light-dark(#b45309,#fbbf24);--ambbg:light-dark(#fff4e0,#3a2a10);--sh:0 1px 2px rgba(15,23,42,.04),0 4px 16px rgba(15,23,42,.06)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+button,.qa,.att,.row,.chips,nav,.hero,.top,h1,h2,.tot,.stat,.badge,label{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,.tb td{-webkit-user-select:text;user-select:text}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans","Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
 h1,h2,h3{line-height:1.15;margin:0;font-weight:800;letter-spacing:-.01em}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -290,6 +291,7 @@ remindT:['Send reminders','सम्झाउनुहोस्'],remindH:['Cust
 bkRem:['No backup for {d} days. Save one now so you never lose your records.','{d} दिनदेखि ब्याकअप छैन। रेकर्ड नहराओस् भनेर अहिले ब्याकअप राख्नुहोस्।'],bkNever:['You have never saved a backup. Save one now so you never lose your records.','अहिलेसम्म ब्याकअप राखिएको छैन। अहिले राख्नुहोस्।'],bkNow:['Save backup','ब्याकअप राख्नुहोस्'],
 importT:['Import from Excel / CSV','एक्सेल / CSV बाट ल्याउनुहोस्'],impProd:['Import products','सामान ल्याउनुहोस्'],impCust:['Import customers','ग्राहक ल्याउनुहोस्'],impSup:['Import suppliers','सप्लायर ल्याउनुहोस्'],impH:['Save your Excel sheet as CSV. First download the sample to see the columns.','एक्सेल सिटलाई CSV मा सेभ गर्नुहोस्। पहिला नमुना डाउनलोड गरेर कोलम हेर्नुहोस्।'],sampleF:['Sample file','नमुना फाइल'],chooseF:['Choose CSV file','CSV फाइल छान्नुहोस्'],impDone:['Imported: {a} new, {b} updated','ल्याइयो: {a} नयाँ, {b} अद्यावधिक'],impBad:['Could not read this file. Use the sample columns.','फाइल पढ्न सकिएन। नमुनाको कोलम प्रयोग गर्नुहोस्।'],
 vatT:['Rates are before 13% VAT (add VAT)','दर १३% भ्याट बाहेकको हो (भ्याट थप्ने)'],vatH:['Cost per unit will be saved with VAT included, because that is what you really paid.','भ्याट सहितको लागत मूल्य सेभ हुन्छ।'],pbAdjT:['Round off / bill discount (Rs, use − to reduce)','राउन्ड अफ / छुट (रु, घटाउन −)'],subT:['Items total','सामानको जम्मा'],vatAmt:['VAT 13%','भ्याट १३%'],inboxT:['Bills ready to add','थप्न तयार बिलहरू'],inboxH:['These purchase bills were sent with this update. Check them, then tap Add.','यी खरिद बिल यो अपडेटसँग आएका हुन्। हेरेर थप्नुहोस्।'],addAll:['Add these bills','यी बिल थप्नुहोस्'],skipT:['Not now','अहिले होइन'],
+editTiles:['Edit','मिलाउनुहोस्'],tilesT:['Arrange buttons','बटन मिलाउनुहोस्'],tilesH:['Use ↑ ↓ to move a button. Untick to hide buttons you do not use.','↑ ↓ ले बटन सार्नुहोस्। नचाहिने बटनको टिक हटाउनुहोस्।'],resetT:['Reset','पहिलेजस्तै'],
 r_sum:['Summary','सारांश'],r_pl:['Profit & Loss','नाफा-नोक्सान'],r_cb:['Cash book','नगद खाता'],r_expc:['Expenses','खर्च'],grossSales:['Sales (before discount)','बिक्री (छुट अघि)'],lessDisc:['Less: discount','घटाउ: छुट'],lessRet:['Less: returns','घटाउ: फिर्ता'],netSalesT:['Net sales','खुद बिक्री'],cogs:['Cost of goods sold','बेचिएको सामानको लागत'],grossP:['Gross profit','कुल नाफा'],opExp:['Expenses','खर्चहरू'],otherInc:['Other income (service charges)','अन्य आम्दानी (सेवा शुल्क)'],netP:['Net profit','खुद नाफा'],netL:['Net loss','खुद नोक्सान'],openBal:['Opening balance','सुरुको मौज्दात'],closeBal:['Closing balance','अन्तिम मौज्दात'],c_in:['In','आएको'],c_out:['Out','गएको'],c_bal:['Balance','बाँकी'],c_cat:['Category','शीर्षक'],c_share:['Share','हिस्सा'],noCostP:['Items without cost price are not counted in profit. Add cost prices in Stock.','लागत मूल्य नभएका सामान नाफामा गनिएका छैनन्।'],searchAll:['Search all entries (name, item, bill no.)','सबै कारोबार खोज्नुहोस् (नाम, सामान, बिल नं.)'],found:['found','भेटियो'],last7:['Last 7 days sales','पछिल्लो ७ दिनको बिक्री'],r_prod:['By product','सामान अनुसार'],r_cust:['By customer','ग्राहक अनुसार'],r_month:['By month','महिना अनुसार'],r_stock:['Stock & margin','मौज्दात र मार्जिन'],r_age:['Aging','पुरानो बाँकी'],r_price:['Price changes','मूल्य परिवर्तन'],
 c_date:['Date','मिति'],c_time:['Time','समय'],c_cust:['Customer','ग्राहक'],c_items:['Items','सामान'],c_total:['Total','जम्मा'],c_paid:['Paid','तिरेको'],c_due:['Due','बाँकी'],c_type:['Type','प्रकार'],c_bills:['Bills','बिल'],c_item:['Item','सामान'],c_qty:['Qty','संख्या'],c_sales:['Sales','बिक्री'],c_cost:['Cost','लागत'],c_profit:['Profit','नाफा'],c_mg:['Margin %','मार्जिन %'],
 c_month:['Month','महिना'],c_exp:['Expenses','खर्च'],c_net:['Net profit','खुद नाफा'],c_buy:['Purchases','खरिद'],c_stock:['Stock','मौज्दात'],c_price:['Price','मूल्य'],c_mrs:['Margin Rs','मार्जिन रु'],c_val:['Value at cost','मौज्दात मूल्य'],c_pot:['Profit if sold','बिक्री भए नाफा'],c_last:['Last sold','अन्तिम बिक्री'],c_days:['Days','दिन'],
@@ -473,15 +475,23 @@ function eLine(e,delBtn){
   const [ic,cl]=KI[e.k]||KI.sale;
   return `<div class="row" data-ev="${esc(e.id)}|${esc(e.d)}" style="cursor:pointer"><span class="ic sm ${cl}">${I[ic]}</span><div class="t"><b>${esc(title)}</b><small>${esc(sub)}</small></div><div class="amt ${neg?'red':e.k==='pay'||e.k==='cash'?'grn':''}">${e.k==='adj'&&!amt?`${num(e.q)>0?'+':''}${nf(e.q)} ${esc(e.u||'')}`:(neg?'−':e.k==='pay'||e.k==='cash'||e.k==='pret'?'+':'')+rs2(amt)}${tag}</div>${delBtn&&e.k==='buy'?`<button class="del" data-edp="${esc(e.id)}" data-day="${esc(e.d)}" aria-label="${t('editPur')}">${I.edit}</button>`:''}${delBtn?`<button class="del" data-del="${esc(e.id)}" data-day="${esc(e.d)}" aria-label="${t('del')}">${I.trash}</button>`:''}</div>`;
 }
+let TL={order:[],hide:[]};
+function allTiles(){return [['sale','sell','newSale',''],['pay','pay','recvPay','g'],['buy','buy','purchase',''],['vpay','payout','payVendor','r'],['exp','exp','expense','r'],['cashio','cash','cashIO','a'],['newpo','po','newPO',''],['newc','user','addCust1',''],['newp','plus','addProd1',''],['countgo','count','countMode',''],['salesgo','list','salesReg',''],['repgo','chart','reports',''],['lend','payout','lendT','r'],['purchgo','list','purchReg',''],['vendgo','truck','suppliers',''],['daygo','book','daybook',''],['backupgo','dl','backup',''],['remind','wa','remindT','g'],...(window.PK&&PK.native?[['checkupd','payout','updT','g']]:[])]}
+function tilesOrdered(a){const o=TL.order||[];return a.slice().sort((x,y)=>{const i=o.indexOf(x[0]),j=o.indexOf(y[0]);return (i<0?999+a.indexOf(x):i)-(j<0?999+a.indexOf(y):j)})}
+function tilesCard(){const a=tilesOrdered(allTiles());return a.map(([k,ic,lb,cl],i)=>`<div class="row"><label style="display:flex;align-items:center;gap:12px;flex:1;margin:0;cursor:pointer;color:var(--ink)"><input type="checkbox" data-tlh="${k}" ${TL.hide.includes(k)?'':'checked'} style="width:22px;height:22px"><span class="ic sm ${cl}">${I[ic]}</span><b style="font-size:15px">${t(lb)}</b></label><button class="btn sm" data-tlm="${k}|-1" ${i===0?'disabled':''} aria-label="Up" style="min-width:44px">↑</button><button class="btn sm" data-tlm="${k}|1" ${i===a.length-1?'disabled':''} aria-label="Down" style="min-width:44px">↓</button></div>`).join('')}
+function tilesForm(){openSheet(t('tilesT'),`<p class="help" style="margin-top:0">${t('tilesH')}</p><div class="card" id="tlcard">${tilesCard()}</div>
+  <div class="btns"><button class="btn" data-act="tilereset">${t('resetT')}</button><button class="btn p" data-close>${t('done')}</button></div>`)}
+async function tilesSave(){try{await db.doc('settings/tiles').set({order:TL.order,hide:TL.hide})}catch(e){}if(view==='home')rHome()}
 function rHome(){
   const d=today(),s=stats(d,d);
   const low=plist().filter(isLow);
   const tod=entries().filter(e=>e.d===d);
   const dues=clist().filter(c=>c.b>0),vd=vlist().filter(v=>v.b>0),op=[...O.values()].filter(o=>o.st==='open');
-  const qa=[['sale','sell','newSale',''],['pay','pay','recvPay','g'],['buy','buy','purchase',''],['vpay','payout','payVendor','r'],['exp','exp','expense','r'],['cashio','cash','cashIO','a'],['newpo','po','newPO',''],['newc','user','addCust1',''],['newp','plus','addProd1',''],['countgo','count','countMode',''],['salesgo','list','salesReg',''],['repgo','chart','reports',''],['lend','payout','lendT','r'],['purchgo','list','purchReg',''],['vendgo','truck','suppliers',''],['daygo','book','daybook',''],['backupgo','dl','backup',''],...(window.PK&&PK.native?[['checkupd','payout','updT','g']]:[])];
+  const qa=tilesOrdered(allTiles()).filter(x=>!TL.hide.includes(x[0]));
+  const qa0=[['sale','sell','newSale',''],['pay','pay','recvPay','g'],['buy','buy','purchase',''],['vpay','payout','payVendor','r'],['exp','exp','expense','r'],['cashio','cash','cashIO','a'],['newpo','po','newPO',''],['newc','user','addCust1',''],['newp','plus','addProd1',''],['countgo','count','countMode',''],['salesgo','list','salesReg',''],['repgo','chart','reports',''],['lend','payout','lendT','r'],['purchgo','list','purchReg',''],['vendgo','truck','suppliers',''],['daygo','book','daybook',''],['backupgo','dl','backup',''],...(window.PK&&PK.native?[['checkupd','payout','updT','g']]:[])];
   $('#v-home').innerHTML=`<div class="hero"><div class="l">${t('todaySales')}</div><div class="n">${rs(s.sales)}</div>
   <div class="s"><div><b>${rs(s.in)}</b><span>${t('cashIn')}</span></div><div><b>${rs(s.credit)}</b><span>${t('creditGiven')}</span></div><button data-act="cashio"><b>${rs(cashBal())}</b><span>${t('drawer')} ›</span></button></div></div>
-  <h2>${t('quick')}</h2><div class="qa">${qa.map(([a,ic,lb,cl])=>`<button data-act="${a}"><span class="ic ${cl}">${I[ic]}</span>${t(lb)}</button>`).join('')}</div>
+  <h2>${t('quick')}<button class="lk" data-act="tiles">${I.edit}${t('editTiles')}</button></h2><div class="qa">${qa.map(([a,ic,lb,cl])=>`<button data-act="${a}"><span class="ic ${cl}">${I[ic]}</span>${t(lb)}</button>`).join('')}</div>
   <h2>${t('attention')}</h2><div class="att">
    <button data-act="custgo"><span class="ic r">${I.credit}</span><b class="red">${rs(dues.reduce((a,c)=>a+c.b,0))}</b><span>${t('toCollect')} · ${dues.length} ${t('people')}</span></button>
    <button data-act="lowgo"><span class="ic a">${I.alert}</span><b>${low.length}</b><span>${t('lowStock')}</span></button>
@@ -1243,6 +1253,7 @@ document.addEventListener('click',e=>{
   if(ds.pty){ui.pty=ds.pty;rBook();return}
   if(ds.psv){ui.psv=ds.psv;rBook();return}
   if(ds.sv){ui.sv=ds.sv;rBook();return}
+  if(ds.tlm){const [k,d]=ds.tlm.split('|');const a=tilesOrdered(allTiles()).map(x=>x[0]);const i=a.indexOf(k),j=i+(+d);if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];TL.order=a;$('#tlcard').innerHTML=tilesCard();tilesSave();return}
   if(ds.rp){ui.rp=ds.rp;rBook();return}
   if(ds.imp){impForm(ds.imp);return}
   if(ds.wk){ui.day=ds.wk;ui.seg='day';go('book');return}
@@ -1332,7 +1343,7 @@ document.addEventListener('click',e=>{
     dldues:()=>saveFile(`Udharo list ${today()}.csv`,csv([['customer','phone','family','due'],...clist().filter(c=>c.b>0).sort((a,b)=>b.b-a.b).map(c=>[c.n,c.ph||'',(c.fam||[]).join('; '),c.b])])),
     dlstock:()=>saveFile(`Stock ${today()}.csv`,csv([['product','category','unit','stock','cost price','selling price','margin %','stock value'],...plist().map(p=>[p.n,cn(p.c),p.u,num(p.q),num(p.b),num(p.s),num(p.s)&&num(p.b)?r2((num(p.s)-num(p.b))/num(p.s)*100):'',r2(num(p.q)*num(p.b))])])),
     dljson:()=>{try{localStorage.setItem('pk_lastbk',String(Date.now()))}catch(e){}return saveFile(`Pasal backup ${today()}.json`,JSON.stringify({at:new Date().toISOString(),shop:S,products:Object.fromEntries(P),customers:Object.fromEntries(C),vendors:Object.fromEntries(V),orders:Object.fromEntries(O),days:D},null,1)).then(()=>render())},
-    inbadd:inboxAdd,inbskip:closeSheet,setpin:pinSetup,dopin:pinSave,offpin:pinOff,remind:remindList,impsample:()=>impSample(ds.k),
+    tiles:tilesForm,tilereset:()=>{TL={order:[],hide:[]};$('#tlcard').innerHTML=tilesCard();tilesSave()},inbadd:inboxAdd,inbskip:closeSheet,setpin:pinSetup,dopin:pinSave,offpin:pinOff,remind:remindList,impsample:()=>impSample(ds.k),
   })[a]?.();
 });
 $('#cartBtn').addEventListener('click',()=>checkout());
@@ -1355,6 +1366,7 @@ document.addEventListener('input',e=>{const x=e.target;
   if(x.dataset.pbf){pbInput(x);return}
   if(x.id==='cpaid'&&$('#pbtot')){x.dataset.touched='1';pbTot();return}
   if(x.id==='pbadj'||x.id==='pbvat'){pbTot();return}
+  if(x.dataset.tlh){const k=x.dataset.tlh;TL.hide=x.checked?TL.hide.filter(h=>h!==k):[...TL.hide,k];tilesSave();return}
   if(x.id==='la'||x.id==='lf'||x.id==='lba'){lendCalc();return}
   if(x.id==='qa'||(x.id==='cpaid'&&$('#qa'))){if(x.id==='cpaid')x.dataset.touched='1';qbCalc();return}
   if(x.dataset.cq){const c=cart[mode].get(x.dataset.cq);if(c){c.q=Math.max(0,num(x.value));if(!c.q)cart[mode].delete(x.dataset.cq);refreshTot();cartBar();grid()}return}
@@ -1383,6 +1395,7 @@ go(location.hash.slice(1)||'home');
   db.collection('vendors').onSnapshot(s=>{V=mp(s);mark('v',s);render()},err);
   db.collection('pos').onSnapshot(s=>{O=mp(s);mark('o',s);render()},err);
   db.collection('days').orderBy('d','desc').limit(500).onSnapshot(s=>{D=s.docs.map(d=>d.data());mark('d',s);render()},err);
+  db.doc('settings/tiles').onSnapshot(s=>{const d=s.exists?s.data():{};TL={order:d.order||[],hide:d.hide||[]};if(view==='home')rHome()},()=>{});
   db.doc('settings/inbox').onSnapshot(s=>{INB=(s.exists&&s.data().done)||[];setTimeout(inboxCheck,2500)},()=>{});
   db.doc('settings/lock').onSnapshot(s=>{LK.h=(s.exists&&s.data().h)||'';mark('l',s);showLock();if(view==='book'&&ui.seg==='set')rBook()},err);
   db.doc('settings/shop').onSnapshot(s=>{if(s.exists)S={...S,...s.data()};mark('s',s);drawNav()},err);
