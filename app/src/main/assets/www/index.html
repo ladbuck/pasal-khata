@@ -54,6 +54,7 @@ section.v{display:none}section.v.on{display:block;animation:fade .2s ease}
 .hero .s span{font-size:11.5px;opacity:.9;line-height:1.25;display:block}
 h2{font-size:18px;margin:26px 0 12px;display:flex;align-items:center;gap:8px}
 h2 .lk{margin-left:auto;font-size:14px;font-weight:700;color:var(--acc);padding:6px 0}
+.qg{font-size:13px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:16px 2px 8px}.qg:first-of-type{margin-top:4px}
 .qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .qa button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px 12px;background:var(--card);border-radius:18px;box-shadow:var(--sh);font-size:12px;font-weight:700;line-height:1.2;text-align:center;min-height:98px}
 .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--acc2);color:var(--acc);flex:none}
@@ -157,6 +158,7 @@ main svg,.sheet svg,#cartbar svg{width:22px;height:22px}
 .rng label{margin:0 0 4px}
 </style>
 <section class="v" id="v-book"></section>
+<section class="v" id="v-reg"></section>
 </main>
 <div id="cartbar"><button id="cartBtn"></button></div>
 
@@ -294,6 +296,7 @@ vatT:['Rates are before 13% VAT (add VAT)','दर १३% भ्याट ब�
 editTiles:['Edit','मिलाउनुहोस्'],tilesT:['Arrange buttons','बटन मिलाउनुहोस्'],tilesH:['Use ↑ ↓ to move a button. Untick to hide buttons you do not use.','↑ ↓ ले बटन सार्नुहोस्। नचाहिने बटनको टिक हटाउनुहोस्।'],resetT:['Reset','पहिलेजस्तै'],
 discGivenT:['Discount given (Rs)','दिएको छुट (रु)'],discRecvT:['Discount received (Rs)','पाएको छुट (रु)'],discH:['Discount reduces the balance without any money moving.','छुटले पैसा नचलाई बाँकी घटाउँछ।'],restDisc:['Rest as discount','बाँकी छुटमा'],dueAfter:['Balance after this','यसपछि बाँकी'],discWord:['discount','छुट'],discPayG:['Less: discount on payments received','घटाउ: भुक्तानी लिँदा दिएको छुट'],discPayR:['Discount from suppliers','सप्लायरबाट पाएको छुट'],
 delBlocked:['This product is used in {n} bill(s) — sales, purchases, returns or orders. It cannot be deleted, so those records stay correct.','यो सामान {n} वटा बिलमा छ (बिक्री, खरिद, फिर्ता वा अर्डर)। रेकर्ड सही राख्न यसलाई मेटाउन मिल्दैन।'],delBlockedH:['If you no longer sell it, set its stock to 0. To remove it fully, first delete those bills.','अब नबेच्ने भए मौज्दात ० बनाउनुहोस्। पूरै हटाउन पहिले ती बिल मेटाउनुहोस्।'],seeHist:['See where it is used','कहाँ प्रयोग भयो हेर्नुहोस्'],
+d30:['30 days','३० दिन'],g_sell:['Sales & customers','बिक्री र ग्राहक'],g_buy:['Purchases & suppliers','खरिद र सप्लायर'],g_stock:['Stock','मौज्दात'],g_money:['Cash & expenses','नगद र खर्च'],g_reg:['Registers & reports','रजिस्टर र रिपोर्ट'],g_app:['App & backup','एप र ब्याकअप'],ordersReg:['Purchase orders','खरिद अर्डर'],subReg:['Tap a row to see or edit it','हेर्न वा सच्याउन थिच्नुहोस्'],backHome:['Back','फर्कनुहोस्'],
 r_sum:['Summary','सारांश'],r_pl:['Profit & Loss','नाफा-नोक्सान'],r_cb:['Cash book','नगद खाता'],r_expc:['Expenses','खर्च'],grossSales:['Sales (before discount)','बिक्री (छुट अघि)'],lessDisc:['Less: discount','घटाउ: छुट'],lessRet:['Less: returns','घटाउ: फिर्ता'],netSalesT:['Net sales','खुद बिक्री'],cogs:['Cost of goods sold','बेचिएको सामानको लागत'],grossP:['Gross profit','कुल नाफा'],opExp:['Expenses','खर्चहरू'],otherInc:['Other income (service charges)','अन्य आम्दानी (सेवा शुल्क)'],netP:['Net profit','खुद नाफा'],netL:['Net loss','खुद नोक्सान'],openBal:['Opening balance','सुरुको मौज्दात'],closeBal:['Closing balance','अन्तिम मौज्दात'],c_in:['In','आएको'],c_out:['Out','गएको'],c_bal:['Balance','बाँकी'],c_cat:['Category','शीर्षक'],c_share:['Share','हिस्सा'],noCostP:['Items without cost price are not counted in profit. Add cost prices in Stock.','लागत मूल्य नभएका सामान नाफामा गनिएका छैनन्।'],searchAll:['Search all entries (name, item, bill no.)','सबै कारोबार खोज्नुहोस् (नाम, सामान, बिल नं.)'],found:['found','भेटियो'],last7:['Last 7 days sales','पछिल्लो ७ दिनको बिक्री'],r_prod:['By product','सामान अनुसार'],r_cust:['By customer','ग्राहक अनुसार'],r_month:['By month','महिना अनुसार'],r_stock:['Stock & margin','मौज्दात र मार्जिन'],r_age:['Aging','पुरानो बाँकी'],r_price:['Price changes','मूल्य परिवर्तन'],
 c_date:['Date','मिति'],c_time:['Time','समय'],c_cust:['Customer','ग्राहक'],c_items:['Items','सामान'],c_total:['Total','जम्मा'],c_paid:['Paid','तिरेको'],c_due:['Due','बाँकी'],c_type:['Type','प्रकार'],c_bills:['Bills','बिल'],c_item:['Item','सामान'],c_qty:['Qty','संख्या'],c_sales:['Sales','बिक्री'],c_cost:['Cost','लागत'],c_profit:['Profit','नाफा'],c_mg:['Margin %','मार्जिन %'],
 c_month:['Month','महिना'],c_exp:['Expenses','खर्च'],c_net:['Net profit','खुद नाफा'],c_buy:['Purchases','खरिद'],c_stock:['Stock','मौज्दात'],c_price:['Price','मूल्य'],c_mrs:['Margin Rs','मार्जिन रु'],c_val:['Value at cost','मौज्दात मूल्य'],c_pot:['Profit if sold','बिक्री भए नाफा'],c_last:['Last sold','अन्तिम बिक्री'],c_days:['Days','दिन'],
@@ -384,7 +387,7 @@ let P=new Map(),C=new Map(),V=new Map(),O=new Map(),D=[],S={name:'',phone:''};
 let view='home',mode='sell';
 const cart={sell:new Map(),buy:new Map(),po:new Map()};
 const ck={way:'cash',cust:'',by:'',vid:'',po:'',date:today()};
-const ui={q:'',cat:'all',sq:'',scat:'all',count:false,cq:'',ctab:'c',seg:'day',day:today(),rg:'month',rf:'',rt:today(),ty:'all',sv:'bills',pty:'all',psv:'bills',rp:'sum'};
+const ui={q:'',cat:'all',sq:'',scat:'all',count:false,cq:'',ctab:'c',seg:'day',day:today(),rg:'d30',rf:'',rt:today(),ty:'all',sv:'bills',pty:'all',psv:'bills',rp:'sum'};
 
 function entries(){const a=[];for(const day of D){const e=day.e||{};for(const k in e){const x=e[k];if(x&&typeof x==='object'&&x.k)a.push({...x,d:day.d})}}return a.sort((a,b)=>b.d.localeCompare(a.d)||b.ts-a.ts)}
 const isNeg=t=>t==='pay'||t==='ret';
@@ -423,18 +426,18 @@ function themeForm(){openSheet(t('theme'),`<label style="margin-top:0">${t('mode
   <label>${t('colourT')}</label><div class="pick" style="grid-template-columns:repeat(3,minmax(0,1fr))">${Object.entries(ACC).map(([k,c])=>`<button data-tac="${k}" class="${TH.a===k?'on':''}" style="display:flex;align-items:center;justify-content:center;gap:8px"><span style="width:22px;height:22px;border-radius:50%;background:${c}"></span>${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div>
   <label>${t('dateStyle')}</label><div class="pick" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[['both','dsBoth'],['bs','dsBS'],['ad','dsAD']].map(([k,l])=>`<button data-tds="${k}" class="${TH.ds===k?'on':''}">${t(l)}</button>`).join('')}</div>
   <div class="btns"><button class="btn p w" data-close>${t('done')}</button></div>`)}
-const SUB={home:'subHome',sell:'subSell',stock:'subStock',credit:'subCredit',book:'subBook'};
+const SUB={reg:'subReg',home:'subHome',sell:'subSell',stock:'subStock',credit:'subCredit',book:'subBook'};
 function drawNav(){
   const nb=v=>`<button data-go="${v}" class="${v===view?'on':''}" aria-label="${t(v)}">${I[v]}${t(v)}</button>`;
   $('#navw').innerHTML=nb('home')+nb('credit')+`<button data-act="sale" class="fab ${view==='sell'?'on':''}" aria-label="${t('sell')}"><span>${I.sell}</span>${t('sell')}</button>`+nb('stock')+nb('book');
   $('#langTx').textContent=L?'English':'नेपाली';
   const sm=view==='sell'&&mode!=='sell';
-  $('#ttl').firstChild.textContent=view==='home'?(S.name||'Pasal Khata'):sm?t(mode==='buy'?'purchase':'newPO'):t(view);
+  $('#ttl').firstChild.textContent=view==='home'?(S.name||'Pasal Khata'):view==='reg'?t({sales:'salesReg',purch:'purchReg',day:'daybook',ord:'ordersReg',rep:'reports'}[ui.reg]||'reports'):sm?t(mode==='buy'?'purchase':'newPO'):t(view);
   $('#sub').textContent=view==='home'?new Date().toLocaleDateString(L?'ne-NP':'en-GB',{weekday:'long'})+', '+nice(today()):sm?t(mode==='buy'?'subBuy':'subPO'):t(SUB[view]);
 }
-function go(v){if(!['home','sell','stock','credit','book'].includes(v))v='home';view=v;try{if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}catch(e){}document.querySelectorAll('section.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));drawNav();render();scrollTo(0,0)}
+function go(v){if(!['home','sell','stock','credit','book','reg'].includes(v))v='home';if(v==='reg'&&!ui.reg)v='home';view=v;try{if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}catch(e){}document.querySelectorAll('section.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));drawNav();render();scrollTo(0,0)}
 function render(){
-  ({home:rHome,sell:rSell,stock:rStock,credit:rCredit,book:rBook})[view]();
+  ({home:rHome,sell:rSell,stock:rStock,credit:rCredit,book:rBook,reg:rBook})[view]();
   cartBar();
   const sh=$('#sheet');if($('#sbg').classList.contains('on')&&sh.dataset.live&&!sh.contains(document.activeElement)){const [k,id]=sh.dataset.live.split(':');if(k==='c')openCust(id,true);if(k==='v')openVend(id,true)}
 }
@@ -478,9 +481,10 @@ function eLine(e,delBtn){
   return `<div class="row" data-ev="${esc(e.id)}|${esc(e.d)}" style="cursor:pointer"><span class="ic sm ${cl}">${I[ic]}</span><div class="t"><b>${esc(title)}</b><small>${esc(sub)}</small></div><div class="amt ${neg?'red':e.k==='pay'||e.k==='cash'?'grn':''}">${e.k==='adj'&&!amt?`${num(e.q)>0?'+':''}${nf(e.q)} ${esc(e.u||'')}`:(neg?'−':e.k==='pay'||e.k==='cash'||e.k==='pret'?'+':'')+rs2(amt)}${tag}</div>${delBtn&&e.k==='buy'?`<button class="del" data-edp="${esc(e.id)}" data-day="${esc(e.d)}" aria-label="${t('editPur')}">${I.edit}</button>`:''}${delBtn?`<button class="del" data-del="${esc(e.id)}" data-day="${esc(e.d)}" aria-label="${t('del')}">${I.trash}</button>`:''}</div>`;
 }
 let TL={order:[],hide:[]};
+const TG=[['sell',['sale','pay','newc','lend','remind']],['buy',['buy','vpay','newpo','vendgo']],['stock',['newp','countgo']],['money',['exp','cashio']],['reg',['salesgo','purchgo','daygo','repgo']],['app',['backupgo','checkupd']]];
 function allTiles(){return [['sale','sell','newSale',''],['pay','pay','recvPay','g'],['buy','buy','purchase',''],['vpay','payout','payVendor','r'],['exp','exp','expense','r'],['cashio','cash','cashIO','a'],['newpo','po','newPO',''],['newc','user','addCust1',''],['newp','plus','addProd1',''],['countgo','count','countMode',''],['salesgo','list','salesReg',''],['repgo','chart','reports',''],['lend','payout','lendT','r'],['purchgo','list','purchReg',''],['vendgo','truck','suppliers',''],['daygo','book','daybook',''],['backupgo','dl','backup',''],['remind','wa','remindT','g'],...(window.PK&&PK.native?[['checkupd','payout','updT','g']]:[])]}
-function tilesOrdered(a){const o=TL.order||[];return a.slice().sort((x,y)=>{const i=o.indexOf(x[0]),j=o.indexOf(y[0]);return (i<0?999+a.indexOf(x):i)-(j<0?999+a.indexOf(y):j)})}
-function tilesCard(){const a=tilesOrdered(allTiles());return a.map(([k,ic,lb,cl],i)=>`<div class="row"><label style="display:flex;align-items:center;gap:12px;flex:1;margin:0;cursor:pointer;color:var(--ink)"><input type="checkbox" data-tlh="${k}" ${TL.hide.includes(k)?'':'checked'} style="width:22px;height:22px"><span class="ic sm ${cl}">${I[ic]}</span><b style="font-size:15px">${t(lb)}</b></label><button class="btn sm" data-tlm="${k}|-1" ${i===0?'disabled':''} aria-label="Up" style="min-width:44px">↑</button><button class="btn sm" data-tlm="${k}|1" ${i===a.length-1?'disabled':''} aria-label="Down" style="min-width:44px">↓</button></div>`).join('')}
+function tilesOrdered(a){const o=TL.order||[];return a.slice().sort((x,y)=>{const i=o.indexOf(x[0]),j=o.indexOf(y[0]);const f=TG.flatMap(g=>g[1]);return (i<0?999+f.indexOf(x[0]):i)-(j<0?999+f.indexOf(y[0]):j)})}
+function tilesCard(){const all=tilesOrdered(allTiles());return TG.map(([g,ks])=>{const a=all.filter(x=>ks.includes(x[0]));return `<div class="qg" style="padding:12px 16px 4px">${t('g_'+g)}</div>`+a.map(([k,ic,lb,cl],i)=>`<div class="row"><label style="display:flex;align-items:center;gap:12px;flex:1;margin:0;cursor:pointer;color:var(--ink)"><input type="checkbox" data-tlh="${k}" ${TL.hide.includes(k)?'':'checked'} style="width:22px;height:22px"><span class="ic sm ${cl}">${I[ic]}</span><b style="font-size:15px">${t(lb)}</b></label><button class="btn sm" data-tlm="${k}|-1" ${i===0?'disabled':''} aria-label="Up" style="min-width:44px">↑</button><button class="btn sm" data-tlm="${k}|1" ${i===a.length-1?'disabled':''} aria-label="Down" style="min-width:44px">↓</button></div>`).join('')}).join('')}
 function tilesForm(){openSheet(t('tilesT'),`<p class="help" style="margin-top:0">${t('tilesH')}</p><div class="card" id="tlcard">${tilesCard()}</div>
   <div class="btns"><button class="btn" data-act="tilereset">${t('resetT')}</button><button class="btn p" data-close>${t('done')}</button></div>`)}
 async function tilesSave(){try{await db.doc('settings/tiles').set({order:TL.order,hide:TL.hide})}catch(e){}if(view==='home')rHome()}
@@ -493,7 +497,7 @@ function rHome(){
   const qa0=[['sale','sell','newSale',''],['pay','pay','recvPay','g'],['buy','buy','purchase',''],['vpay','payout','payVendor','r'],['exp','exp','expense','r'],['cashio','cash','cashIO','a'],['newpo','po','newPO',''],['newc','user','addCust1',''],['newp','plus','addProd1',''],['countgo','count','countMode',''],['salesgo','list','salesReg',''],['repgo','chart','reports',''],['lend','payout','lendT','r'],['purchgo','list','purchReg',''],['vendgo','truck','suppliers',''],['daygo','book','daybook',''],['backupgo','dl','backup',''],...(window.PK&&PK.native?[['checkupd','payout','updT','g']]:[])];
   $('#v-home').innerHTML=`<div class="hero"><div class="l">${t('todaySales')}</div><div class="n">${rs(s.sales)}</div>
   <div class="s"><div><b>${rs(s.in)}</b><span>${t('cashIn')}</span></div><div><b>${rs(s.credit)}</b><span>${t('creditGiven')}</span></div><button data-act="cashio"><b>${rs(cashBal())}</b><span>${t('drawer')} ›</span></button></div></div>
-  <h2>${t('quick')}<button class="lk" data-act="tiles">${I.edit}${t('editTiles')}</button></h2><div class="qa">${qa.map(([a,ic,lb,cl])=>`<button data-act="${a}"><span class="ic ${cl}">${I[ic]}</span>${t(lb)}</button>`).join('')}</div>
+  <h2>${t('quick')}<button class="lk" data-act="tiles">${I.edit}${t('editTiles')}</button></h2>${TG.map(([g,ks])=>{const its=qa.filter(x=>ks.includes(x[0]));return its.length?`<div class="qg">${t('g_'+g)}</div><div class="qa">${its.map(([a,ic,lb,cl])=>`<button data-act="${a}"><span class="ic ${cl}">${I[ic]}</span>${t(lb)}</button>`).join('')}</div>`:''}).join('')}
   <h2>${t('attention')}</h2><div class="att">
    <button data-act="custgo"><span class="ic r">${I.credit}</span><b class="red">${rs(dues.reduce((a,c)=>a+c.b,0))}</b><span>${t('toCollect')} · ${dues.length} ${t('people')}</span></button>
    <button data-act="lowgo"><span class="ic a">${I.alert}</span><b>${low.length}</b><span>${t('lowStock')}</span></button>
@@ -1021,8 +1025,8 @@ const sum=(a,f)=>a.reduce((s,x)=>s+num(f(x)),0);
 function inRange(){return entries().filter(e=>e.d>=ui.rf&&e.d<=ui.rt)}
 function rangeLabel(){return ui.rf===ui.rt?nice(ui.rf):nice(ui.rf)+' – '+nice(ui.rt)}
 function monthStart(d){if(TH.ds!=='ad'){const b=bsOf(d);if(b)return adOf(b.y,b.m,1)}return d.slice(0,8)+'01'}
-function setRange(g){const td=today();ui.rg=g;if(g==='today'){ui.rf=ui.rt=td}else if(g==='week'){ui.rf=addDays(td,-6);ui.rt=td}else if(g==='month'){ui.rf=monthStart(td);ui.rt=td}else if(g==='lastm'){ui.rt=addDays(monthStart(td),-1);ui.rf=monthStart(ui.rt)}else if(g==='allTime'){const es=entries();ui.rf=es.length?es[es.length-1].d:td;ui.rt=td}}
-const rangeUI=()=>`<div class="chips" style="padding-top:0">${['today','week','month','lastm','allTime'].map(g=>`<button data-rg="${g}" class="${ui.rg===g?'on':''}">${t(g)}</button>`).join('')}</div><div class="rng"><div><label for="rf">${t('from')}</label><input class="in" type="date" id="rf" value="${ui.rf}" max="${today()}"></div><div><label for="rt">${t('to')}</label><input class="in" type="date" id="rt" value="${ui.rt}" max="${today()}"></div></div>`;
+function setRange(g){const td=today();ui.rg=g;if(g==='today'){ui.rf=ui.rt=td}else if(g==='week'){ui.rf=addDays(td,-6);ui.rt=td}else if(g==='d30'){ui.rf=addDays(td,-29);ui.rt=td}else if(g==='month'){ui.rf=monthStart(td);ui.rt=td}else if(g==='lastm'){ui.rt=addDays(monthStart(td),-1);ui.rf=monthStart(ui.rt)}else if(g==='allTime'){const es=entries();ui.rf=es.length?es[es.length-1].d:td;ui.rt=td}}
+const rangeUI=()=>`<div class="chips" style="padding-top:0">${['today','week','d30','month','lastm','allTime'].map(g=>`<button data-rg="${g}" class="${ui.rg===g?'on':''}">${t(g)}</button>`).join('')}</div><div class="rng"><div><label for="rf">${t('from')}</label><input class="in" type="date" id="rf" value="${ui.rf}" max="${today()}"></div><div><label for="rt">${t('to')}</label><input class="in" type="date" id="rt" value="${ui.rt}" max="${today()}"></div></div>`;
 function salesOf(){return inRange().filter(e=>e.k==='sale'&&(ui.ty==='all'||billType(e)===ui.ty))}
 function tBills(sl){const r=[...sl].reverse().map(e=>{const ty=billType(e);const row=[short(e.d),hm(e.ts),(e.cn||t('c_walk'))+(e.by?' ('+e.by+')':''),(e.items||[]).map(i=>i.q+'× '+iname(i)).join(', '),nf(e.tot),nf(e.paid),nf(Math.max(0,e.tot-e.paid)),t('t_'+ty)+(num(e.paid)>0&&e.m&&e.m!=='cash'?' · '+t('m_'+e.m):'')];row.rc={6:ty!=='cash'?'red':''};return row});
   return{t:t('billsV'),h:[t('c_date'),t('c_time'),t('c_cust'),t('c_items'),t('c_total'),t('c_paid'),t('c_due'),t('c_type')],n:[4,5,6],w:[3],r,f:[t('total'),'',sl.length+' '+t('c_bills').toLowerCase(),'',nf(sum(sl,e=>e.tot)),nf(sum(sl,e=>e.paid)),nf(sum(sl,e=>Math.max(0,e.tot-e.paid))),'']}}
@@ -1150,7 +1154,8 @@ function bookSearch(){const el=$('#bsr');if(!el)return;const q=(ui.bsq||'').trim
   const r=entries().filter(hit);el.innerHTML=`<h2 style="margin-top:6px">${r.length} ${t('found')}</h2><div class="card">${r.slice(0,60).map(e=>eLine(e).replace('<small>',`<small>${esc(short(e.d))} · `)).join('')||`<div class="empty">${t('nothing')}</div>`}</div>`}
 function rBook(){
   const segs=[['day','daybook'],['sales','salesT'],['purch','purchT'],['ord','orders'],['rep','reports'],['set','backup']];
-  let h=`<div class="chips" style="padding-top:0">${segs.map(([s,l])=>`<button data-seg="${s}" class="${ui.seg===s?'on':''}">${t(l)}</button>`).join('')}</div><div style="height:8px"></div>`;
+  const inReg=view==='reg';if(inReg)ui.seg=ui.reg;
+  let h=inReg?`<button class="btn sm" data-go="home" style="margin:0 0 12px">← ${t('backHome')}</button>`:`<div class="chips" style="padding-top:0">${segs.map(([s,l])=>`<button data-seg="${s}" class="${ui.seg===s?'on':''}">${t(l)}</button>`).join('')}</div><div style="height:8px"></div>`;
   if(ui.seg==='day'){const es=entries().filter(e=>e.d===ui.day);const s=stats(ui.day,ui.day);
     h+=`<div class="srch" style="margin:0 0 4px"><span>${I.search}</span><input id="bsq" placeholder="${t('searchAll')}" value="${esc(ui.bsq||'')}" autocomplete="off"></div><div id="bsr"></div><label for="bd">${t('date')}</label><input class="in" type="date" id="bd" value="${ui.day}" max="${today()}">
     <div class="stat" style="margin-top:12px"><div class="hi"><b>${rs(s.sales)}</b><span>${t('sales')}</span></div><div><b class="grn">${rs(s.in)}</b><span>${t('cashIn')}</span></div>${moneyTiles()}</div>
@@ -1182,7 +1187,7 @@ function rBook(){
     <h2>${t('importT')}</h2><p class="help" style="margin-top:-6px">${t('impH')}</p><div class="card">${[['p','impProd'],['c','impCust'],['v','impSup']].map(([k,l])=>`<button class="row" data-imp="${k}"><span class="ic sm g">${I.payout}</span><div class="t"><b>${t(l)}</b></div><span class="chev">${I.chev}</span></button>`).join('')}</div>
     <h2>${t('backup')}</h2><p class="help" style="margin-top:-6px">${t('backupHelp')}</p><div class="card">${[['dlcsv','dlSales'],['dldues','dlDues'],['dlstock','dlStock'],['dljson','dlBackup']].map(([a,l])=>`<button class="row" data-act="${a}"><span class="ic sm">${I.dl}</span><div class="t"><b>${t(l)}</b></div><span class="chev">${I.chev}</span></button>`).join('')}</div>
     ${window.PK&&PK.native?`<h2>${t('appT')}</h2><div class="card"><button class="row" data-act="restore"><span class="ic sm a">${I.pay}</span><div class="t"><b>${t('restoreT')}</b><small>${t('restoreH')}</small></div><span class="chev">${I.chev}</span></button><button class="row" data-act="checkupd"><span class="ic sm g">${I.payout}</span><div class="t"><b>${t('updT')}</b><small>${t('verT')} ${esc(PK.version())}</small></div><span class="chev">${I.chev}</span></button></div>`:''}`}
-  $('#v-book').innerHTML=h;if(ui.seg==='day'&&ui.bsq)bookSearch();
+  $(inReg?'#v-reg':'#v-book').innerHTML=h;if(ui.seg==='day'&&ui.bsq)bookSearch();
 }
 
 /* ================= export ================= */
@@ -1259,7 +1264,7 @@ document.addEventListener('click',e=>{
   if(ds.pty){ui.pty=ds.pty;rBook();return}
   if(ds.psv){ui.psv=ds.psv;rBook();return}
   if(ds.sv){ui.sv=ds.sv;rBook();return}
-  if(ds.tlm){const [k,d]=ds.tlm.split('|');const a=tilesOrdered(allTiles()).map(x=>x[0]);const i=a.indexOf(k),j=i+(+d);if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];TL.order=a;$('#tlcard').innerHTML=tilesCard();tilesSave();return}
+  if(ds.tlm){const [k,d]=ds.tlm.split('|');const a=tilesOrdered(allTiles()).map(x=>x[0]);const grp=(TG.find(g=>g[1].includes(k))||[0,[]])[1];const gi=a.filter(x=>grp.includes(x));const p=gi.indexOf(k),q=p+(+d);if(q<0||q>=gi.length)return;const i=a.indexOf(k),j=a.indexOf(gi[q]);[a[i],a[j]]=[a[j],a[i]];TL.order=a;$('#tlcard').innerHTML=tilesCard();tilesSave();return}
   if(ds.rp){ui.rp=ds.rp;rBook();return}
   if(ds.imp){impForm(ds.imp);return}
   if(ds.wk){ui.day=ds.wk;ui.seg='day';go('book');return}
@@ -1305,7 +1310,7 @@ document.addEventListener('click',e=>{
     buyv:()=>purchaseForm(ds.id),newpov:()=>{startMode('po');ck.vid=ds.id},
     pay:()=>payForm(''),vpay:()=>vpayForm(''),vpayv:()=>vpayForm(ds.id),exp:expForm,cashio:cashForm,
     lowgo:()=>{ui.scat='low';ui.count=false;$('#v-stock').dataset.sh='';go('stock')},countgo:()=>{ui.count=true;$('#v-stock').dataset.sh='';go('stock')},
-    repgo:()=>{ui.seg='rep';ui.rp='sum';go('book')},salesgo:()=>{ui.seg='sales';go('book')},daygo:()=>{ui.seg='day';ui.day=today();go('book')},ordgo:()=>{ui.seg='ord';go('book')},agego:()=>{ui.seg='rep';ui.rp='age';go('book')},
+    repgo:()=>{ui.reg='rep';ui.rp='sum';go('reg')},salesgo:()=>{ui.reg='sales';go('reg')},daygo:()=>{ui.reg='day';ui.day=today();go('reg')},ordgo:()=>{ui.reg='ord';go('reg')},agego:()=>{ui.seg='rep';ui.rp='age';go('book')},
     vendgo:()=>{ui.ctab='v';$('#v-credit').dataset.sh='';go('credit')},custgo:()=>{ui.ctab='c';$('#v-credit').dataset.sh='';go('credit')},
     dosale:doSale,dobuy:doBuy,dopo:doPO,dopay:doPay,dovpay:doVPay,doexp:doExp,docash:doCash,dodel:()=>delEntry(ds.id,ds.d),
     newp:()=>prodForm(''),savep:()=>saveProd(ds.id),addpk:()=>$('#pkrows').insertAdjacentHTML('beforeend',packRow({})),
@@ -1337,7 +1342,7 @@ document.addEventListener('click',e=>{
     newpq:()=>prodForm('',(ui.q||'').trim()),starter:loadStarter,
     quickbuy:()=>quickBuyForm(''),doquickbuy:doQuickBuy,
     pbadd:()=>{pb.lines.push(pbNew());pbDraw();const ins=document.querySelectorAll('[data-pbf=n]');if(ins.length)ins[ins.length-1].focus()},dopb:doPB,
-    purchgo:()=>{ui.seg='purch';go('book')},backupgo:()=>{ui.seg='set';go('book')},
+    purchgo:()=>{ui.reg='purch';go('reg')},backupgo:()=>{ui.seg='set';go('book')},
     exportpurch:()=>{const pl=purchOf();exportSheet({name:`Purchases ${ui.rf} to ${ui.rt}`,title:t('purchReg'),sub:rangeLabel(),opts:[['bills',t('billsV')],['day',t('dayV')],['item',t('itemV')],['sup',t('supV')],['all',t('all')]],tables:x=>x==='bills'?[tPBills(pl)]:x==='day'?[tPDays(pl)]:x==='item'?[tPItems(pl)]:x==='sup'?[tPSup(pl)]:[tPDays(pl),tPItems(pl),tPSup(pl),tPBills(pl)]})},
     delpur:()=>confirmDel(ds.id,ds.d),
     billcopy:()=>{const e=getE(ds.id,ds.d);if(e)copy(billText(e))},billimg:()=>exportBill('png',ds.id,ds.d),billpdf:()=>exportBill('pdf',ds.id,ds.d),
@@ -1388,7 +1393,7 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view){c
 function note(m){const n=$('#note');n.hidden=!m;n.innerHTML=m?`<p>${esc(m)}</p>`:''}
 document.documentElement.lang=L?'ne':'en';
 applyTheme();
-setRange('month');
+setRange('d30');
 go(location.hash.slice(1)||'home');
 (async()=>{
   const slow=setTimeout(()=>{note(t('slow'))},10000);
