@@ -73,6 +73,8 @@ h2 .lk{margin-left:auto;font-size:14px;font-weight:700;color:var(--acc);padding:
 .empty{padding:26px 16px;color:var(--mut);text-align:center;font-size:14.5px}
 .badge{font-size:12px;font-weight:700;border-radius:99px;padding:4px 10px;background:var(--acc2);color:var(--acc);white-space:nowrap;display:inline-block}
 .badge.r{background:var(--redbg);color:var(--red)}.badge.g{background:var(--grnbg);color:var(--grn)}.badge.a{background:var(--ambbg);color:var(--amb)}
+#lock{position:fixed;inset:0;z-index:999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}.lk-in{width:100%;max-width:320px;text-align:center}.lk-t{font-size:22px;font-weight:800}.lk-s{color:var(--mut);margin:8px 0 18px;font-weight:600}.lk-d{display:flex;gap:16px;justify-content:center;margin-bottom:26px}.lk-d i{width:16px;height:16px;border-radius:50%;border:2px solid var(--acc)}.lk-d i.on{background:var(--acc)}.lk-d.bad i{border-color:#e11d48}.lk-k{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.lk-k button{height:64px;border-radius:50%;background:var(--card);box-shadow:var(--sh);font-size:24px;font-weight:700;color:var(--ink)}.lk-f{margin-top:22px;color:var(--acc);font-weight:700}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:14px 10px 10px;align-items:end}.wk button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:130px;font-size:11px;color:var(--mut);font-weight:600}.wk i{display:block;width:70%;max-width:28px;border-radius:6px 6px 3px 3px;background:var(--acc2)}.wk i.on{background:var(--acc)}.wk .v{font-size:10px;color:var(--ink);font-weight:700}
 .att{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .att button{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:16px;text-align:left;display:flex;flex-direction:column;gap:10px}
 .att b{font-size:22px;font-weight:800;line-height:1.1}
@@ -248,7 +250,7 @@ save:['Save','सेभ गर्नुहोस्'],cancel:['Cancel','रद�
 qty:['Qty','संख्या'],price:['Price','मूल्य'],sellPrice:['Selling price','बिक्री मूल्य'],buyPrice:['Cost price (per unit)','खरिद मूल्य (प्रति एकाइ)'],inStock:['in stock','बाँकी'],stockQ:['Stock','मौज्दात'],lowAt:['Warn when below','यो भन्दा कम भए'],
 name:['Name','नाम'],category:['Category','प्रकार'],unit:['Base unit','आधार एकाइ'],editProduct:['Edit product','सामान सच्याउनुहोस्'],
 packs:['Other selling options','अन्य बिक्री विकल्प'],packHelp:['e.g. Pair = 2 pcs for Rs 45, Carat = 30 pcs for Rs 560, Box = 20 for Rs 320','जस्तै जोडी = २ वटा रु ४५, क्यारेट = ३० वटा रु ५६०'],packName:['Name','नाम'],pcs:['Pieces','वटा'],addPack:['+ Add option','+ विकल्प थप्नुहोस्'],choose:['Choose','छान्नुहोस्'],add:['+ Add','+ थप'],pickPack:['How much?','कति?'],
-countDone:['Done','सकियो'],editPur:['Edit purchase','खरिद सच्याउनुहोस्'],saveChanges:['Save changes','परिवर्तन सेभ गर्नुहोस्'],delPur:['Delete this purchase','यो खरिद मेटाउनुहोस्'],tapBill:['Tap a bill to edit or delete it.','सच्याउन वा मेटाउन बिल थिच्नुहोस्।'],itemsT:['Items bought','किनेका सामान'],addLine:['Add another item','अर्को सामान थप्नुहोस्'],itemName:['Item name (type to search or add new)','सामानको नाम (खोज्नुहोस् वा नयाँ लेख्नुहोस्)'],newBadge:['New product — will be added to Stock','नयाँ सामान — सामान सूचीमा थपिनेछ'],purchReg:['Purchase register','खरिद खाता'],purchT:['Purchases','खरिद'],costU:['Cost / unit','प्रति एकाइ खरिद'],sellU:['Sell price','बिक्री मूल्य'],c_bill:['Bill no.','बिल नं.'],c_sup:['Supplier','सप्लायर'],c_avg:['Avg cost','औसत खरिद'],billOnly:['(bill total only)','(बिल जम्मा मात्र)'],needLine:['Add at least one item with quantity and cost','कम्तिमा एउटा सामान, संख्या र मूल्य राख्नुहोस्'],c_topay:['To pay now','अहिले तिर्न बाँकी'],supV:['Suppliers','सप्लायर'],orBill:['No item details? Record bill total only','सामान विवरण छैन? बिल जम्मा मात्र राख्नुहोस्'],quickBuy:['Bill total only (no items)','बिलको जम्मा मात्र (सामान बिना)'],quickBuyH:['Record a purchase bill without picking items. Stock does not change.','सामान नछानी खरिद बिल राख्नुहोस्। मौज्दात फेरिँदैन।'],billAmt:['Bill amount (Rs)','बिल रकम (रु)'],billNo:['Bill no. (optional)','बिल नं. (ऐच्छिक)'],orItems:['or tap items below to record them with stock','वा तल सामान छानेर मौज्दात सहित राख्नुहोस्'],noProd:['Your product list is empty','सामानको सूची खाली छ'],noProdH:['Add products one by one, load the ready list of 108 common items, or restore a backup.','एक-एक गरी थप्नुहोस्, १०८ सामानको तयारी सूची ल्याउनुहोस्, वा ब्याकअप फर्काउनुहोस्।'],starter:['Load ready list (108 items)','तयारी सूची ल्याउनुहोस् (१०८ सामान)'],addAs:['Add as new product','नयाँ सामानको रूपमा थप्नुहोस्'],starterDone:['Ready list loaded','तयारी सूची आयो'],dateStyle:['Dates','मिति'],dsBoth:['Nepali + English','नेपाली + अंग्रेजी'],dsBS:['Nepali (BS)','नेपाली (वि.सं.)'],dsAD:['English (AD)','अंग्रेजी (ई.सं.)'],pickBS:['Pick Nepali date','नेपाली मिति छान्नुहोस्'],editEntry:['Edit entry','सच्याउनुहोस्'],delEntryQ:['Delete this entry? The balance will change.','यो मेटाउने? बाँकी रकम फेरिन्छ।'],opening:['Balance before','अघिको बाँकी'],closing:['Balance at end','अन्तिम बाँकी'],inPeriod:['In this period','यो अवधिमा'],tapEdit:['Tap an entry to edit or delete it.','सच्याउन वा मेटाउन थिच्नुहोस्।'],m3:['3 months','३ महिना'],k_lend:['Cash given','नगद दिइयो'],lendT:['Give cash','नगद दिनुहोस्'],lendFrom:['Given from','कहाँबाट दियो'],backNow:['Paid back now?','अहिले नै फिर्ता गर्‍यो?'],bNo:['Not yet (udharo)','अहिले होइन (उधारो)'],bFull:['Yes, all','हो, सबै'],bPart:['Part','केही'],backAmt:['Paid back (Rs)','फिर्ता गरेको (रु)'],backVia:['Paid back via','फिर्ता माध्यम'],feeT:['Service charge (optional)','सेवा शुल्क (ऐच्छिक)'],lendHelp:['When someone takes cash from the shop, or you pay someone on their behalf.','कसैले पसलबाट नगद लिँदा, वा उसको तर्फबाट तिर्दा।'],needCustLend:['Choose a customer — not all was paid back','ग्राहक छान्नुहोस् — सबै फिर्ता भएन'],lendSum:['Cash given to customers','ग्राहकलाई दिएको नगद'],feeSum:['Service charges earned','सेवा शुल्क आम्दानी'],theme:['Theme','थिम'],modeT:['Light or dark','उज्यालो वा अँध्यारो'],mSys:['Phone setting','फोन अनुसार'],mLight:['Light','उज्यालो'],mDark:['Dark','अँध्यारो'],colourT:['Colour','रङ'],exitQ:['Exit Pasal Khata?','Pasal Khata बन्द गर्ने?'],exitY:['Exit','बन्द गर्नुहोस्'],appT:['App','एप'],restoreT:['Restore from backup file','ब्याकअप फाइलबाट फर्काउनुहोस्'],restoreH:['Use the .json backup to move data to this phone','.json ब्याकअपबाट डाटा यो फोनमा ल्याउनुहोस्'],updT:['Check for updates','अपडेट जाँच्नुहोस्'],verT:['Version','संस्करण'],via:['Paid via','भुक्तानी माध्यम'],whoPaid:['Who paid','कसले तिर्‍यो'],m_cash:['Cash','नगद'],m_wallet:['Wallet','वालेट'],m_bank:['Bank','बैंक'],walletHint:['eSewa / Khalti','eSewa / Khalti'],money:['Your money','तपाईंको पैसा'],moveT:['Move money','पैसा सार्नुहोस्'],fromAc:['From','बाट'],toAc:['To','मा'],k_xfer:['Money moved','पैसा सारियो'],totalMoney:['Total money','जम्मा पैसा'],addFamOne:['Add family member','परिवारको सदस्य थप्नुहोस्'],change:['Change','बदल्नुहोस्'],countHelp:['Type the count and prices. Each box saves itself.','गन्ती र मूल्य लेख्नुहोस्। आफैं सेभ हुन्छ।'],
+countDone:['Done','सकियो'],adjT:['Adjust stock','मौज्दात मिलाउनुहोस्'],k_adj:['Stock adjustment','मौज्दात मिलान'],adjReasons:['Damaged,Expired,Own use,Lost / stolen,Given free,Found extra,Count correction','बिग्रिएको,म्याद सकिएको,घरायसी प्रयोग,हराएको / चोरी,निःशुल्क दिएको,थप भेटिएको,गन्ती मिलान'],adjQty:['Quantity','संख्या'],actualCount:['Actual count now','अहिलेको वास्तविक गन्ती'],adjHelp:['Use this when stock goes out without a sale (damaged, expired, own use…) or to correct the count.','बिक्री बिना सामान घट्दा (बिग्रिएको, म्याद सकिएको, घरमा प्रयोग…) वा गन्ती मिलाउन।'],itemHist:['Stock history','मौज्दात विवरण'],expiry:['Expiry date (optional)','म्याद सकिने मिति (ऐच्छिक)'],expSoon:['Expiring soon','म्याद सकिन लागेका'],expired:['Expired','म्याद सकिएको'],expIn:['expires','म्याद'],lossT:['Stock loss (damaged, expired…)','मौज्दात नोक्सानी'],totIn:['In','आएको'],totOut:['Out','गएको'],noHist:['No stock movements yet','अहिलेसम्म कारोबार छैन'],billT:['Bill','बिल'],discount:['Discount','छुट'],subtotal:['Subtotal','उप-जम्मा'],k_sret:['Sales return','बिक्री फिर्ता'],k_pret:['Purchase return','खरिद फिर्ता'],k_ret:['Return','फिर्ता'],retItems:['Return items','सामान फिर्ता'],retToSup:['Return to supplier','सप्लायरलाई फिर्ता'],retQty:['Qty to return','फिर्ता संख्या'],sold:['sold','बिकेको'],bought:['bought','किनेको'],refundHow:['How is it settled?','कसरी मिलाउने?'],refCash:['Give money back','पैसा फिर्ता दिने'],refDue:['Reduce udharo','उधारो घटाउने'],refGet:['Get money back','पैसा फिर्ता लिने'],refSupDue:['Reduce what I owe','तिर्न बाँकी घटाउने'],retTotal:['Return value','फिर्ता मूल्य'],needRet:['Enter a quantity to return','फिर्ता संख्या राख्नुहोस्'],newSaleBtn:['New sale','नयाँ बिक्री'],editSale:['Edit sale','बिक्री सच्याउनुहोस्'],creditLim:['Credit limit (Rs, optional)','उधारो सीमा (रु, ऐच्छिक)'],overLim:['Over credit limit! New balance','उधारो सीमा नाघ्यो! नयाँ बाँकी'],limitW:['limit','सीमा'],prevDue:['Previous balance','अघिल्लो बाँकी'],nowDue:['Total due now','अहिले जम्मा बाँकी'],thanksBill:['Thank you! Please visit again.','धन्यवाद! फेरि आउनुहोला।'],returnsT:['Returns','फिर्ता'],netSales:['Net sales','खुद बिक्री'],discGiven:['Discounts given','दिएको छुट'],paidVia:['Paid via','माध्यम'],editPur:['Edit purchase','खरिद सच्याउनुहोस्'],saveChanges:['Save changes','परिवर्तन सेभ गर्नुहोस्'],delPur:['Delete this purchase','यो खरिद मेटाउनुहोस्'],tapBill:['Tap a bill to edit or delete it.','सच्याउन वा मेटाउन बिल थिच्नुहोस्।'],itemsT:['Items bought','किनेका सामान'],addLine:['Add another item','अर्को सामान थप्नुहोस्'],itemName:['Item name (type to search or add new)','सामानको नाम (खोज्नुहोस् वा नयाँ लेख्नुहोस्)'],newBadge:['New product — will be added to Stock','नयाँ सामान — सामान सूचीमा थपिनेछ'],purchReg:['Purchase register','खरिद खाता'],purchT:['Purchases','खरिद'],costU:['Cost / unit','प्रति एकाइ खरिद'],sellU:['Sell price','बिक्री मूल्य'],c_bill:['Bill no.','बिल नं.'],c_sup:['Supplier','सप्लायर'],c_avg:['Avg cost','औसत खरिद'],billOnly:['(bill total only)','(बिल जम्मा मात्र)'],needLine:['Add at least one item with quantity and cost','कम्तिमा एउटा सामान, संख्या र मूल्य राख्नुहोस्'],c_topay:['To pay now','अहिले तिर्न बाँकी'],supV:['Suppliers','सप्लायर'],orBill:['No item details? Record bill total only','सामान विवरण छैन? बिल जम्मा मात्र राख्नुहोस्'],quickBuy:['Bill total only (no items)','बिलको जम्मा मात्र (सामान बिना)'],quickBuyH:['Record a purchase bill without picking items. Stock does not change.','सामान नछानी खरिद बिल राख्नुहोस्। मौज्दात फेरिँदैन।'],billAmt:['Bill amount (Rs)','बिल रकम (रु)'],billNo:['Bill no. (optional)','बिल नं. (ऐच्छिक)'],orItems:['or tap items below to record them with stock','वा तल सामान छानेर मौज्दात सहित राख्नुहोस्'],noProd:['Your product list is empty','सामानको सूची खाली छ'],noProdH:['Add products one by one, load the ready list of 108 common items, or restore a backup.','एक-एक गरी थप्नुहोस्, १०८ सामानको तयारी सूची ल्याउनुहोस्, वा ब्याकअप फर्काउनुहोस्।'],starter:['Load ready list (108 items)','तयारी सूची ल्याउनुहोस् (१०८ सामान)'],addAs:['Add as new product','नयाँ सामानको रूपमा थप्नुहोस्'],starterDone:['Ready list loaded','तयारी सूची आयो'],dateStyle:['Dates','मिति'],dsBoth:['Nepali + English','नेपाली + अंग्रेजी'],dsBS:['Nepali (BS)','नेपाली (वि.सं.)'],dsAD:['English (AD)','अंग्रेजी (ई.सं.)'],pickBS:['Pick Nepali date','नेपाली मिति छान्नुहोस्'],editEntry:['Edit entry','सच्याउनुहोस्'],delEntryQ:['Delete this entry? The balance will change.','यो मेटाउने? बाँकी रकम फेरिन्छ।'],opening:['Balance before','अघिको बाँकी'],closing:['Balance at end','अन्तिम बाँकी'],inPeriod:['In this period','यो अवधिमा'],tapEdit:['Tap an entry to edit or delete it.','सच्याउन वा मेटाउन थिच्नुहोस्।'],m3:['3 months','३ महिना'],k_lend:['Cash given','नगद दिइयो'],lendT:['Give cash','नगद दिनुहोस्'],lendFrom:['Given from','कहाँबाट दियो'],backNow:['Paid back now?','अहिले नै फिर्ता गर्‍यो?'],bNo:['Not yet (udharo)','अहिले होइन (उधारो)'],bFull:['Yes, all','हो, सबै'],bPart:['Part','केही'],backAmt:['Paid back (Rs)','फिर्ता गरेको (रु)'],backVia:['Paid back via','फिर्ता माध्यम'],feeT:['Service charge (optional)','सेवा शुल्क (ऐच्छिक)'],lendHelp:['When someone takes cash from the shop, or you pay someone on their behalf.','कसैले पसलबाट नगद लिँदा, वा उसको तर्फबाट तिर्दा।'],needCustLend:['Choose a customer — not all was paid back','ग्राहक छान्नुहोस् — सबै फिर्ता भएन'],lendSum:['Cash given to customers','ग्राहकलाई दिएको नगद'],feeSum:['Service charges earned','सेवा शुल्क आम्दानी'],theme:['Theme','थिम'],modeT:['Light or dark','उज्यालो वा अँध्यारो'],mSys:['Phone setting','फोन अनुसार'],mLight:['Light','उज्यालो'],mDark:['Dark','अँध्यारो'],colourT:['Colour','रङ'],exitQ:['Exit Pasal Khata?','Pasal Khata बन्द गर्ने?'],exitY:['Exit','बन्द गर्नुहोस्'],appT:['App','एप'],restoreT:['Restore from backup file','ब्याकअप फाइलबाट फर्काउनुहोस्'],restoreH:['Use the .json backup to move data to this phone','.json ब्याकअपबाट डाटा यो फोनमा ल्याउनुहोस्'],updT:['Check for updates','अपडेट जाँच्नुहोस्'],verT:['Version','संस्करण'],via:['Paid via','भुक्तानी माध्यम'],whoPaid:['Who paid','कसले तिर्‍यो'],m_cash:['Cash','नगद'],m_wallet:['Wallet','वालेट'],m_bank:['Bank','बैंक'],walletHint:['eSewa / Khalti','eSewa / Khalti'],money:['Your money','तपाईंको पैसा'],moveT:['Move money','पैसा सार्नुहोस्'],fromAc:['From','बाट'],toAc:['To','मा'],k_xfer:['Money moved','पैसा सारियो'],totalMoney:['Total money','जम्मा पैसा'],addFamOne:['Add family member','परिवारको सदस्य थप्नुहोस्'],change:['Change','बदल्नुहोस्'],countHelp:['Type the count and prices. Each box saves itself.','गन्ती र मूल्य लेख्नुहोस्। आफैं सेभ हुन्छ।'],
 stockValue:['Stock value','मौज्दात मूल्य'],products:['products','सामान'],
 phone:['Phone','फोन'],address:['Address','ठेगाना'],due:['due','बाँकी'],oldDue:['Old due','पुरानो बाँकी'],amount:['Amount (Rs)','रकम (रु)'],note:['Note (optional)','टिप्पणी (ऐच्छिक)'],
 family:['Family members','परिवारका सदस्य'],famHelp:['Family members can take goods on this same account.','परिवारका सदस्यले यही खातामा सामान लिन सक्छन्।'],addFam:['Add','थप'],takenBy:['Taken by','लिने व्यक्ति'],self:['Self','आफैं'],familyOf:['family of','को परिवार'],
@@ -283,7 +285,11 @@ poStatus_open:['Open','खुला'],poStatus_done:['Received','आयो'],poS
 cashInT:['Money in','पैसा थप'],cashOutT:['Money out','पैसा झिक'],inReasons:['Opening cash,Owner added,Coins / change,Other','सुरुको नगद,मालिकले थपेको,खुद्रा,अन्य'],outReasons:['Owner took,Bank deposit,Other','मालिकले लगेको,बैंकमा जम्मा,अन्य'],reason:['Reason','कारण'],
 billsV:['Bills','बिलहरू'],custV:['Customers','ग्राहक'],salesTo:['Sales to','बिक्री —'],openAcct:['Open udharo account','उधारो खाता खोल्नुहोस्'],c_takers:['Taken by','लिने व्यक्ति'],c_nowdue:['Total due now','अहिलेको जम्मा बाँकी'],dayV:['Day-wise','दिन अनुसार'],itemV:['Item-wise','सामान अनुसार'],t_cash:['Cash','नगद'],t_part:['Part paid','केही तिरेको'],t_credit:['Udharo','उधारो'],
 export:['Export','निर्यात'],exportT:['Export report','रिपोर्ट निर्यात'],format:['Format','ढाँचा'],content:['What to include','के समावेश गर्ने'],both:['Both','दुवै'],csvF:['Excel (CSV)','Excel (CSV)'],making:['Making file…','फाइल बन्दैछ…'],
-r_sum:['Summary','सारांश'],r_prod:['By product','सामान अनुसार'],r_cust:['By customer','ग्राहक अनुसार'],r_month:['By month','महिना अनुसार'],r_stock:['Stock & margin','मौज्दात र मार्जिन'],r_age:['Aging','पुरानो बाँकी'],r_price:['Price changes','मूल्य परिवर्तन'],
+shopAddr:['Address','ठेगाना'],shopPan:['PAN / VAT no. (optional)','प्यान / भ्याट नं. (ऐच्छिक)'],billFoot:['Message at bottom of bill','बिलको तल लेख्ने सन्देश'],lockT:['App lock (PIN)','एप लक (पिन)'],lockH:['Ask for a 4-digit PIN when the app opens.','एप खोल्दा ४ अंकको पिन माग्ने।'],setPin:['Set PIN','पिन राख्नुहोस्'],chgPin:['Change PIN','पिन बदल्नुहोस्'],offPin:['Turn off PIN','पिन हटाउनुहोस्'],newPin:['New PIN (4 digits)','नयाँ पिन (४ अंक)'],againPin:['Type PIN again','पिन फेरि लेख्नुहोस्'],pinMis:['PINs do not match','पिन मिलेन'],enterPin:['Enter PIN','पिन लेख्नुहोस्'],wrongPin:['Wrong PIN','गलत पिन'],forgotPin:['Forgot PIN?','पिन बिर्सनुभयो?'],forgotH:['Type the shop phone number saved in Settings to remove the PIN.','पिन हटाउन सेटिङमा राखिएको पसलको फोन नम्बर लेख्नुहोस्।'],pinOn:['PIN is on','पिन चालु छ'],pinOff:['PIN is off','पिन बन्द छ'],
+remindT:['Send reminders','सम्झाउनुहोस्'],remindH:['Customers with dues, oldest first. Tap WhatsApp to send a polite reminder.','बाँकी भएका ग्राहक, पुरानो पहिले। WhatsApp थिचेर सम्झना पठाउनुहोस्।'],daysOld:['days old','दिन पुरानो'],lastPaid:['last paid','अन्तिम भुक्तानी'],never:['never','कहिल्यै नभएको'],remindMsg:['Namaste {n}, this is a gentle reminder from {s}. Your balance due is Rs {a}. Please pay when convenient. Thank you!','नमस्ते {n}, {s} बाट सम्झना: तपाईंको बाँकी रु {a} छ। सजिलो हुँदा तिर्नुहोला। धन्यवाद!'],
+bkRem:['No backup for {d} days. Save one now so you never lose your records.','{d} दिनदेखि ब्याकअप छैन। रेकर्ड नहराओस् भनेर अहिले ब्याकअप राख्नुहोस्।'],bkNever:['You have never saved a backup. Save one now so you never lose your records.','अहिलेसम्म ब्याकअप राखिएको छैन। अहिले राख्नुहोस्।'],bkNow:['Save backup','ब्याकअप राख्नुहोस्'],
+importT:['Import from Excel / CSV','एक्सेल / CSV बाट ल्याउनुहोस्'],impProd:['Import products','सामान ल्याउनुहोस्'],impCust:['Import customers','ग्राहक ल्याउनुहोस्'],impSup:['Import suppliers','सप्लायर ल्याउनुहोस्'],impH:['Save your Excel sheet as CSV. First download the sample to see the columns.','एक्सेल सिटलाई CSV मा सेभ गर्नुहोस्। पहिला नमुना डाउनलोड गरेर कोलम हेर्नुहोस्।'],sample:['Sample file','नमुना फाइल'],chooseF:['Choose CSV file','CSV फाइल छान्नुहोस्'],impDone:['Imported: {a} new, {b} updated','ल्याइयो: {a} नयाँ, {b} अद्यावधिक'],impBad:['Could not read this file. Use the sample columns.','फाइल पढ्न सकिएन। नमुनाको कोलम प्रयोग गर्नुहोस्।'],
+r_sum:['Summary','सारांश'],r_pl:['Profit & Loss','नाफा-नोक्सान'],r_cb:['Cash book','नगद खाता'],r_expc:['Expenses','खर्च'],grossSales:['Sales (before discount)','बिक्री (छुट अघि)'],lessDisc:['Less: discount','घटाउ: छुट'],lessRet:['Less: returns','घटाउ: फिर्ता'],netSalesT:['Net sales','खुद बिक्री'],cogs:['Cost of goods sold','बेचिएको सामानको लागत'],grossP:['Gross profit','कुल नाफा'],opExp:['Expenses','खर्चहरू'],otherInc:['Other income (service charges)','अन्य आम्दानी (सेवा शुल्क)'],netP:['Net profit','खुद नाफा'],netL:['Net loss','खुद नोक्सान'],openBal:['Opening balance','सुरुको मौज्दात'],closeBal:['Closing balance','अन्तिम मौज्दात'],c_in:['In','आएको'],c_out:['Out','गएको'],c_bal:['Balance','बाँकी'],c_cat:['Category','शीर्षक'],c_share:['Share','हिस्सा'],noCostP:['Items without cost price are not counted in profit. Add cost prices in Stock.','लागत मूल्य नभएका सामान नाफामा गनिएका छैनन्।'],searchAll:['Search all entries (name, item, bill no.)','सबै कारोबार खोज्नुहोस् (नाम, सामान, बिल नं.)'],found:['found','भेटियो'],last7:['Last 7 days sales','पछिल्लो ७ दिनको बिक्री'],r_prod:['By product','सामान अनुसार'],r_cust:['By customer','ग्राहक अनुसार'],r_month:['By month','महिना अनुसार'],r_stock:['Stock & margin','मौज्दात र मार्जिन'],r_age:['Aging','पुरानो बाँकी'],r_price:['Price changes','मूल्य परिवर्तन'],
 c_date:['Date','मिति'],c_time:['Time','समय'],c_cust:['Customer','ग्राहक'],c_items:['Items','सामान'],c_total:['Total','जम्मा'],c_paid:['Paid','तिरेको'],c_due:['Due','बाँकी'],c_type:['Type','प्रकार'],c_bills:['Bills','बिल'],c_item:['Item','सामान'],c_qty:['Qty','संख्या'],c_sales:['Sales','बिक्री'],c_cost:['Cost','लागत'],c_profit:['Profit','नाफा'],c_mg:['Margin %','मार्जिन %'],
 c_month:['Month','महिना'],c_exp:['Expenses','खर्च'],c_net:['Net profit','खुद नाफा'],c_buy:['Purchases','खरिद'],c_stock:['Stock','मौज्दात'],c_price:['Price','मूल्य'],c_mrs:['Margin Rs','मार्जिन रु'],c_val:['Value at cost','मौज्दात मूल्य'],c_pot:['Profit if sold','बिक्री भए नाफा'],c_last:['Last sold','अन्तिम बिक्री'],c_days:['Days','दिन'],
 c_old:['Old price','पुरानो मूल्य'],c_new:['New price','नयाँ मूल्य'],c_oc:['Old cost','पुरानो खरिद'],c_nc:['New cost','नयाँ खरिद'],c_oldest:['Oldest (days)','सबभन्दा पुरानो (दिन)'],c_rcv:['Received','प्राप्त'],c_part:['Part paid','केही तिरेको'],c_udh:['Udharo','उधारो'],c_walk:['Walk-in','सामान्य ग्राहक'],
@@ -317,6 +323,8 @@ chart:sv('<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>'),
 list:sv('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'),
 search:sv('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>'),
 chev:sv('<path d="m9 6 6 6-6 6"/>'),
+ret:sv('<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>'),
+share:sv('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>'),
 edit:sv('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),
 trash:sv('<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>'),
 dl:sv('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>'),
@@ -374,15 +382,21 @@ const ck={way:'cash',cust:'',by:'',vid:'',po:'',date:today()};
 const ui={q:'',cat:'all',sq:'',scat:'all',count:false,cq:'',ctab:'c',seg:'day',day:today(),rg:'month',rf:'',rt:today(),ty:'all',sv:'bills',pty:'all',psv:'bills',rp:'sum'};
 
 function entries(){const a=[];for(const day of D){const e=day.e||{};for(const k in e){const x=e[k];if(x&&typeof x==='object'&&x.k)a.push({...x,d:day.d})}}return a.sort((a,b)=>b.d.localeCompare(a.d)||b.ts-a.ts)}
-function bal(c){let b=0;const l=(c&&c.led)||{};for(const k in l){const x=l[k];if(!x||!x.t)continue;b+=(x.t==='pay'?-1:1)*num(x.a)}return r2(b)}
+const isNeg=t=>t==='pay'||t==='ret';
+function bal(c){let b=0;const l=(c&&c.led)||{};for(const k in l){const x=l[k];if(!x||!x.t)continue;b+=(isNeg(x.t)?-1:1)*num(x.a)}return r2(b)}
 function ledger(c){const l=(c&&c.led)||{};return Object.values(l).filter(x=>x&&x.t).sort((a,b)=>a.d.localeCompare(b.d)||(a.ts||0)-(b.ts||0))}
 const plist=()=>[...P.entries()].map(([id,p])=>({id,...p})).sort((a,b)=>String(a.n).localeCompare(String(b.n)));
 const clist=()=>[...C.entries()].map(([id,c])=>({id,...c,b:bal(c)}));
 const vlist=()=>[...V.entries()].map(([id,v])=>({id,...v,b:bal(v)}));
+const expSoon=p=>!!p.exp&&p.exp<=addDays(today(),30)&&num(p.q)>0;
 const isLow=p=>num(p.lo)>0&&num(p.q)<=num(p.lo);
 const packsOf=p=>[{l:p.u||'pcs',x:1,r:num(p.s)},...(Array.isArray(p.packs)?p.packs.filter(k=>k&&num(k.x)>0):[]).map(k=>({l:k.l,x:num(k.x),r:num(k.r)}))];
 function chg(p){const h=Array.isArray(p.ph)?p.ph:[];for(let i=h.length-1;i>=0;i--){const x=h[i];if(x&&x.ps!==undefined&&num(x.ps)!==num(x.s)&&daysBetween(x.d,today())<=14)return x}return null}
-function acctBal(m){let b=0;for(const e of entries()){if(e.k==='xfer'){if(e.from===m)b-=num(e.a);if(e.to===m)b+=num(e.a);continue}if((e.m||'cash')!==m)continue;if(e.k==='sale')b+=num(e.paid);else if(e.k==='pay')b+=num(e.a);else if(e.k==='buy')b-=num(e.paid);else if(e.k==='vpay'||e.k==='exp')b-=num(e.a);else if(e.k==='cash')b+=(e.dir==='out'?-1:1)*num(e.a);else if(e.k==='lend')b-=num(e.a)}for(const e of entries())if(e.k==='lend'&&num(e.back)>0&&(e.bm||'cash')===m)b+=num(e.back);return r2(b)}
+function moneyLines(e){const m=e.m||'cash',L=[];const p=(mm,a)=>{a=num(a);if(a)L.push([mm||'cash',a])};
+  switch(e.k){case'sale':p(m,e.paid);break;case'pay':p(m,e.a);break;case'buy':p(m,-num(e.paid));break;case'vpay':case'exp':p(m,-num(e.a));break;
+   case'cash':p(m,(e.dir==='out'?-1:1)*num(e.a));break;case'lend':p(m,-num(e.a));p(e.bm,e.back);break;case'xfer':p(e.from,-num(e.a));p(e.to,e.a);break;
+   case'sret':p(m,-num(e.refund));break;case'pret':p(m,e.refund);break}return L}
+function acctBal(m){let b=0;for(const e of entries())for(const [mm,a] of moneyLines(e))if(mm===m)b+=a;return r2(b)}
 const cashBal=()=>acctBal('cash');const MS=['cash','wallet','bank'];
 const mpick=(id,sel,lbl)=>`<label>${lbl||t('via')}</label><div class="pick" id="${id}" style="grid-template-columns:repeat(3,minmax(0,1fr))">${MS.map(m=>`<button data-pm="${m}" class="${m===(sel||'cash')?'on':''}">${t('m_'+m)}${m==='wallet'?`<small>${t('walletHint')}</small>`:''}</button>`).join('')}</div>`;
 const getM=(id='pm')=>($('#'+id+' .on')||{}).dataset?.pm||'cash';
@@ -422,24 +436,30 @@ function render(){
 
 /* ================= stats ================= */
 function stats(from,to){
-  const r={sales:0,cashSales:0,credit:0,coll:0,buy:0,buyPaid:0,vpay:0,exp:0,cin:0,cout:0,gross:0,cost:0,noCost:0,bills:0,lend:0,lback:0,fee:0};
+  const r={sub:0,sales:0,cashSales:0,credit:0,coll:0,buy:0,buyPaid:0,vpay:0,exp:0,cin:0,cout:0,gross:0,cost:0,noCost:0,bills:0,lend:0,lback:0,fee:0,disc:0,ret:0,pret:0,loss:0,in:0,out:0,expCat:{}};
   for(const e of entries()){if(e.d<from||e.d>to)continue;
-    if(e.k==='sale'){r.bills++;r.sales+=num(e.tot);r.cashSales+=num(e.paid);r.credit+=Math.max(0,num(e.tot)-num(e.paid));
-      for(const i of e.items||[]){if(num(i.b)>0){r.gross+=num(i.r)*num(i.q)-itemCost(i);r.cost+=itemCost(i)}else r.noCost++}}
+    if(e.k==='sale'){r.bills++;r.sales+=num(e.tot);r.sub+=num(e.sub)||num(e.tot)+num(e.disc);r.cashSales+=num(e.paid);r.credit+=Math.max(0,num(e.tot)-num(e.paid));
+      r.disc+=num(e.disc);{const sb=num(e.sub)||num(e.tot);let rc=0;for(const i of e.items||[])if(num(i.b)>0)rc+=num(i.r)*num(i.q);if(sb)r.gross-=num(e.disc)*rc/sb}for(const i of e.items||[]){if(num(i.b)>0){r.gross+=num(i.r)*num(i.q)-itemCost(i);r.cost+=itemCost(i)}else r.noCost++}}
+    else if(e.k==='sret'){r.ret+=num(e.tot);for(const i of e.items||[])if(num(i.b)>0){r.gross-=num(i.r)*num(i.q)-itemCost(i);r.cost-=itemCost(i)}}
+    else if(e.k==='pret')r.pret+=num(e.tot);
+    else if(e.k==='adj'){if(num(e.q)<0)r.loss+=-num(e.q)*num(e.b)}
     else if(e.k==='pay')r.coll+=num(e.a);
     else if(e.k==='buy'){r.buy+=num(e.tot);r.buyPaid+=num(e.paid)}
     else if(e.k==='vpay')r.vpay+=num(e.a);
-    else if(e.k==='exp')r.exp+=num(e.a);
+    else if(e.k==='exp'){r.exp+=num(e.a);const c=e.cat||'—';r.expCat[c]=(r.expCat[c]||0)+num(e.a)}
     else if(e.k==='cash'){if(e.dir==='out')r.cout+=num(e.a);else r.cin+=num(e.a)}
     else if(e.k==='lend'){r.lend+=num(e.a);r.lback+=num(e.back);r.fee+=num(e.fee)}}
-  r.in=r.cashSales+r.coll+r.cin+r.lback;r.out=r.buyPaid+r.vpay+r.exp+r.cout+r.lend;return r;
+  for(const e of entries()){if(e.d<from||e.d>to||e.k==='xfer')continue;for(const [,a] of moneyLines(e)){if(a>0)r.in+=a;else r.out-=a}}
+  r.net=r.gross-r.exp-r.loss+r.fee;return r;
 }
 
 /* ================= home ================= */
-const KI={lend:['payout','r'],xfer:['cash','a'],sale:['sell',''],pay:['pay','g'],buy:['buy','r'],exp:['exp','r'],vpay:['payout','r'],cash:['cash','a']};
+const KI={sret:['ret','r'],pret:['ret','g'],adj:['stock','a'],lend:['payout','r'],xfer:['cash','a'],sale:['sell',''],pay:['pay','g'],buy:['buy','r'],exp:['exp','r'],vpay:['payout','r'],cash:['cash','a']};
 function eLine(e,delBtn){
-  let title=t('k_'+e.k),sub='',amt=e.k==='sale'||e.k==='buy'?e.tot:e.a,neg=['buy','exp','vpay','lend'].includes(e.k)||(e.k==='cash'&&e.dir==='out');
-  if(e.k==='sale'){sub=(e.items||[]).map(i=>i.q+'× '+iname(i)).join(', ');if(e.cn)title+=' · '+e.cn+(e.by?' ('+e.by+')':'')}
+  let title=t('k_'+e.k),sub='',amt=['sale','buy','sret','pret'].includes(e.k)?e.tot:e.a,neg=['buy','exp','vpay','lend','sret'].includes(e.k)||(e.k==='cash'&&e.dir==='out');
+  if(e.k==='sale'){sub=(e.items||[]).map(i=>i.q+'× '+iname(i)).join(', ');if(e.no)title+=' #'+e.no;if(e.cn)title+=' · '+e.cn+(e.by?' ('+e.by+')':'')}
+  if(e.k==='sret'||e.k==='pret'){title+=' · '+(e.cn||e.party||t('c_walk'))+(e.rno?' (#'+e.rno+')':'');sub=(e.items||[]).map(i=>i.q+'× '+iname(i)).join(', ')}
+  if(e.k==='adj'){title=(e.n||'')+' · '+(e.reason||'');sub=(num(e.q)>0?'+':'')+nf(e.q)+' '+(e.u||'')+(e.note?' · '+e.note:'');amt=Math.abs(num(e.q))*num(e.b);neg=num(e.q)<0}
   if(e.k==='buy')sub=(e.party?e.party+' · ':'')+((e.items||[]).length?(e.items||[]).map(i=>i.q+'× '+iname(i)).join(', '):(e.bill?'#'+e.bill+' ':'')+(e.note||t('quickBuy')));
   if(e.k==='pay'){title=(e.cn||title)+(e.by?' ('+e.by+')':'');sub=t('k_pay')+(e.note?' · '+e.note:'')}
   if(e.k==='vpay'){title=e.party||title;sub=t('k_vpay')+(e.note?' · '+e.note:'')}
@@ -450,7 +470,7 @@ function eLine(e,delBtn){
   if(e.k!=='xfer'&&e.k!=='cash'&&e.k!=='lend')sub=mTag(e)+sub;else if(e.k==='cash')sub=mTag(e)+sub;
   const ldue=e.k==='lend'?num(e.a)+num(e.fee)-num(e.back):0;const tag=e.k==='lend'&&ldue>0?`<small class="red">${t('due')} ${rs2(ldue)}</small>`:e.k==='sale'?(()=>{const ty=billType(e);return ty==='cash'?`<small>${hm(e.ts)}</small>`:`<small class="red">${t('due')} ${rs2(num(e.tot)-num(e.paid))}</small>`})():`<small>${hm(e.ts)}</small>`;
   const [ic,cl]=KI[e.k]||KI.sale;
-  return `<div class="row"><span class="ic sm ${cl}">${I[ic]}</span><div class="t"><b>${esc(title)}</b><small>${esc(sub)}</small></div><div class="amt ${neg?'red':e.k==='pay'||e.k==='cash'?'grn':''}">${neg?'−':e.k==='pay'||e.k==='cash'?'+':''}${rs2(amt)}${tag}</div>${delBtn&&e.k==='buy'?`<button class="del" data-edp="${esc(e.id)}" data-day="${esc(e.d)}" aria-label="${t('editPur')}">${I.edit}</button>`:''}${delBtn?`<button class="del" data-del="${esc(e.id)}" data-day="${esc(e.d)}" aria-label="${t('del')}">${I.trash}</button>`:''}</div>`;
+  return `<div class="row" data-ev="${esc(e.id)}|${esc(e.d)}" style="cursor:pointer"><span class="ic sm ${cl}">${I[ic]}</span><div class="t"><b>${esc(title)}</b><small>${esc(sub)}</small></div><div class="amt ${neg?'red':e.k==='pay'||e.k==='cash'?'grn':''}">${e.k==='adj'&&!amt?`${num(e.q)>0?'+':''}${nf(e.q)} ${esc(e.u||'')}`:(neg?'−':e.k==='pay'||e.k==='cash'||e.k==='pret'?'+':'')+rs2(amt)}${tag}</div>${delBtn&&e.k==='buy'?`<button class="del" data-edp="${esc(e.id)}" data-day="${esc(e.d)}" aria-label="${t('editPur')}">${I.edit}</button>`:''}${delBtn?`<button class="del" data-del="${esc(e.id)}" data-day="${esc(e.d)}" aria-label="${t('del')}">${I.trash}</button>`:''}</div>`;
 }
 function rHome(){
   const d=today(),s=stats(d,d);
@@ -465,7 +485,8 @@ function rHome(){
    <button data-act="custgo"><span class="ic r">${I.credit}</span><b class="red">${rs(dues.reduce((a,c)=>a+c.b,0))}</b><span>${t('toCollect')} · ${dues.length} ${t('people')}</span></button>
    <button data-act="lowgo"><span class="ic a">${I.alert}</span><b>${low.length}</b><span>${t('lowStock')}</span></button>
    <button data-act="vendgo"><span class="ic">${I.truck}</span><b>${rs(vd.reduce((a,c)=>a+c.b,0))}</b><span>${t('toPay')}</span></button>
-   <button data-act="ordgo"><span class="ic">${I.po}</span><b>${op.length}</b><span>${t('openPO')}</span></button></div>
+   <button data-act="ordgo"><span class="ic">${I.po}</span><b>${op.length}</b><span>${t('openPO')}</span></button>${plist().some(expSoon)?`<button data-act="expgo"><span class="ic r">${I.alert}</span><b class="red">${plist().filter(expSoon).length}</b><span>${t('expSoon')}</span></button>`:''}</div>
+  ${bkBanner()}${week7()}
   <h2>${t('recent')}${tod.length?`<button class="lk" data-act="daygo">${t('seeAll')}</button>`:''}</h2><div class="card">${tod.length?tod.slice(0,6).map(e=>eLine(e)).join(''):`<div class="empty">${t('nothing')}</div>`}</div>
   <div style="height:10px"></div>`;
 }
@@ -555,16 +576,17 @@ function lineHTML(key,c){const p=P.get(c.p)||{};const ch=mode==='sell'&&chg(p);
    <div class="rate">× <input class="in" inputmode="decimal" data-cr="${esc(key)}" value="${c.r}" aria-label="${t('price')}"></div></div>${extra}</div>`}
 function checkout(keep){ck.byL='takenBy';
   const cm=cart[mode];if(!cm.size){toast(t('empty'));closeSheet();return}
-  if(!keep){ck.way='cash';ck.date=today();if(mode==='sell'){ck.cust='';ck.by=''}}
+  if(!keep){ck.way='cash';ck.date=today();if(mode==='sell'){ck.cust='';ck.by='';ck.disc='';ck.dt='rs'}}
   const lines=[...cm.entries()].map(([k,c])=>lineHTML(k,c)).join('');
   const dateF=`<label for="edate">${t('date')}</label><input class="in" type="date" id="edate" value="${ck.date}" max="${today()}">`;
   let body;
-  if(mode==='sell')body=`${lines}<div class="tot"><span>${t('total')}</span><b id="ctot">${rs2(cartTot(mode))}</b></div>
+  if(mode==='sell')body=`${lines}<div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end"><div><label for="cdisc">${t('discount')}</label><input class="in" id="cdisc" inputmode="decimal" placeholder="0" value="${ck.disc||''}"></div><div class="pick" id="dtyp" style="grid-template-columns:repeat(2,52px)"><button data-dt="rs" class="${ck.dt!=='pc'?'on':''}">Rs</button><button data-dt="pc" class="${ck.dt==='pc'?'on':''}">%</button></div></div>
+   <div class="tot"><span>${t('total')}<small id="csub" class="mut" style="display:block;font-size:12.5px;font-weight:600"></small></span><b id="ctot">${rs2(cartTot(mode))}</b></div>
    <label>${t('howPay')}</label><div class="pick" id="pway"><button data-way="cash">${t('fullCash')}</button><button data-way="credit">${t('fullCredit')}</button><button data-way="part" style="grid-column:1/-1">${t('partPay')}</button></div>
    <div id="pmbox">${mpick('pm')}</div><div id="paidbox" hidden><label for="cpaid">${t('paidNow')}</label><input class="in" id="cpaid" inputmode="decimal" style="font-size:20px;font-weight:800"><div class="duebox"><span>${t('balDue')}</span><b id="cdue"></b></div></div>
-   <label id="custlbl"></label>${pickerHTML('c')}${dateF}
+   <label id="custlbl"></label>${pickerHTML('c')}<div id="cwarn"></div>${dateF}
    <p id="cmsg" class="red" style="font-weight:700;margin:12px 0 0"></p>
-   <div class="btns"><button class="btn p w" data-act="dosale">${t('saveSale')}</button></div>`;
+   <div class="btns"><button class="btn p w" data-act="dosale">${ck.edit?t('saveChanges'):t('saveSale')}</button></div>`;
   else if(mode==='buy')body=`${lines}<div class="tot"><span>${t('total')}</span><b id="ctot">${rs2(cartTot(mode))}</b></div>
    <label>${t('vendor')}</label>${pickerHTML('v')}
    <label for="cpaid">${t('paid')}</label><input class="in" id="cpaid" inputmode="decimal" value="${cartTot(mode)}">${mpick('pm')}<div class="duebox" id="vduebox"><span>${t('toPayV')}</span><b id="cdue"></b></div>${dateF}
@@ -578,7 +600,10 @@ function checkout(keep){ck.byL='takenBy';
   if(mode==='sell'){setWay(ck.way);drawPicker('c')}else drawPicker('v');refreshTot();
 }
 function setWay(w){ck.way=w;document.querySelectorAll('#pway button').forEach(b=>b.classList.toggle('on',b.dataset.way===w));$('#paidbox').hidden=w!=='part';$('#pmbox').hidden=w==='credit';$('#custlbl').textContent=w==='cash'?t('custOpt'):t('customer');$('#cmsg').textContent='';refreshTot()}
-function refreshTot(){const tot=cartTot(mode);const e=$('#ctot');if(e)e.textContent=rs2(tot);
+function saleDisc(sub){const v=Math.max(0,num(ck.disc));return r2(Math.min(sub,ck.dt==='pc'?sub*v/100:v))}
+const saleTot=()=>{const sub=cartTot('sell');return r2(sub-saleDisc(sub))};
+function refreshTot(){const sub=cartTot(mode),dc=mode==='sell'?saleDisc(sub):0,tot=r2(sub-dc);const e=$('#ctot');if(e)e.textContent=rs2(tot);const cs=$('#csub');if(cs)cs.textContent=dc?t('subtotal')+' '+rs2(sub)+' − '+t('discount')+' '+rs2(dc):'';
+  const cw=$('#cwarn');if(cw){let h='';const c=ck.cust&&C.get(ck.cust);if(c&&num(c.lim)>0){const pd2=ck.way==='cash'?tot:ck.way==='credit'?0:Math.min(tot,num(($('#cpaid')||{}).value));const nb=r2(bal(c)-(ck.edit&&c.led&&c.led[ck.edit.id]?num(c.led[ck.edit.id].a):0)+tot-pd2);if(nb>num(c.lim))h=`<div class="warn">${t('overLim')}: ${rs2(nb)} (${t('limitW')} ${rs2(c.lim)})</div>`}cw.innerHTML=h}
   for(const [k,c] of cart[mode]){const l=document.querySelector(`[data-lt="${CSS.escape(k)}"]`);if(l)l.textContent=rs2(c.q*c.r)}
   const p=$('#cpaid');if(p&&mode==='buy'&&p.dataset.touched!=='1')p.value=tot;
   const due=$('#cdue');if(due&&p){const dv=Math.max(0,tot-num(p.value));due.textContent=rs2(dv);if(mode==='buy')$('#vduebox').style.display=dv>0?'flex':'none'}}
@@ -596,19 +621,76 @@ const edate=()=>{const v=($('#edate')||{}).value;return v&&v<=today()?v:today()}
 const tsFor=d=>d===today()?Date.now():pd(d).getTime()+12*36e5;
 
 async function doSale(){
-  const tot=cartTot('sell');const paid=ck.way==='cash'?tot:ck.way==='credit'?0:Math.min(tot,Math.max(0,num($('#cpaid').value)));
+  const sub=cartTot('sell'),disc=saleDisc(sub),tot=r2(sub-disc);const paid=ck.way==='cash'?tot:ck.way==='credit'?0:Math.min(tot,Math.max(0,num($('#cpaid').value)));
   const hasNew=$('#nn-c')&&$('#nn-c').value.trim();
   if(paid<tot&&!ck.cust&&!hasNew){$('#cmsg').textContent=t('needCust');return}
-  const ok=await guard(async()=>{
+  let saved=null;const ok=await guard(async()=>{
+    let no;if(ck.edit){const o=getE(ck.edit.id,ck.edit.d);no=ck.edit.no;if(o)await undoEntry(o,ck.edit.id,ck.edit.d);ck.edit=null}
     if(!ck.cust&&hasNew)ck.cust=await resolveInline('c');
-    const cid=ck.cust||'',d=edate();
+    const cid=ck.cust||'',d=edate();if(!no)no=nextNo();
     const items=[...cart.sell.values()].map(c=>{const p=P.get(c.p)||{};return{p:c.p,n:p.n||'',q:c.q,r:c.r,x:c.x,pl:c.l,b:num(p.b)}});
-    const e={id:uid(),ts:tsFor(d),k:'sale',m:paid>0?getM():'cash',items,tot,paid,cust:cid,cn:cid?(C.get(cid)||{}).n||'':'',by:ck.by||''};
+    const e={id:uid(),no,ts:tsFor(d),k:'sale',m:paid>0?getM():'cash',items,sub,disc,tot,paid,cust:cid,cn:cid?(C.get(cid)||{}).n||'':'',by:ck.by||''};saved=[e.id,d];
     await addEntry(d,e);await moveStock(items,-1);
-    if(cid&&tot-paid>0)await led('customers',cid,{id:e.id,d,ts:e.ts,t:'sale',a:r2(tot-paid),by:ck.by||'',note:items.map(i=>i.q+'× '+iname(i)).join(', ')});
+    if(cid&&tot-paid>0)await led('customers',cid,{id:e.id,d,ts:e.ts,t:'sale',a:r2(tot-paid),by:ck.by||'',note:'#'+no+' '+items.map(i=>i.q+'× '+iname(i)).join(', ')});
   });
-  if(ok){cart.sell.clear();closeSheet();toast(t('saved')+' ✓');render()}
+  if(ok){cart.sell.clear();toast(t('saved')+' ✓');render();if(saved)setTimeout(()=>billView(saved[0],saved[1]),50)}
 }
+function nextNo(){let m=0;for(const e of entries())if(e.k==='sale'&&num(e.no)>m)m=num(e.no);return m+1}
+function billTables(e){const it={t:'',h:[t('c_item'),t('c_qty'),t('price'),t('c_total')],n:[1,2,3],w:[0],r:(e.items||[]).map(i=>[iname(i),nf(i.q),nf(i.r),nf(num(i.q)*num(i.r))]),f:[t('subtotal'),'','',nf(e.sub||e.tot)]};
+  const sm=[];if(num(e.disc))sm.push([t('discount'),'−'+nf(e.disc)]);sm.push([t('total'),rs2(e.tot)]);if(e.k==='sale'){sm.push([t('c_paid')+(num(e.paid)>0?' ('+t('m_'+(e.m||'cash'))+')':''),nf(e.paid)]);if(num(e.tot)>num(e.paid))sm.push([t('c_due'),nf(num(e.tot)-num(e.paid))]);const c=e.cust&&C.get(e.cust);if(c)sm.push([t('nowDue')+' ('+c.n+')',rs2(bal(c))])}
+  return[it,{t:'',h:['',''],n:[1],r:sm}]}
+function billText(e){const c=e.cust&&C.get(e.cust);return `*${S.name||'Pasal Khata'}*${S.phone?' · '+S.phone:''}${S.addr?'\n'+S.addr:''}${S.pan?'\nPAN: '+S.pan:''}\n${t('billT')} #${e.no||''} · ${nice(e.d)}${e.cn?'\n'+t('customer')+': '+e.cn+(e.by?' ('+e.by+')':''):''}\n\n${(e.items||[]).map(i=>`${iname(i)}  ${nf(i.q)} × ${nf(i.r)} = ${nf(num(i.q)*num(i.r))}`).join('\n')}\n\n${num(e.disc)?t('discount')+': −'+nf(e.disc)+'\n':''}*${t('total')}: ${rs2(e.tot)}*\n${t('c_paid')}: ${rs2(e.paid)}${num(e.tot)>num(e.paid)?'\n'+t('c_due')+': '+rs2(num(e.tot)-num(e.paid)):''}${c?'\n'+t('nowDue')+': '+rs2(bal(c)):''}\n\n${S.foot||t('thanksBill')}`}
+function retDone(e){let m={};for(const x of entries())if((x.k==='sret'||x.k==='pret')&&x.ref===e.id)for(const i of x.items||[]){const k=i.p+'|'+(num(i.x)||1);m[k]=(m[k]||0)+num(i.q)}return m}
+function billView(id,d){const e=getE(id,d);if(!e)return;const c=e.cust&&C.get(e.cust);const wn=c&&waNum(c.ph);const rets=entries().filter(x=>x.k==='sret'&&x.ref===id);
+  openSheet(`${t('billT')} #${esc(e.no||'—')}`,`<div class="sel"><span class="av">${esc(ini(e.cn||'W'))}</span><div class="t"><b>${esc(e.cn||t('c_walk'))}${e.by?' ('+esc(e.by)+')':''}</b><small>${esc(nice(e.d))} · ${hm(e.ts)}</small></div><span class="badge ${billType(e)==='cash'?'g':'r'}">${t('t_'+billType(e))}</span></div>
+  ${billTables(e).map(tblBlock).join('')}
+  ${rets.length?`<p class="help">${t('returnsT')}: ${rets.map(x=>esc(short(x.d))+' '+rs2(x.tot)).join(', ')}</p>`:''}
+  <div class="btns">${wn?`<a class="btn wa" href="https://wa.me/${wn}?text=${encodeURIComponent(billText(e))}" target="_blank" rel="noopener">${I.wa}WhatsApp</a>`:''}<button class="btn" data-act="billcopy" data-id="${esc(id)}" data-d="${esc(d)}">${I.copy}${t('copy')}</button><button class="btn" data-act="billimg" data-id="${esc(id)}" data-d="${esc(d)}">${I.img}${t('image')}</button><button class="btn" data-act="billpdf" data-id="${esc(id)}" data-d="${esc(d)}">${I.dl}PDF</button></div>
+  <div class="btns"><button class="btn" data-act="editsale" data-id="${esc(id)}" data-d="${esc(d)}">${I.edit}${t('edit').split(' ')[0]}</button><button class="btn" data-act="retsale" data-id="${esc(id)}" data-d="${esc(d)}">${I.ret}${t('retItems')}</button><button class="btn d" data-act="delentry" data-id="${esc(id)}" data-d="${esc(d)}">${I.trash}${t('del')}</button></div>
+  <div class="btns"><button class="btn p w" data-act="sale">${I.sell}${t('newSaleBtn')}</button></div>`)}
+function exportBill(fmt,id,d){const e=getE(id,d);if(!e)return;exportAs(fmt,`Bill ${e.no||''} ${fnSafe(e.cn||'')} ${e.d}`,`${t('billT')} #${e.no||''}`,(e.cn?e.cn+(e.by?' ('+e.by+')':'')+' · ':'')+nice(e.d),billTables(e))}
+function editSale(id,d){const e=getE(id,d);if(!e||e.k!=='sale')return;cart.sell.clear();for(const i of e.items||[]){if(!P.has(i.p))continue;const x=num(i.x)||1;cart.sell.set(i.p+'|'+x,{p:i.p,x,l:i.pl||'',q:num(i.q),r:num(i.r)})}
+  mode='sell';closeSheet();$('#v-sell').dataset.sh='';go('sell');ck.edit={id,d,no:e.no};checkout();
+  ck.cust=e.cust||'';ck.by=e.by||'';ck.disc=e.disc?String(e.disc):'';ck.dt='rs';$('#cdisc').value=ck.disc;const w=num(e.paid)>=num(e.tot)?'cash':num(e.paid)<=0?'credit':'part';setWay(w);if(w==='part'){$('#cpaid').value=e.paid}
+  document.querySelectorAll('#pm button').forEach(b=>b.classList.toggle('on',b.dataset.pm===(e.m||'cash')));const ed=$('#edate');ed.value=d;ed.dispatchEvent(new Event('change',{bubbles:true}));drawPicker('c');refreshTot();$('#sheet .sh h3').textContent=t('editSale')}
+let RT=null;
+function retForm(kind,id,d){const e=getE(id,d);if(!e)return;const done=retDone(e);const isS=kind==='s';RT={kind,id,d};
+  const rows=(e.items||[]).map((i,ix)=>{const k=i.p+'|'+(num(i.x)||1);const left=r2(num(i.q)-(done[k]||0));return `<div class="line"><div class="top2" style="padding-right:0"><span>${esc(iname(i))}</span><span class="mut" style="font-weight:600">${nf(i.q)} ${t(isS?'sold':'bought')} × ${nf(i.r)}</span></div><div class="ctl"><label style="margin:0">${t('retQty')} (max ${nf(left)})</label><input class="in" data-rq="${ix}" data-max="${left}" inputmode="decimal" style="width:100px" placeholder="0" ${left<=0?'disabled':''}></div></div>`}).join('');
+  const hasParty=isS?!!e.cust:!!e.vid;
+  openSheet(t(isS?'retItems':'retToSup')+(e.no?' · #'+esc(e.no):''),`${rows}<div class="tot"><span>${t('retTotal')}</span><b id="rtot">Rs 0</b></div>
+  <label>${t('refundHow')}</label><div class="pick" id="rhow"><button data-rh="money" class="on">${t(isS?'refCash':'refGet')}</button>${hasParty?`<button data-rh="due">${t(isS?'refDue':'refSupDue')}</button>`:''}</div>
+  <div id="rmbox">${mpick('pm',e.m||'cash')}</div><label for="edate">${t('date')}</label><input class="in" type="date" id="edate" value="${today()}" max="${today()}"><label for="rn">${t('note')}</label><input class="in" id="rn">
+  <p id="cmsg" class="red" style="font-weight:700"></p><div class="btns"><button class="btn p w" data-act="doret">${I.ret}${t('save')}</button></div>`)}
+function retCalc(){const e=RT&&getE(RT.id,RT.d);if(!e)return 0;let tot=0;document.querySelectorAll('[data-rq]').forEach(inp=>{const i=e.items[+inp.dataset.rq];let q=Math.min(num(inp.value),num(inp.dataset.max));if(q<0)q=0;tot+=q*num(i.r)});
+  const sub=num(e.sub)||num(e.tot);if(RT.kind==='s'&&num(e.disc)&&sub)tot=tot*(1-num(e.disc)/sub);tot=r2(tot);$('#rtot').textContent=rs2(tot);return tot}
+async function doRet(){const e=RT&&getE(RT.id,RT.d);if(!e)return;const items=[];document.querySelectorAll('[data-rq]').forEach(inp=>{const i=e.items[+inp.dataset.rq];const q=Math.min(num(inp.value),num(inp.dataset.max));if(q>0)items.push({...i,q})});
+  if(!items.length){$('#cmsg').textContent=t('needRet');return}const tot=retCalc();const how=($('#rhow .on')||{}).dataset?.rh||'money';const isS=RT.kind==='s';const m=getM(),d=edate(),note=$('#rn').value.trim();
+  let party=isS?e.cust:e.vid;const ok=await guard(async()=>{const x={id:uid(),ts:tsFor(d),k:isS?'sret':'pret',items,tot,refund:how==='money'?tot:0,credit:how==='due'?tot:0,m,ref:e.id,rno:e.no||e.bill||'',note};
+    if(isS){x.cust=e.cust||'';x.cn=e.cn||''}else{x.vid=e.vid||'';x.party=e.party||''}
+    await addEntry(d,x);await moveStock(items,isS?1:-1);
+    if(how==='due'&&party)await led(isS?'customers':'vendors',party,{id:x.id,d,ts:x.ts,t:'ret',a:tot,note:t('k_ret')+(x.rno?' #'+x.rno:'')+': '+items.map(i=>i.q+'× '+iname(i)).join(', ')})});
+  if(ok){toast(t('saved')+' ✓');if(isS)billView(RT.id,RT.d);else{closeSheet();render()}}}
+let AJ={reason:0};
+function adjForm(pid){const p=P.get(pid);if(!p)return;AJ={pid,reason:0};const rs=t('adjReasons').split(',');
+  openSheet(t('adjT')+' · '+esc(p.n),`<p class="help" style="margin-top:0">${t('adjHelp')}</p><div class="tot" style="margin-top:0"><span>${t('stockQ')}</span><b>${nf(p.q)} ${esc(p.u||'')}</b></div>
+  <label>${t('reason')}</label><div class="pick" id="ajr">${rs.map((r,i)=>`<button data-ajr="${i}" class="${i===0?'on':''}">${esc(r)}</button>`).join('')}</div>
+  <label for="ajq" id="ajql">${t('adjQty')} (${esc(p.u||'pcs')})</label><input class="in" id="ajq" inputmode="decimal" style="font-size:22px;font-weight:800">
+  <div class="duebox" id="ajres" style="background:var(--acc2);color:var(--acc)"><span>${t('stockQ')} →</span><b id="ajnew"></b></div>
+  <label for="edate">${t('date')}</label><input class="in" type="date" id="edate" value="${today()}" max="${today()}"><label for="ajn">${t('note')}</label><input class="in" id="ajn">
+  <div class="btns"><button class="btn p w" data-act="doadj">${t('save')}</button></div>`);adjCalc()}
+function adjDelta(){const p=P.get(AJ.pid);const v=num(($('#ajq')||{}).value);if(AJ.reason===6)return r2(v-num(p.q));if(AJ.reason===5)return v;return -Math.abs(v)}
+function adjCalc(){const p=P.get(AJ.pid);if(!p)return;document.querySelectorAll('#ajr button').forEach(b=>b.classList.toggle('on',+b.dataset.ajr===AJ.reason));$('#ajql').textContent=(AJ.reason===6?t('actualCount'):t('adjQty'))+' ('+(p.u||'pcs')+')';$('#ajnew').textContent=nf(num(p.q)+adjDelta())+' '+(p.u||'')}
+async function doAdj(){const p=P.get(AJ.pid);if(!p)return;const q=adjDelta();if(!q)return;const d=edate();const reason=t('adjReasons').split(',')[AJ.reason];
+  const ok=await guard(async()=>{await addEntry(d,{id:uid(),ts:tsFor(d),k:'adj',p:AJ.pid,n:p.n,u:p.u||'',q,b:num(p.b),reason,note:$('#ajn').value.trim()});await pupd(AJ.pid,{q:Math.round((num(p.q)+q)*1000)/1000})});
+  if(ok){toast(t('saved')+' ✓');prodForm(AJ.pid)}}
+window.adjView=(id,d)=>confirmDel(id,d);
+function itemHist(pid){const p=P.get(pid);if(!p)return;const rows=[];let tin=0,tout=0;
+  for(const e of entries()){if(e.k==='adj'){if(e.p===pid){rows.push([e,num(e.q),e.reason]);num(e.q)>0?tin+=num(e.q):tout-=num(e.q)}continue}
+    const sg={sale:-1,sret:1,buy:1,pret:-1}[e.k];if(!sg)continue;for(const i of e.items||[])if(i.p===pid){const q=sg*units(i);rows.push([e,q,(e.cn||e.party||'')+(num(i.r)?' @ '+nf(i.r):'')]);q>0?tin+=q:tout-=q}}
+  openSheet(t('itemHist')+' · '+esc(p.n),`<div class="stat"><div class="hi"><b>${nf(p.q)} ${esc(p.u||'')}</b><span>${t('stockQ')}</span></div><div><b><span class="grn">+${nf(tin)}</span> / <span class="red">−${nf(tout)}</span></b><span>${t('totIn')} / ${t('totOut')}</span></div></div>
+  <div class="card" style="margin-top:12px">${rows.length?rows.slice(0,150).map(([e,q,info])=>`<div class="row" data-ev="${esc(e.id)}|${esc(e.d)}" style="cursor:pointer"><span class="ic sm ${q>0?'g':'r'}">${I[(KI[e.k]||KI.sale)[0]]}</span><div class="t"><b>${t('k_'+e.k)}${e.no?' #'+e.no:''}</b><small>${esc(nice(e.d))}${info?' · '+esc(info):''}</small></div><span class="amt ${q>0?'grn':'red'}">${q>0?'+':''}${nf(q)}</span></div>`).join(''):`<div class="empty">${t('noHist')}</div>`}</div>
+  <div class="btns"><button class="btn w" data-prod="${esc(pid)}">${t('done')}</button></div>`)}
+function openEntry(id,d){const e=getE(id,d);if(!e)return;if(e.k==='sale')return billView(id,d);if(e.k==='buy')return editPurchase(id,d);if(e.k==='adj'&&window.adjView)return adjView(id,d);confirmDel(id,d)}
 const pb={lines:[],edit:null};const qb={edit:null};const pbNew=()=>({n:'',pid:'',q:1,r:'',s:'',c:'other',u:'pcs'});
 const findP=n=>{n=String(n).trim().toLowerCase();if(!n)return null;for(const [id,p] of P)if(String(p.n).trim().toLowerCase()===n)return id;return null};
 function purchaseForm(vid){mode='sell';ck.vid=vid||'';ck.po='';pb.lines=[pbNew()];pb.edit=null;
@@ -719,12 +801,15 @@ async function undoEntry(e,id,d){{
     await db.doc('days/'+d).update({e:{[id]:null}});
     if(e.k==='sale')await moveStock(e.items||[],1);
     if(e.k==='buy')await moveStock(e.items||[],-1);
+    if(e.k==='sret')await moveStock(e.items||[],-1);
+    if(e.k==='pret')await moveStock(e.items||[],1);
+    if(e.k==='adj'&&P.has(e.p))await pupd(e.p,{q:Math.round((num(P.get(e.p).q)-num(e.q))*1000)/1000});
     if(e.cust&&C.has(e.cust)&&(C.get(e.cust).led||{})[id])await db.doc('customers/'+e.cust).update({led:{[id]:null}});
     if(e.vid&&V.has(e.vid)&&(V.get(e.vid).led||{})[id])await db.doc('vendors/'+e.vid).update({led:{[id]:null}});
     if(e.k==='buy'&&e.po&&O.has(e.po))await db.doc('pos/'+e.po).update({st:'open'});
   }
 }
-const getE=(id,d)=>{const day=D.find(x=>x.d===d);return day&&day.e&&day.e[id]};
+const getE=(id,d)=>{const day=D.find(x=>x.d===d);const x=day&&day.e&&day.e[id];return x?{...x,d}:null};
 function editPurchase(id,d){const e=getE(id,d);if(!e||e.k!=='buy')return;
   if(!(e.items||[]).length){quickBuyForm(e.vid||'');ck.vid=e.vid||'';drawPicker('v');qb.edit={id,d};$('#qa').value=e.tot;const p=$('#cpaid');p.value=e.paid;p.dataset.touched='1';$('#qbn').value=e.bill||'';$('#qn').value=e.note||'';}
   else{purchaseForm(e.vid||'');pb.edit={id,d};pb.lines=(e.items||[]).map(i=>{const p=P.get(i.p)||{};return{n:i.n,pid:P.has(i.p)?i.p:'',q:num(i.q)*(num(i.x)||1),r:r2(num(i.r)/(num(i.x)||1)),s:num(p.s)||'',c:p.c||'other',u:p.u||'pcs'}});pbDraw();const p=$('#cpaid');p.value=e.paid;p.dataset.touched='1';$('#qbn').value=e.bill||'';$('#qn').value=e.note||'';pbTot()}
@@ -732,7 +817,7 @@ function editPurchase(id,d){const e=getE(id,d);if(!e||e.k!=='buy')return;
   document.querySelectorAll('#pm button').forEach(b=>b.classList.toggle('on',b.dataset.pm===(e.m||'cash')));
   $('#sheet .sh h3').textContent=t('editPur');const sb=document.querySelector('[data-act=dopb],[data-act=doquickbuy]');if(sb)sb.textContent=t('saveChanges');
   const qb2=document.querySelector('#sheet [data-act=quickbuy]');if(qb2)qb2.closest('.btns').remove();
-  $('#sheet').insertAdjacentHTML('beforeend',`<div class="btns"><button class="btn d w" data-act="delpur" data-id="${esc(id)}" data-d="${esc(d)}">${I.trash}${t('delPur')}</button></div>`)}
+  $('#sheet').insertAdjacentHTML('beforeend',`${(e.items||[]).length?`<div class="btns"><button class="btn w" data-act="retpur" data-id="${esc(id)}" data-d="${esc(d)}">${I.ret}${t('retToSup')}</button></div>`:''}<div class="btns"><button class="btn d w" data-act="delpur" data-id="${esc(id)}" data-d="${esc(d)}">${I.trash}${t('delPur')}</button></div>`)}
 function confirmDel(id,d){const day=D.find(x=>x.d===d);const e=day&&day.e&&day.e[id];if(!e)return;
   openSheet(t('del'),`<div class="card">${eLine({...e,d})}</div><p>${t('confirmDel')}</p><div class="btns"><button class="btn" data-close>${t('cancel')}</button><button class="btn d" data-act="dodel" data-id="${esc(id)}" data-d="${esc(d)}">${t('yesDel')}</button></div>`)}
 
@@ -803,20 +888,20 @@ function rStock(){
   }
   const ps=plist();
   $('#sstat').innerHTML=`<div class="hi"><b>${rs(ps.reduce((a,p)=>a+Math.max(0,num(p.q))*num(p.b),0))}</b><span>${t('stockValue')}</span></div><div><b>${ps.length}</b><span>${t('products')} · <span class="red">${ps.filter(isLow).length} ${t('lowOnly').toLowerCase()}</span></span></div>`;
-  const cats=['all','low',...Object.keys(CATS).filter(c=>ps.some(p=>p.c===c))];
-  $('#scats').innerHTML=cats.map(c=>`<button data-scat="${c}" class="${ui.scat===c?'on':''}">${c==='all'?t('all'):c==='low'?I.alert+t('lowOnly'):CI[c]+esc(cn(c))}</button>`).join('');
+  const cats=['all','low',...(ps.some(p=>p.exp)?['exp']:[]),...Object.keys(CATS).filter(c=>ps.some(p=>p.c===c))];
+  $('#scats').innerHTML=cats.map(c=>`<button data-scat="${c}" class="${ui.scat===c?'on':''}">${c==='all'?t('all'):c==='low'?I.alert+t('lowOnly'):c==='exp'?I.alert+t('expSoon'):CI[c]+esc(cn(c))}</button>`).join('');
   slist();
 }
 function slist(force){
   const box=$('#slist');if(!box||(!force&&box.contains(document.activeElement)))return;
   const q=ui.sq.trim().toLowerCase();
-  const ps=plist().filter(p=>(ui.scat==='all'||(ui.scat==='low'?isLow(p):p.c===ui.scat))&&(!q||String(p.n).toLowerCase().includes(q)));
+  const ps=plist().filter(p=>(ui.scat==='all'||(ui.scat==='low'?isLow(p):ui.scat==='exp'?expSoon(p):p.c===ui.scat))&&(!q||String(p.n).toLowerCase().includes(q)));
   box.innerHTML=ps.length?ps.map(p=>{const mg=num(p.s)&&num(p.b)?(num(p.s)-num(p.b))/num(p.s)*100:NaN;const ch=chg(p);
    return ui.count?`<div class="row" style="flex-wrap:wrap">${cav(p.c)}<div class="t"><b>${esc(p.n)}</b><small>${esc(cn(p.c))} · ${esc(p.u||'')}</small></div>
     <div class="cnt"><div><label>${t('stockQ')}</label><input class="in" inputmode="decimal" data-f="q" data-pid="${esc(p.id)}" value="${num(p.q)}"></div>
     <div><label>${t('cost')}</label><input class="in" inputmode="decimal" data-f="b" data-pid="${esc(p.id)}" value="${num(p.b)||''}"></div>
     <div><label>${t('price')}</label><input class="in" inputmode="decimal" data-f="s" data-pid="${esc(p.id)}" value="${num(p.s)||''}"></div></div></div>`
-   :`<button class="row" data-prod="${esc(p.id)}">${cav(p.c)}<div class="t"><b>${esc(p.n)}</b><small>${num(p.s)?rs2(p.s):t('noPrice')}${num(p.b)?' · '+t('cost')+' '+rs2(p.b):''}${isFinite(mg)?` · <span class="${mg<5?'red':'grn'}">${pct(mg)}</span>`:''}${ch?` · <span class="amb">${t('priceChg')}</span>`:''}</small></div><span class="badge ${isLow(p)?'r':''}">${nf(p.q)} ${esc(p.u||'')}</span><span class="chev">${I.chev}</span></button>`}).join(''):(P.size?`<div class="empty">${t('nothing')}</div>`:`<div style="display:grid">${emptyProd('')}</div>`);
+   :`<button class="row" data-prod="${esc(p.id)}">${cav(p.c)}<div class="t"><b>${esc(p.n)}</b><small>${num(p.s)?rs2(p.s):t('noPrice')}${num(p.b)?' · '+t('cost')+' '+rs2(p.b):''}${isFinite(mg)?` · <span class="${mg<5?'red':'grn'}">${pct(mg)}</span>`:''}${ch?` · <span class="amb">${t('priceChg')}</span>`:''}${p.exp?` · <span class="${p.exp<=today()?'red':expSoon(p)?'amb':'mut'}">${p.exp<=today()?t('expired'):t('expIn')} ${esc(short(p.exp))}</span>`:''}</small></div><span class="badge ${isLow(p)?'r':''}">${nf(p.q)} ${esc(p.u||'')}</span><span class="chev">${I.chev}</span></button>`}).join(''):(P.size?`<div class="empty">${t('nothing')}</div>`:`<div style="display:grid">${emptyProd('')}</div>`);
 }
 const packRow=k=>`<div class="three" data-pkrow><input class="in" data-k="l" placeholder="${t('packName')}" value="${esc(k.l||'')}"><input class="in" data-k="x" inputmode="decimal" placeholder="${t('pcs')}" value="${k.x||''}"><input class="in" data-k="r" inputmode="decimal" placeholder="Rs" value="${k.r||''}"><button class="del" data-rmpk aria-label="${t('remove')}">${I.trash}</button></div>`;
 function prodForm(id,pre){const p=id?P.get(id):{n:pre||'',c:'snacks',u:'pcs',b:0,s:0,q:0,lo:5};if(!p)return;const h=Array.isArray(p.ph)?p.ph.slice(-5).reverse():[];
@@ -825,11 +910,13 @@ function prodForm(id,pre){const p=id?P.get(id):{n:pre||'',c:'snacks',u:'pcs',b:0
   <div class="two"><div><label for="fb">${t('buyPrice')}</label><input class="in" id="fb" inputmode="decimal" value="${num(p.b)||''}"></div><div><label for="fs">${t('sellPrice')}</label><input class="in" id="fs" inputmode="decimal" value="${num(p.s)||''}"></div></div>
   <label>${t('packs')}</label><p class="help" style="margin-top:0">${t('packHelp')}</p><div class="three mut" style="font-size:12px;font-weight:700;margin-top:0"><span>${t('packName')}</span><span>${t('pcs')}</span><span>${t('price')} (Rs)</span><span style="width:40px"></span></div><div id="pkrows">${(p.packs||[]).map(packRow).join('')}</div><button class="btn sm" style="margin-top:8px" data-act="addpk">${t('addPack')}</button>
   <div class="two"><div><label for="fq">${t('stockQ')} (${esc(p.u||'pcs')})</label><input class="in" id="fq" inputmode="decimal" value="${num(p.q)}"></div><div><label for="fl">${t('lowAt')}</label><input class="in" id="fl" inputmode="decimal" value="${num(p.lo)}"></div></div>
+  <label for="fx">${t('expiry')}</label><input class="in" type="date" id="fx" value="${esc(p.exp||'')}">
+  ${id?`<div class="btns"><button class="btn" data-act="adjp" data-id="${esc(id)}">${I.stock}${t('adjT')}</button><button class="btn" data-act="histp" data-id="${esc(id)}">${I.list}${t('itemHist')}</button></div>`:''}
   ${h.length?`<label>${t('r_price')}</label><div class="card">${h.map(x=>`<div class="row"><div class="t"><b>${short(x.d)}</b><small>${t('price')} ${nf(x.ps)} → ${nf(x.s)} · ${t('cost')} ${nf(x.pb)} → ${nf(x.b)}</small></div></div>`).join('')}</div>`:''}
   <div class="btns">${id?`<button class="btn d" data-act="delp" data-id="${esc(id)}">${I.trash}${t('del')}</button>`:''}<button class="btn p" data-act="savep" data-id="${esc(id||'')}">${t('save')}</button></div>`)}
 async function saveProd(id){const n=$('#fn').value.trim();if(!n)return;
   const packs=[...document.querySelectorAll('[data-pkrow]')].map(r=>({l:r.querySelector('[data-k=l]').value.trim(),x:num(r.querySelector('[data-k=x]').value),r:num(r.querySelector('[data-k=r]').value)})).filter(k=>k.l&&k.x>0);
-  const d={n,c:$('#fc').value,u:$('#fu').value.trim()||'pcs',b:num($('#fb').value),s:num($('#fs').value),q:num($('#fq').value),lo:num($('#fl').value),packs};
+  const d={n,c:$('#fc').value,u:$('#fu').value.trim()||'pcs',b:num($('#fb').value),s:num($('#fs').value),q:num($('#fq').value),lo:num($('#fl').value),packs,exp:($('#fx')||{}).value||''};
   const nid=id||uid();const ok=await guard(()=>id?pupd(id,d):db.doc('products/'+nid).set(d));if(ok){closeSheet();toast(t('saved')+' ✓');if(!id&&view==='sell'){P.set(nid,d);ui.q='';const qi=$('#q');if(qi)qi.value='';addLine(nid,1,1)}render()}}
 
 /* ================= udharo (customers & suppliers) ================= */
@@ -840,7 +927,7 @@ function rCredit(){
     <div class="hero" style="background:var(--ink);color:var(--bg);box-shadow:var(--sh)"><div class="l">${t(isC?'toCollect':'toPay')}</div><div class="n" id="ctotal" style="margin-bottom:6px"></div><div class="l" id="ccount"></div></div>
     <div class="abar">${isC?`<button class="btn p" data-act="pay">${I.pay}${t('recvPay')}</button><button class="btn" data-act="lend">${I.payout}${t('lendT')}</button><button class="btn" data-act="newc">${I.user}${t('addCust1')}</button>`:`<button class="btn p" data-act="vpay">${I.payout}${t('payVendor')}</button><button class="btn" data-act="newv">${I.truck}${t('newVendor')}</button>`}</div>
     <div class="sticky"><div class="srch">${I.search}<input id="cq" type="search" placeholder="${t('searchC')}" value="${esc(ui.cq)}" aria-label="${t('searchC')}"></div></div>
-    <div class="card" id="clist"></div>${isC?`<div class="btns"><button class="btn" data-act="copydues">${I.copy}${t('copyDues')}</button><button class="btn" data-act="agego">${I.chart}${t('r_age')}</button></div>`:''}`;
+    <div class="card" id="clist"></div>${isC?`<div class="btns"><button class="btn p" data-act="remind">${I.wa}${t('remindT')}</button><button class="btn" data-act="copydues">${I.copy}${t('copyDues')}</button><button class="btn" data-act="agego">${I.chart}${t('r_age')}</button></div>`:''}`;
     $('#cq').addEventListener('input',e=>{ui.cq=e.target.value;clistR()});
   }
   const cs=(isC?clist():vlist()).filter(c=>c.b>0);
@@ -852,13 +939,13 @@ function clistR(){const isC=ui.ctab==='c';const q=ui.cq.trim().toLowerCase();
 function waNum(ph){let d=String(ph||'').replace(/\D/g,'');if(d.length===10&&d[0]==='9')d='977'+d;return d}
 const lname=(x,isV)=>t('k_'+(x.t==='pay'?(isV?'vpay':'pay'):x.t));
 const crLabel=()=>cr.f||cr.t?nice(cr.f||'2000-01-01')+' – '+nice(cr.t||today()):'';
-function statement(c,isV){const R=ledR(c);const lines=(R.open===null?R.lines.slice(-15):R.lines).map(x=>`${short(x.d)}  ${lname(x,isV)}${x.by?' ['+x.by+']':''}${x.m&&x.m!=='cash'?' ['+t('m_'+x.m)+']':''}${x.note?' ('+x.note+')':''}: ${x.t==='pay'?'-':'+'}${rs2(x.a)}`);
+function statement(c,isV){const R=ledR(c);const lines=(R.open===null?R.lines.slice(-15):R.lines).map(x=>`${short(x.d)}  ${lname(x,isV)}${x.by?' ['+x.by+']':''}${x.m&&x.m!=='cash'?' ['+t('m_'+x.m)+']':''}${x.note?' ('+x.note+')':''}: ${isNeg(x.t)?'-':'+'}${rs2(x.a)}`);
   return `*${S.name||'Pasal Khata'}*${S.phone?' · '+S.phone:''}\n${t('stHead')} — ${c.n}\n${R.open===null?nice(today()):crLabel()}\n\n${R.open!==null?t('opening')+': '+rs2(R.open)+'\n':''}${lines.join('\n')}\n\n*${R.open===null?t('stDue'):t('closing')}: ${rs2(R.close)}*${R.open!==null?'\n'+t('stDue')+' ('+nice(today())+'): '+rs2(bal(c)):''}${isV?'':'\n'+t('stThanks')}`}
 
-function stTables(c,isV){const R=ledR(c);const r=R.lines.map(x=>[short(x.d),lname(x,isV)+(x.by?' ('+x.by+')':'')+(x.m&&x.m!=='cash'?' · '+t('m_'+x.m):''),x.note||'',(x.t==='pay'?'−':'+')+nf(x.a)]);if(R.open!==null)r.unshift(['',t('opening'),'',nf(R.open)]);return [{t:'',h:[t('c_date'),t('c_type'),t('c_items'),t('c_total')],n:[3],w:[2],r,f:['','','',(R.open===null?t('stDue'):t('closing'))+': '+rs2(R.close)]}]}
+function stTables(c,isV){const R=ledR(c);const r=R.lines.map(x=>[short(x.d),lname(x,isV)+(x.by?' ('+x.by+')':'')+(x.m&&x.m!=='cash'?' · '+t('m_'+x.m):''),x.note||'',(isNeg(x.t)?'−':'+')+nf(x.a)]);if(R.open!==null)r.unshift(['',t('opening'),'',nf(R.open)]);return [{t:'',h:[t('c_date'),t('c_type'),t('c_items'),t('c_total')],n:[3],w:[2],r,f:['','','',(R.open===null?t('stDue'):t('closing'))+': '+rs2(R.close)]}]}
 function partyHead(c){return `<span style="display:flex;align-items:center;gap:12px"><span class="av">${esc(ini(c.n))}</span><span>${esc(c.n)}<small style="display:block;font-size:13px;color:var(--mut);font-weight:600">${esc(c.ph||'')}${c.addr?' · '+esc(c.addr):''}</small></span></span>`}
 function histHTML(c,isV,pid){const R=ledR(c);const L2=[...R.lines].reverse();const kd=isV?'v':'c';
-  return `${crUI()}${R.open!==null?`<div class="stat" style="margin:10px 0"><div><b>${rs2(R.open)}</b><span>${t('opening')} ${esc(short(cr.f||'2000-01-01'))}</span></div><div class="dk"><b>${rs2(R.close)}</b><span>${t('closing')}</span></div></div>`:''}<p class="help">${t('tapEdit')}</p><div class="card">${L2.length?L2.map(x=>`<button class="row" data-led="${kd}|${esc(pid)}|${esc(x.id)}"><span class="ic sm ${x.t==='pay'?'g':'r'}">${x.t==='pay'?I[isV?'payout':'pay']:x.t==='lend'?I.payout:I[isV?'buy':'sell']}</span><div class="t"><b>${lname(x,isV)}${x.by?' · '+esc(x.by):''}</b><small>${esc(nice(x.d))}${x.m&&x.m!=='cash'?' · '+t('m_'+x.m):''}${x.note?' · '+esc(x.note):''}</small></div><span class="amt ${x.t==='pay'?'grn':'red'}">${x.t==='pay'?'−':'+'}${rs2(x.a)}</span><span class="chev">${I.chev}</span></button>`).join(''):`<div class="empty">${t('nothing')}</div>`}</div>`}
+  return `${crUI()}${R.open!==null?`<div class="stat" style="margin:10px 0"><div><b>${rs2(R.open)}</b><span>${t('opening')} ${esc(short(cr.f||'2000-01-01'))}</span></div><div class="dk"><b>${rs2(R.close)}</b><span>${t('closing')}</span></div></div>`:''}<p class="help">${t('tapEdit')}</p><div class="card">${L2.length?L2.map(x=>`<button class="row" data-led="${kd}|${esc(pid)}|${esc(x.id)}"><span class="ic sm ${isNeg(x.t)?'g':'r'}">${x.t==='pay'?I[isV?'payout':'pay']:x.t==='ret'?I.ret:x.t==='lend'?I.payout:I[isV?'buy':'sell']}</span><div class="t"><b>${lname(x,isV)}${x.by?' · '+esc(x.by):''}</b><small>${esc(nice(x.d))}${x.m&&x.m!=='cash'?' · '+t('m_'+x.m):''}${x.note?' · '+esc(x.note):''}</small></div><span class="amt ${isNeg(x.t)?'grn':'red'}">${isNeg(x.t)?'−':'+'}${rs2(x.a)}</span><span class="chev">${I.chev}</span></button>`).join(''):`<div class="empty">${t('nothing')}</div>`}</div>`}
 function openCust(id,keep){const c=C.get(id);if(!c)return;if(!keep&&$('#sheet').dataset.live!=='c:'+id){cr.g='all';cr.f='';cr.t=''}const b=bal(c);const wn=waNum(c.ph);const msg=statement(c);
   openSheet(partyHead(c),`<div class="tot" style="margin-top:0"><span>${t('balance')}</span><b class="${b>0?'red':''}">${rs2(b)}</b></div>
   ${Array.isArray(c.fam)&&c.fam.length?`<p class="help">${t('family')}: <b>${esc(c.fam.join(', '))}</b></p>`:''}
@@ -876,7 +963,7 @@ function openVend(id,keep){const v=V.get(id);if(!v)return;if(!keep&&$('#sheet').
 let famList=[],dupOK='';
 function partyForm(kind,id){const M=kind==='c'?C:V;const c=id?M.get(id):{n:'',ph:'',addr:'',fam:[]};famList=[...(Array.isArray(c.fam)?c.fam:[])];dupOK='';
   openSheet(id?t('edit'):t(kind==='c'?'addCust1':'newVendor'),`<label for="kn">${t('name')}</label><input class="in" id="kn" value="${esc(c.n)}"><label for="kp">${t('phone')}</label><input class="in" id="kp" inputmode="tel" value="${esc(c.ph||'')}" placeholder="98XXXXXXXX"><div id="kdup"></div><label for="ka">${t('address')}</label><input class="in" id="ka" value="${esc(c.addr||'')}">
-  ${kind==='c'?`<label>${t('family')}</label><p class="help" style="margin-top:0">${t('famHelp')}</p><div class="fam" id="famv"></div><div style="display:flex;gap:8px;margin-top:8px"><input class="in" id="famin" placeholder="${t('name')}"><button class="btn sm" data-act="addfam">${t('addFam')}</button></div>`:''}
+  ${kind==='c'?`<label for="klim">${t('creditLim')}</label><input class="in" id="klim" inputmode="decimal" value="${num(c.lim)||''}"><label>${t('family')}</label><p class="help" style="margin-top:0">${t('famHelp')}</p><div class="fam" id="famv"></div><div style="display:flex;gap:8px;margin-top:8px"><input class="in" id="famin" placeholder="${t('name')}"><button class="btn sm" data-act="addfam">${t('addFam')}</button></div>`:''}
   ${id?'':`<label for="ko">${t('oldDue')} (Rs)</label><input class="in" id="ko" inputmode="decimal">`}<div class="btns">${id&&bal(c)===0?`<button class="btn d" data-act="delparty" data-kind="${kind}" data-id="${esc(id)}">${I.trash}${t('del')}</button>`:''}<button class="btn p" data-act="saveparty" data-kind="${kind}" data-id="${esc(id||'')}">${t('save')}</button></div>`);
   drawFam();$('#kp').addEventListener('input',()=>dupCheck(kind,id));$('#kn').addEventListener('input',()=>{dupOK='';$('#kdup').innerHTML=''});}
 function drawFam(){const b=$('#famv');if(b)b.innerHTML=famList.map((f,i)=>`<span>${esc(f)}<button data-rmfam="${i}" aria-label="${t('remove')}">×</button></span>`).join('')}
@@ -885,7 +972,7 @@ async function saveParty(kind,id){const n=$('#kn').value.trim();if(!n)return;con
   if(dupCheck(kind,id))return;
   if(!id&&dupOK!==n.toLowerCase()&&[...M.values()].some(o=>String(o.n).trim().toLowerCase()===n.toLowerCase())){dupOK=n.toLowerCase();$('#kdup').innerHTML=`<div class="warn">${t('dupName')}</div>`;return}
   const fi=$('#famin');if(fi&&fi.value.trim()){famList.push(fi.value.trim());fi.value=''}
-  let nid=id;const ok=await guard(async()=>{const data={n,ph,addr};if(kind==='c')data.fam=famList;
+  let nid=id;const ok=await guard(async()=>{const data={n,ph,addr};if(kind==='c'){data.fam=famList;data.lim=num(($('#klim')||{}).value)}
     if(id)await db.doc(col+'/'+id).update(data);else{nid=uid();await db.doc(col+'/'+nid).set({...data,led:{},ts:Date.now()});M.set(nid,{...data,led:{}});const o=num($('#ko').value);if(o>0)await led(col,nid,{id:uid(),d:today(),ts:Date.now(),t:'add',a:o,note:''})}});
   if(ok){toast(t('saved')+' ✓');kind==='c'?openCust(nid):openVend(nid)}}
 function oldDueForm(kind,id){openSheet(t('oldDue'),`<label for="oa">${t('amount')}</label><input class="in" id="oa" inputmode="decimal" style="font-size:22px;font-weight:800"><label for="edate">${t('date')}</label><input class="in" type="date" id="edate" value="${today()}" max="${today()}"><label for="on">${t('note')}</label><input class="in" id="on"><div class="btns"><button class="btn p w" data-act="saveold" data-kind="${kind}" data-id="${esc(id)}">${t('save')}</button></div>`)}
@@ -907,7 +994,7 @@ function receivePO(id){const o=O.get(id);if(!o)return;cart.buy.clear();for(const
 
 /* ================= tables & reports ================= */
 function tblHTML(tb,plain){const n=new Set(tb.n||[]),w=new Set(tb.w||[]);const cl=i=>(n.has(i)?'n':'')+(w.has(i)?' w':'');
-  return `<table class="tb"><thead><tr>${tb.h.map((h,i)=>`<th class="${cl(i)}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${tb.r.length?tb.r.map(r=>`<tr${r.cls?` class="${r.cls}"`:''}>${r.map((c,i)=>`<td class="${cl(i)}${r.rc&&r.rc[i]?' '+r.rc[i]:''}">${!plain&&r.lk&&r.lk[i]!==undefined?`<button class="lnk" data-cs="${esc(r.lk[i])}">${esc(c)} ›</button>`:esc(c)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${tb.h.length}" class="mut">${t('nothing')}</td></tr>`}</tbody>${tb.f?`<tfoot><tr>${tb.f.map((c,i)=>`<td class="${cl(i)}">${esc(c)}</td>`).join('')}</tr></tfoot>`:''}</table>`}
+  return `<table class="tb">${tb.h.every(x=>!x)?'':'<thead>'}<tr${tb.h.every(x=>!x)?' hidden':''}>${tb.h.map((h,i)=>`<th class="${cl(i)}">${esc(h)}</th>`).join('')}</tr>${tb.h.every(x=>!x)?'':'</thead>'}<tbody>${tb.r.length?tb.r.map(r=>`<tr${r.cls?` class="${r.cls}"`:''}>${r.map((c,i)=>`<td class="${cl(i)}${r.rc&&r.rc[i]?' '+r.rc[i]:''}">${!plain&&r.lk&&r.lk[i]!==undefined?`<button class="lnk" data-cs="${esc(r.lk[i])}">${esc(c)} ›</button>`:esc(c)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${tb.h.length}" class="mut">${t('nothing')}</td></tr>`}</tbody>${tb.f?`<tfoot><tr>${tb.f.map((c,i)=>`<td class="${cl(i)}">${esc(c)}</td>`).join('')}</tr></tfoot>`:''}</table>`}
 const tblBlock=tb=>`${tb.t?`<div class="tt">${esc(tb.t)}</div>`:''}<div class="tw">${tblHTML(tb)}</div>`;
 const sum=(a,f)=>a.reduce((s,x)=>s+num(f(x)),0);
 function inRange(){return entries().filter(e=>e.d>=ui.rf&&e.d<=ui.rt)}
@@ -948,26 +1035,88 @@ function lastSold(){const m=new Map();for(const e of entries())if(e.k==='sale')f
 function tStock(){const ls=lastSold(),td=today();const ps=plist().sort((a,b)=>num(b.q)*num(b.b)-num(a.q)*num(a.b));
   const r=ps.map(p=>{const s=num(p.s),b=num(p.b),mg=s&&b?(s-b)/s*100:NaN;const l=ls.get(p.id);const row=[p.n,nf(p.q)+' '+(p.u||''),b?nf(b):'—',s?nf(s):'—',s&&b?nf(s-b):'—',pct(mg),nf(Math.max(0,num(p.q))*b),s&&b?nf(Math.max(0,num(p.q))*(s-b)):'—',l?short(l)+' ('+daysBetween(l,td)+')':t('never')];row.rc={5:!(mg>=5)?'red':'grn'};return row});
   return{t:t('r_stock'),h:[t('c_item'),t('c_stock'),t('c_cost'),t('c_price'),t('c_mrs'),t('c_mg'),t('c_val'),t('c_pot'),t('c_last')+' ('+t('c_days').toLowerCase()+')'],n:[1,2,3,4,5,6,7],w:[0],r,f:[t('total'),'','','','','',nf(sum(ps,p=>Math.max(0,num(p.q))*num(p.b))),nf(sum(ps,p=>num(p.s)&&num(p.b)?Math.max(0,num(p.q))*(num(p.s)-num(p.b)):0)),'']}}
-function aging(c){const L2=ledger(c),td=today();let paid=sum(L2.filter(x=>x.t==='pay'),x=>x.a);const bk=[0,0,0,0];let old=0;
-  for(const x of L2.filter(x=>x.t!=='pay')){let a=num(x.a);const use=Math.min(a,paid);paid-=use;a-=use;if(a<=0.001)continue;const d=daysBetween(x.d,td);old=Math.max(old,d);bk[d<=30?0:d<=60?1:d<=90?2:3]+=a}return{bk,old}}
+function aging(c){const L2=ledger(c),td=today();let paid=sum(L2.filter(x=>isNeg(x.t)),x=>x.a);const bk=[0,0,0,0];let old=0;
+  for(const x of L2.filter(x=>!isNeg(x.t))){let a=num(x.a);const use=Math.min(a,paid);paid-=use;a-=use;if(a<=0.001)continue;const d=daysBetween(x.d,td);old=Math.max(old,d);bk[d<=30?0:d<=60?1:d<=90?2:3]+=a}return{bk,old}}
 function tAge(isV){const A=(isV?vlist():clist()).filter(c=>c.b>0).map(c=>({c,...aging(c)})).sort((a,b)=>b.old-a.old);
   return{t:t(isV?'ageVend':'ageCust'),h:[isV?t('vendor'):t('c_cust'),t('c_due'),'0–30','31–60','61–90','90+',t('c_oldest')],n:[1,2,3,4,5,6],r:A.map(x=>{const row=[x.c.n,nf(x.c.b),...x.bk.map(v=>v?nf(v):'—'),x.old];row.rc={5:x.bk[3]?'red':'',6:x.old>60?'red':''};return row}),f:[t('total'),nf(sum(A,x=>x.c.b)),...[0,1,2,3].map(i=>nf(sum(A,x=>x.bk[i]))),'']}}
 function tSlow(){const ls=lastSold(),td=today();const A=plist().filter(p=>num(p.q)>0).map(p=>{const l=ls.get(p.id);return{p,l,d:l?daysBetween(l,td):9999}}).filter(x=>x.d>30).sort((a,b)=>num(b.p.q)*num(b.p.b)-num(a.p.q)*num(a.p.b));
   return{t:t('slowStock'),h:[t('c_item'),t('c_stock'),t('c_val'),t('c_last'),t('c_days')],n:[1,2,4],r:A.map(x=>[x.p.n,nf(x.p.q)+' '+(x.p.u||''),nf(num(x.p.q)*num(x.p.b)),x.l?short(x.l):t('never'),x.l?x.d:'—']),f:[t('total'),'',nf(sum(A,x=>num(x.p.q)*num(x.p.b))),'','']}}
 function tPrice(){const r=[];for(const p of plist())for(const h of (Array.isArray(p.ph)?p.ph:[]))if(h.d>=ui.rf&&h.d<=ui.rt)r.push([h.d,p.n,nf(h.ps),nf(h.s),nf(h.pb),nf(h.b),num(h.s)>num(h.ps)?'red':num(h.s)<num(h.ps)?'grn':'']);
   r.sort((a,b)=>b[0].localeCompare(a[0]));return{t:t('r_price'),h:[t('c_date'),t('c_item'),t('c_old'),t('c_new'),t('c_oc'),t('c_nc')],n:[2,3,4,5],w:[1],r:r.map(x=>{const row=[short(x[0]),x[1],x[2],x[3],x[4],x[5]];row.rc={3:x[6]};return row})}}
+function cashBook(m){let open=0;const rows=[];let bal;
+  const es=entries().slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:num(a.ts)-num(b.ts));
+  for(const e of es){for(const [mm,a] of moneyLines(e)){if(mm!==m)continue;if(e.d<ui.rf){open+=a;continue}if(e.d>ui.rt)continue;bal=(bal===undefined?open:bal)+a;
+    const nm=e.k==='sale'?t('k_sale')+(e.no?' #'+e.no:'')+(e.cn?' · '+e.cn:''):e.k==='pay'?t('k_pay')+' · '+(e.cn||''):e.k==='buy'||e.k==='vpay'?t('k_'+e.k)+' · '+(e.party||''):e.k==='exp'?t('k_exp')+' · '+(e.cat||''):e.k==='cash'?(e.cat||t('k_cash')):e.k==='xfer'?t('m_'+e.from)+' → '+t('m_'+e.to):t('k_'+e.k)+(e.cn?' · '+e.cn:'');
+    rows.push([short(e.d),nm+(e.note&&e.k!=='exp'?' · '+e.note:''),a>0?nf(a):'',a<0?nf(-a):'',nf(r2(bal))])}}
+  if(bal===undefined)bal=open;
+  return{t:t('r_cb')+' · '+(m==='cash'?t('drawer'):t('m_'+m)),h:[t('date'),t('item'),t('c_in'),t('c_out'),t('c_bal')],n:[2,3,4],r:[['',t('openBal'),'','',nf(r2(open))],...rows],f:['',t('closeBal'),'','',nf(r2(bal))]}}
 function repTables(){const s=stats(ui.rf,ui.rt);
-  if(ui.rp==='sum')return[{t:t('r_sum'),h:['',t('c_total')],n:[1],r:[[t('sales'),nf(s.sales)],[t('cashSales'),nf(s.cashSales)],[t('creditSales'),nf(s.credit)],[t('collected'),nf(s.coll)],[t('c_cost'),nf(s.cost)],[t('gross'),nf(s.gross)],[t('expenses'),nf(s.exp)],[t('net'),nf(s.gross-s.exp+s.fee)],[t('purchases'),nf(s.buy)],[t('k_vpay'),nf(s.vpay)],[t('lendSum'),nf(s.lend)],[t('feeSum'),nf(s.fee)],[t('cashIn'),nf(s.in)],...MS.map(m=>[(m==='cash'?t('drawer'):t('m_'+m))+' ('+t('today').toLowerCase()+')',nf(acctBal(m))]),...MS.map(m=>[t('cashIn')+' · '+t('m_'+m),nf(sum(inRange().filter(e=>(e.m||'cash')===m),e=>e.k==='sale'?e.paid:e.k==='pay'?e.a:0))]),[t('toCollect'),nf(sum(clist(),c=>Math.max(0,c.b)))],[t('toPay'),nf(sum(vlist(),c=>Math.max(0,c.b)))]]},tItems(inRange().filter(e=>e.k==='sale'))];
+  if(ui.rp==='sum')return[{t:t('r_sum'),h:['',t('c_total')],n:[1],r:[[t('sales'),nf(s.sales)],[t('cashSales'),nf(s.cashSales)],[t('creditSales'),nf(s.credit)],[t('collected'),nf(s.coll)],[t('c_cost'),nf(s.cost)],[t('gross'),nf(s.gross)],[t('expenses'),nf(s.exp)],[t('net'),nf(s.net)],[t('purchases'),nf(s.buy)],[t('k_vpay'),nf(s.vpay)],[t('lendSum'),nf(s.lend)],[t('lossT'),nf(s.loss)],[t('returnsT'),nf(s.ret)],[t('discGiven'),nf(s.disc)],[t('feeSum'),nf(s.fee)],[t('cashIn'),nf(s.in)],...MS.map(m=>[(m==='cash'?t('drawer'):t('m_'+m))+' ('+t('today').toLowerCase()+')',nf(acctBal(m))]),...MS.map(m=>[t('cashIn')+' · '+t('m_'+m),nf(sum(inRange().filter(e=>(e.m||'cash')===m),e=>e.k==='sale'?e.paid:e.k==='pay'?e.a:0))]),[t('toCollect'),nf(sum(clist(),c=>Math.max(0,c.b)))],[t('toPay'),nf(sum(vlist(),c=>Math.max(0,c.b)))]]},tItems(inRange().filter(e=>e.k==='sale'))];
+  if(ui.rp==='pl'){const L=[[t('grossSales'),nf(s.sub)],[t('lessDisc'),s.disc?'−'+nf(s.disc):'0'],[t('lessRet'),s.ret?'−'+nf(s.ret):'0'],[t('netSalesT'),nf(s.sub-s.disc-s.ret)],[t('cogs'),'−'+nf(s.cost)],[t('grossP'),nf(s.gross)]];
+    const ec=Object.entries(s.expCat).sort((a,b)=>b[1]-a[1]);
+    return[{t:t('r_pl'),h:['',t('c_total')],n:[1],r:[...L,['— '+t('opExp')+' —',''],...ec.map(([c,a])=>['   '+c,'−'+nf(a)]),[t('lossT'),'−'+nf(s.loss)],[t('otherInc'),'+'+nf(s.fee)]],f:[s.net>=0?t('netP'):t('netL'),nf(s.net)]}]}
+  if(ui.rp==='cb')return MS.map(m=>cashBook(m));
+  if(ui.rp==='expc'){const ec=Object.entries(s.expCat).sort((a,b)=>b[1]-a[1]);const tot=s.exp;return[{t:t('r_expc'),h:[t('c_cat'),t('c_total'),t('c_share')],n:[1,2],r:ec.map(([c,a])=>[c,nf(a),tot?Math.round(a/tot*100)+'%':'']),f:[t('c_total'),nf(tot),'100%']},{t:t('k_exp'),h:[t('date'),t('c_cat'),t('note'),t('c_total')],n:[3],r:inRange().filter(e=>e.k==='exp').map(e=>[short(e.d),e.cat||'',(e.note||'')+(e.m&&e.m!=='cash'?' ('+t('m_'+e.m)+')':''),nf(e.a)])}]}
   if(ui.rp==='prod')return[tItems(inRange().filter(e=>e.k==='sale'))];
   if(ui.rp==='cust')return[tCust()];if(ui.rp==='month')return[tMonth()];if(ui.rp==='stock')return[tStock()];
   if(ui.rp==='age')return[tAge(0),tAge(1),tSlow()];if(ui.rp==='price')return[tPrice()];return[]}
 
+function week7(){const td=today();const ds=[...Array(7)].map((_,i)=>addDays(td,i-6));const v=ds.map(d=>stats(d,d).sales);const mx=Math.max(...v);if(!mx)return'';
+  return `<h2>${t('last7')}</h2><div class="card wk">${ds.map((d,i)=>`<button data-wk="${d}"><span class="v">${v[i]?nfk(v[i]):''}</span><i style="height:${Math.max(3,Math.round(v[i]/mx*90))}px" class="${d===td?'on':''}"></i><span>${esc(dayShort(d))}</span></button>`).join('')}</div>`}
+const nfk=n=>n>=100000?(n/100000).toFixed(1).replace(/\.0$/,'')+'L':n>=1000?(n/1000).toFixed(1).replace(/\.0$/,'')+'k':String(Math.round(n));
+const dayShort=d=>{const x=new Date(d+'T12:00');return (L?['आइत','सोम','मंगल','बुध','बिही','शुक्र','शनि']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'])[x.getDay()]};
+function bkBanner(){if(!entries().length)return'';let lb=0;try{lb=+localStorage.getItem('pk_lastbk')||0}catch(e){return''}const dd=lb?Math.floor((Date.now()-lb)/864e5):-1;if(dd>=0&&dd<7)return'';
+  return `<div class="card" style="padding:14px 16px;margin-top:14px;display:flex;gap:12px;align-items:center;background:var(--amb2,#fff7e6)"><span class="ic sm a">${I.alert}</span><div style="flex:1;font-size:14px;font-weight:600">${esc(dd<0?t('bkNever'):t('bkRem').replace('{d}',dd))}</div><button class="btn sm p" data-act="dljson">${t('bkNow')}</button></div>`}
+function remindList(){const A=clist().filter(c=>c.b>0).map(c=>{const ag=aging(c);const lp=ledger(c).filter(x=>x.t==='pay').map(x=>x.d).sort().pop();return{c,old:ag.old,lp}}).sort((a,b)=>b.old-a.old);
+  openSheet(t('remindT'),`<p class="help" style="margin-top:0">${t('remindH')}</p><div class="card">${A.length?A.map(({c,old,lp})=>{const wn=waNum(c.ph);const msg=t('remindMsg').replace('{n}',c.n).replace('{s}',S.name||'Pasal').replace('{a}',nf(c.b));
+    return `<div class="row"><span class="av">${esc(ini(c.n))}</span><div class="t"><b>${esc(c.n)}</b><small>${old} ${t('daysOld')} · ${t('lastPaid')}: ${lp?esc(short(lp)):t('never')}</small></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><b class="red">${rs2(c.b)}</b>${wn?`<a class="btn sm wa" href="https://wa.me/${wn}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${I.wa}WhatsApp</a>`:`<small class="mut">${t('noPhone')}</small>`}</div></div>`}).join(''):`<div class="empty">${t('nothing')}</div>`}</div>`)}
+/* --- PIN lock --- */
+let LK={h:'',ok:0};const hidAt={t:0};
+async function pinHash(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('pasal-khata:'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of 'pk:'+p)h=(h*31+c.charCodeAt(0))|0;return 'x'+h}}
+function pinSetup(){openSheet(t('lockT'),`<label for="pn1">${t('newPin')}</label><input class="in" id="pn1" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="font-size:24px;letter-spacing:12px;text-align:center"><label for="pn2">${t('againPin')}</label><input class="in" id="pn2" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="font-size:24px;letter-spacing:12px;text-align:center"><p class="help red" id="pnerr"></p><div class="btns"><button class="btn p w" data-act="dopin">${t('save')}</button></div>`)}
+async function pinSave(){const a=$('#pn1').value,b=$('#pn2').value;if(!/^\d{4}$/.test(a)){$('#pnerr').textContent=t('newPin');return}if(a!==b){$('#pnerr').textContent=t('pinMis');return}
+  const h=await pinHash(a);if(await guard(()=>db.doc('settings/lock').set({h}))){LK.h=h;LK.ok=1;closeSheet();toast(t('saved')+' ✓');rBook()}}
+async function pinOff(){if(await guard(()=>db.doc('settings/lock').set({h:''}))){LK.h='';rBook();toast(t('pinOff'))}}
+function showLock(){if(!LK.h||LK.ok||$('#lock'))return;const d=document.createElement('div');d.id='lock';
+  d.innerHTML=`<div class="lk-in"><div class="lk-t">${esc(S.name||'Pasal Khata')}</div><div class="lk-s" id="lkmsg">${t('enterPin')}</div><div class="lk-d" id="lkd"><i></i><i></i><i></i><i></i></div><div class="lk-k">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-lk="${k}">${k}</button>`).join('')}</div><button class="lk-f" data-lkf="1">${t('forgotPin')}</button><div id="lkfg" hidden><p class="lk-s">${t('forgotH')}</p><input class="in" id="lkph" inputmode="tel"><button class="btn p w" style="margin-top:8px" data-lkr="1">${t('offPin')}</button></div></div>`;
+  document.body.appendChild(d);let v='';const dots=()=>d.querySelectorAll('#lkd i').forEach((x,i)=>x.classList.toggle('on',i<v.length));
+  d.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.lkf){d.querySelector('#lkfg').hidden=false;return}
+    if(b.dataset.lkr){const ph=String(d.querySelector('#lkph').value).replace(/\D/g,'');if(ph&&S.phone&&ph.slice(-8)===String(S.phone).replace(/\D/g,'').slice(-8)){await pinOff();LK.ok=1;d.remove()}else{d.querySelector('#lkmsg').textContent=t('wrongPin')}return}
+    const k=b.dataset.lk;if(k===undefined)return;if(k==='⌫')v=v.slice(0,-1);else if(v.length<4)v+=k;dots();
+    if(v.length===4){const h=await pinHash(v);if(h===LK.h){LK.ok=1;d.remove()}else{d.querySelector('#lkmsg').textContent=t('wrongPin');d.querySelector('#lkd').classList.add('bad');setTimeout(()=>{v='';dots();d.querySelector('#lkd').classList.remove('bad')},400)}}})}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt.t=Date.now();else if(LK.h&&hidAt.t&&Date.now()-hidAt.t>120000){LK.ok=0;showLock()}});
+/* --- CSV import --- */
+function parseCSV(tx){const rows=[];let r=[],f='',q=false;tx=String(tx).replace(/^\uFEFF/,'');for(let i=0;i<tx.length;i++){const c=tx[i];
+  if(q){if(c==='"'){if(tx[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','||c===';'||c==='\t'){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&tx[i+1]==='\n')i++;r.push(f);f='';if(r.some(x=>x.trim()))rows.push(r);r=[]}else f+=c}
+  r.push(f);if(r.some(x=>x.trim()))rows.push(r);return rows}
+const IMP={p:{h:['name','category','unit','cost','price','stock','low_at'],ex:[['Wai Wai noodles','noodles','pkt','18','20','24','6'],['Sugar 1kg','grocery','kg','105','115','10','3']]},
+  c:{h:['name','phone','address','old_due'],ex:[['Ram Shrestha','9800000000','Ward 4','1500']]},v:{h:['name','phone','address','old_due'],ex:[['Gupta Traders','9810000000','Bazar','0']]}};
+function impSample(k){const x=IMP[k];saveFile(`Sample ${k==='p'?'products':k==='c'?'customers':'suppliers'}.csv`,csv([x.h,...x.ex]))}
+function impForm(k){openSheet(t(k==='p'?'impProd':k==='c'?'impCust':'impSup'),`<p class="help" style="margin-top:0">${t('impH')}</p><div class="card" style="padding:12px 16px;font-size:13px;overflow-x:auto"><b>${IMP[k].h.join(', ')}</b><br><span class="mut">${IMP[k].ex.map(r=>esc(r.join(', '))).join('<br>')}</span></div>
+  ${k==='p'?`<p class="help">${t('category')}: ${Object.keys(CATS).join(', ')}</p>`:''}
+  <div class="btns"><button class="btn" data-act="impsample" data-k="${k}">${I.dl}${t('sample')}</button><label class="btn p" style="margin:0;position:relative">${I.payout}${t('chooseF')}<input type="file" id="impf" data-k="${k}" accept=".csv,text/csv,text/plain,text/comma-separated-values" style="position:absolute;inset:0;opacity:0"></label></div><p class="help" id="impres"></p>`)}
+async function doImport(k,file){let rows;try{rows=parseCSV(await file.text())}catch(e){rows=[]}
+  if(rows.length<1){$('#impres').textContent=t('impBad');return}
+  const hd=rows[0].map(x=>x.trim().toLowerCase().replace(/[^a-z_]/g,''));const has=hd.includes('name');const idx=n=>has?hd.indexOf(n):IMP[k].h.indexOf(n);const body=has?rows.slice(1):rows;
+  const g=(r,n)=>{const i=idx(n);return i<0?'':String(r[i]??'').trim()};let a=0,b=0;
+  const ok=await guard(async()=>{for(const r of body){const n=g(r,'name');if(!n)continue;
+    if(k==='p'){const ex=findP(n)&&String(P.get(findP(n)).n).toLowerCase()===n.toLowerCase()?findP(n):null;let c=g(r,'category').toLowerCase();if(!CATS[c])c=Object.keys(CATS).find(x=>cn(x).toLowerCase()===c)||(ex?P.get(ex).c:'other');if(!CATS[c])c=Object.keys(CATS).pop();
+      const d={n,c,u:g(r,'unit')||'pcs'};for(const [f,col] of [['b','cost'],['s','price'],['q','stock'],['lo','low_at']]){const v=g(r,col);if(v!=='')d[f]=num(v)}
+      if(ex){await pupd(ex,d);b++}else{const id=uid();const full={b:0,s:0,q:0,lo:5,packs:[],...d};await db.doc('products/'+id).set(full);P.set(id,full);a++}}
+    else{const col=k==='c'?'customers':'vendors',M=k==='c'?C:V;const ph=g(r,'phone');const ex=[...M.entries()].find(([,x])=>(ph&&String(x.ph||'').replace(/\D/g,'').slice(-8)===ph.replace(/\D/g,'').slice(-8))||String(x.n).toLowerCase()===n.toLowerCase());
+      if(ex){b++;continue}const id=uid();const data={n,ph,addr:g(r,'address'),fam:[],led:{},ts:Date.now()};await db.doc(col+'/'+id).set(data);M.set(id,data);a++;const o=num(g(r,'old_due'));if(o>0)await led(col,id,{id:uid(),d:today(),ts:Date.now(),t:'add',a:o,note:'Imported'})}}});
+  if(ok){$('#impres').textContent=t('impDone').replace('{a}',a).replace('{b}',b);toast(t('saved')+' ✓');render()}}
+document.addEventListener('change',e=>{if(e.target.id==='impf'&&e.target.files[0])doImport(e.target.dataset.k,e.target.files[0])});
 /* ================= book ================= */
+function bookSearch(){const el=$('#bsr');if(!el)return;const q=(ui.bsq||'').trim().toLowerCase();if(q.length<2){el.innerHTML='';return}
+  const hit=e=>[e.cn,e.party,e.n,e.cat,e.note,e.reason,e.bill,e.by,e.no&&'#'+e.no,e.no,...(e.items||[]).map(i=>iname(i))].some(v=>v!=null&&String(v).toLowerCase().includes(q));
+  const r=entries().filter(hit);el.innerHTML=`<h2 style="margin-top:6px">${r.length} ${t('found')}</h2><div class="card">${r.slice(0,60).map(e=>eLine(e).replace('<small>',`<small>${esc(short(e.d))} · `)).join('')||`<div class="empty">${t('nothing')}</div>`}</div>`}
 function rBook(){
   const segs=[['day','daybook'],['sales','salesT'],['purch','purchT'],['ord','orders'],['rep','reports'],['set','backup']];
   let h=`<div class="chips" style="padding-top:0">${segs.map(([s,l])=>`<button data-seg="${s}" class="${ui.seg===s?'on':''}">${t(l)}</button>`).join('')}</div><div style="height:8px"></div>`;
   if(ui.seg==='day'){const es=entries().filter(e=>e.d===ui.day);const s=stats(ui.day,ui.day);
-    h+=`<label for="bd" style="margin-top:0">${t('date')}</label><input class="in" type="date" id="bd" value="${ui.day}" max="${today()}">
+    h+=`<div class="srch" style="margin:0 0 4px"><span>${I.search}</span><input id="bsq" placeholder="${t('searchAll')}" value="${esc(ui.bsq||'')}" autocomplete="off"></div><div id="bsr"></div><label for="bd">${t('date')}</label><input class="in" type="date" id="bd" value="${ui.day}" max="${today()}">
     <div class="stat" style="margin-top:12px"><div class="hi"><b>${rs(s.sales)}</b><span>${t('sales')}</span></div><div><b class="grn">${rs(s.in)}</b><span>${t('cashIn')}</span></div>${moneyTiles()}</div>
     <div class="abar"><button class="btn" data-act="buy">${I.buy}${t('purchase')}</button><button class="btn" data-act="exp">${I.exp}${t('expense')}</button><button class="btn" data-act="cashio">${I.cash}${t('cashIO')}</button></div>
     <h2>${nice(ui.day)}</h2><div class="card">${es.length?es.map(e=>eLine(e,1)).join(''):`<div class="empty">${t('nothing')}</div>`}</div>`}
@@ -986,16 +1135,18 @@ function rBook(){
     <div class="btns"><button class="btn p w" data-act="exportpurch">${I.dl}${t('export')}</button></div>`}
   if(ui.seg==='ord'){const os=[...O.values()].sort((a,b)=>(a.st==='open'?0:1)-(b.st==='open'?0:1)||b.ts-a.ts);
     h+=`<div class="abar" style="margin-top:0"><button class="btn p" data-act="newpo">${I.po}${t('newPO')}</button></div><div class="card" style="margin-top:12px">${os.length?os.map(poRow).join(''):`<div class="empty">${t('noPO')}</div>`}</div>`}
-  if(ui.seg==='rep'){const rps=[['sum','r_sum'],['prod','r_prod'],['cust','r_cust'],['month','r_month'],['stock','r_stock'],['age','r_age'],['price','r_price']];
+  if(ui.seg==='rep'){const rps=[['sum','r_sum'],['pl','r_pl'],['cb','r_cb'],['expc','r_expc'],['prod','r_prod'],['cust','r_cust'],['month','r_month'],['stock','r_stock'],['age','r_age'],['price','r_price']];
     const s=stats(ui.rf,ui.rt);
     h+=`<div class="chips" style="padding-top:0">${rps.map(([k,l])=>`<button data-rp="${k}" class="${ui.rp===k?'on':''}">${t(l)}</button>`).join('')}</div>`+(['stock','age'].includes(ui.rp)?'':rangeUI())+
-    (ui.rp==='sum'?`<div class="stat" style="margin-top:12px"><div class="hi"><b>${rs(s.sales)}</b><span>${t('sales')}</span></div><div class="dk"><b>${rs(s.gross-s.exp+s.fee)}</b><span>${t('net')}</span></div><div><b class="grn">${rs(s.gross)}</b><span>${t('gross')}</span></div><div><b class="red">${rs(s.exp)}</b><span>${t('expenses')}</span></div></div>${s.noCost?`<p class="help">${t('costNote')}</p>`:''}`:'')+
-    (ui.rp==='stock'?`<p class="help">${t('lowMargin')}</p>`:'')+
+    (ui.rp==='sum'?`<div class="stat" style="margin-top:12px"><div class="hi"><b>${rs(s.sales)}</b><span>${t('sales')}</span></div><div class="dk"><b>${rs(s.net)}</b><span>${t('net')}</span></div><div><b class="grn">${rs(s.gross)}</b><span>${t('gross')}</span></div><div><b class="red">${rs(s.exp)}</b><span>${t('expenses')}</span></div></div>${s.noCost?`<p class="help">${t('costNote')}</p>`:''}`:'')+
+    (ui.rp==='stock'?`<p class="help">${t('lowMargin')}</p>`:'')+(ui.rp==='pl'?`<div class="stat" style="margin-top:12px"><div class="hi"><b>${rs(s.sub-s.disc-s.ret)}</b><span>${t('netSalesT')}</span></div><div class="dk"><b>${rs(s.net)}</b><span>${s.net>=0?t('netP'):t('netL')}</span></div></div>${s.noCost?`<p class="help">${t('noCostP')}</p>`:''}`:'')+
     repTables().map(tblBlock).join('')+`<div class="btns"><button class="btn p w" data-act="exportrep">${I.dl}${t('export')}</button></div>`}
-  if(ui.seg==='set'){h+=`<div class="card" style="padding:4px 16px 16px"><h2 style="margin:14px 0 0">${t('settings')}</h2><label for="sn">${t('shopName')}</label><input class="in" id="sn" value="${esc(S.name||'')}"><label for="sp">${t('shopPhone')}</label><input class="in" id="sp" value="${esc(S.phone||'')}" inputmode="tel"><div class="btns"><button class="btn p" data-act="saveshop">${t('save')}</button></div></div>
+  if(ui.seg==='set'){h+=`<div class="card" style="padding:4px 16px 16px"><h2 style="margin:14px 0 0">${t('settings')}</h2><label for="sn">${t('shopName')}</label><input class="in" id="sn" value="${esc(S.name||'')}"><label for="sp">${t('shopPhone')}</label><input class="in" id="sp" value="${esc(S.phone||'')}" inputmode="tel"><label for="sa">${t('shopAddr')}</label><input class="in" id="sa" value="${esc(S.addr||'')}"><label for="spn">${t('shopPan')}</label><input class="in" id="spn" value="${esc(S.pan||'')}"><label for="sft">${t('billFoot')}</label><input class="in" id="sft" value="${esc(S.foot||'')}" placeholder="${esc(t('thanksBill'))}"><div class="btns"><button class="btn p" data-act="saveshop">${t('save')}</button></div></div>
+    <h2>${t('lockT')}</h2><div class="card" style="padding:4px 16px 16px"><p class="help">${t('lockH')} <b>${LK.h?t('pinOn'):t('pinOff')}</b></p><div class="btns" style="margin-top:4px"><button class="btn ${LK.h?'':'p'}" data-act="setpin">${LK.h?t('chgPin'):t('setPin')}</button>${LK.h?`<button class="btn d" data-act="offpin">${t('offPin')}</button>`:''}</div></div>
+    <h2>${t('importT')}</h2><p class="help" style="margin-top:-6px">${t('impH')}</p><div class="card">${[['p','impProd'],['c','impCust'],['v','impSup']].map(([k,l])=>`<button class="row" data-imp="${k}"><span class="ic sm g">${I.payout}</span><div class="t"><b>${t(l)}</b></div><span class="chev">${I.chev}</span></button>`).join('')}</div>
     <h2>${t('backup')}</h2><p class="help" style="margin-top:-6px">${t('backupHelp')}</p><div class="card">${[['dlcsv','dlSales'],['dldues','dlDues'],['dlstock','dlStock'],['dljson','dlBackup']].map(([a,l])=>`<button class="row" data-act="${a}"><span class="ic sm">${I.dl}</span><div class="t"><b>${t(l)}</b></div><span class="chev">${I.chev}</span></button>`).join('')}</div>
     ${window.PK&&PK.native?`<h2>${t('appT')}</h2><div class="card"><button class="row" data-act="restore"><span class="ic sm a">${I.pay}</span><div class="t"><b>${t('restoreT')}</b><small>${t('restoreH')}</small></div><span class="chev">${I.chev}</span></button><button class="row" data-act="checkupd"><span class="ic sm g">${I.payout}</span><div class="t"><b>${t('updT')}</b><small>${t('verT')} ${esc(PK.version())}</small></div><span class="chev">${I.chev}</span></button></div>`:''}`}
-  $('#v-book').innerHTML=h;
+  $('#v-book').innerHTML=h;if(ui.seg==='day'&&ui.bsq)bookSearch();
 }
 
 /* ================= export ================= */
@@ -1008,7 +1159,7 @@ const saveFile=(name,text)=>saveBlob(name,(name.endsWith('.csv')?'﻿':'')+text,
 const libs={};function loadJs(u){return libs[u]||(libs[u]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete libs[u];no(new Error('load'))};document.head.appendChild(s)}))}
 async function snap(title,sub,tables){
   await loadJs((window.PK_LIB&&PK_LIB.h2c)||'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
-  const ex=$('#exp');ex.innerHTML=`<h1>${esc(S.name||'Pasal Khata')}${S.phone?` <span style="font-size:14px;color:#64748b">· ${esc(S.phone)}</span>`:''}</h1><div class="m"><b>${esc(title)}</b>${sub?' · '+esc(sub):''} · ${esc(nice(today()))}</div>`+tables.map(tb=>`${tb.t?`<h3>${esc(tb.t)}</h3>`:''}${tblHTML(tb,1).replace(/class="tb"/,'')}`).join('');
+  const ex=$('#exp');ex.innerHTML=`<h1>${esc(S.name||'Pasal Khata')}${S.phone?` <span style="font-size:14px;color:#64748b">· ${esc(S.phone)}</span>`:''}</h1><div class="m">${S.addr?esc(S.addr)+'<br>':''}${S.pan?'PAN: '+esc(S.pan)+'<br>':''}<b>${esc(title)}</b>${sub?' · '+esc(sub):''}${sub&&sub.includes(nice(today()))?'':' · '+esc(nice(today()))}</div>`+tables.map(tb=>`${tb.t?`<h3>${esc(tb.t)}</h3>`:''}${tblHTML(tb,1).replace(/class="tb"/,'')}`).join('')+(title.startsWith(t('billT'))?`<p style="text-align:center;margin-top:18px;color:#64748b">${esc(S.foot||t('thanksBill'))}</p>`:'');
   const cv=await html2canvas(ex,{scale:2,backgroundColor:'#ffffff',logging:false});ex.innerHTML='';return cv}
 async function exportAs(fmt,name,title,sub,tables){
   if(fmt==='csv')return saveFile(name+'.csv',tblCSV(tables));
@@ -1054,13 +1205,13 @@ async function ledDel(kind,pid,lid){const col=kind==='c'?'customers':'vendors';c
   kind==='c'?openCust(pid):openVend(pid)}
 const cr={g:'all',f:'',t:''};
 function custRange(g){const td=today();cr.g=g;if(g==='all'){cr.f='';cr.t=''}else if(g==='month'){cr.f=monthStart(td);cr.t=td}else if(g==='m3'){let s=monthStart(td);for(let i=0;i<2;i++)s=monthStart(addDays(s,-1));cr.f=s;cr.t=td}const sh=$('#sheet');const [k,id]=(sh.dataset.live||'').split(':');if(k==='c')openCust(id,true);if(k==='v')openVend(id,true)}
-function ledR(c){const all=ledger(c);if(!cr.f&&!cr.t)return{open:null,lines:all,close:bal(c)};const f=cr.f||'0000',to=cr.t||'9999';const sg=x=>(x.t==='pay'?-1:1)*num(x.a);
+function ledR(c){const all=ledger(c);if(!cr.f&&!cr.t)return{open:null,lines:all,close:bal(c)};const f=cr.f||'0000',to=cr.t||'9999';const sg=x=>(isNeg(x.t)?-1:1)*num(x.a);
   const open=r2(all.filter(x=>x.d<f).reduce((a,x)=>a+sg(x),0));const lines=all.filter(x=>x.d>=f&&x.d<=to);return{open,lines,close:r2(open+lines.reduce((a,x)=>a+sg(x),0))}}
 const crUI=()=>`<div class="chips" style="padding-top:0">${[['all','all'],['month','month'],['m3','m3'],['custom','from']].map(([g,l])=>`<button data-ccr="${g}" class="${cr.g===g?'on':''}">${g==='custom'?t('from')+'…':t(l)}</button>`).join('')}</div>${cr.g==='custom'?`<div class="rng"><div><label for="crf">${t('from')}</label><input class="in" type="date" id="crf" value="${cr.f}" max="${today()}"></div><div><label for="crt">${t('to')}</label><input class="in" type="date" id="crt" value="${cr.t||today()}" max="${today()}"></div></div>`:''}`;
 
 /* ================= events ================= */
 document.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
+  const b=e.target.closest('button,a');if(!b){const ev=e.target.closest('[data-ev]');if(ev){const [id,d]=ev.dataset.ev.split('|');openEntry(id,d)}return}if(b.tagName==='A')return;const ds=b.dataset;
   if('close' in ds){closeSheet();return}
   if(ds.go){closeSheet();go(ds.go);return}
   if(ds.cat){ui.cat=ds.cat;rSell();return}
@@ -1073,11 +1224,15 @@ document.addEventListener('click',e=>{
   if(ds.psv){ui.psv=ds.psv;rBook();return}
   if(ds.sv){ui.sv=ds.sv;rBook();return}
   if(ds.rp){ui.rp=ds.rp;rBook();return}
+  if(ds.imp){impForm(ds.imp);return}
+  if(ds.wk){ui.day=ds.wk;ui.seg='day';go('book');return}
   if(ds.way){setWay(ds.way);if(ds.way==='part'){const p=$('#cpaid');p.focus()}return}
   if(ds.et){document.querySelectorAll('#etp button').forEach(x=>x.classList.toggle('on',x===b));return}
   if(ds.pm){b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
   if(ds.cd){cdir=ds.cd;drawReasons();return}
   if(ds.lb){lb=ds.lb;lendCalc();return}
+  if(ds.ajr!==undefined){AJ.reason=+ds.ajr;adjCalc();return}
+  if(ds.rh){document.querySelectorAll('#rhow button').forEach(x=>x.classList.toggle('on',x===b));$('#rmbox').hidden=ds.rh!=='money';return}
   if(ds.thm){setTheme(ds.thm,null);themeForm();return}
   if(ds.tac){setTheme(null,ds.tac);themeForm();return}
   if(ds.tds){setTheme(null,null,ds.tds);themeForm();render();drawNav();return}
@@ -1087,7 +1242,8 @@ document.addEventListener('click',e=>{
   if(ds.cr2){document.querySelectorAll('#crs button').forEach(x=>x.classList.toggle('on',x===b));return}
   if(ds.xc){document.querySelectorAll('#xc button').forEach(x=>x.classList.toggle('on',x===b));return}
   if(ds.xf){doExport(ds.xf);return}
-  if(ds.pc){if(ds.kind==='c'){ck.cust=ds.pc;ck.by=ds.pby||''}else ck.vid=ds.pc;drawPicker(ds.kind);return}
+  if(ds.pc){if(ds.kind==='c'){ck.cust=ds.pc;ck.by=ds.pby||''}else ck.vid=ds.pc;drawPicker(ds.kind);if($('#cwarn'))refreshTot();return}
+  if(ds.dt){ck.dt=ds.dt;document.querySelectorAll('#dtyp button').forEach(x=>x.classList.toggle('on',x===b));refreshTot();return}
   if(ds.pclr){if(ds.pclr==='c'){ck.cust='';ck.by=''}else ck.vid='';drawPicker(ds.pclr);return}
   if(ds.pnew){newInline(ds.pnew);return}
   if('by' in ds&&b.closest('[id^=pk-]')){ck.by=ds.by;drawPicker('c');return}
@@ -1107,7 +1263,7 @@ document.addEventListener('click',e=>{
   if('rmpk' in ds){b.closest('[data-pkrow]').remove();return}
   if(ds.rmfam){famList.splice(num(ds.rmfam),1);drawFam();return}
   const a=ds.act;if(!a||busy)return;
-  const startMode=m=>{mode=m;ck.po='';ck.vid='';closeSheet();$('#v-sell').dataset.sh='';go('sell')};
+  const startMode=m=>{mode=m;ck.po='';ck.vid='';ck.edit=null;closeSheet();$('#v-sell').dataset.sh='';go('sell')};
   ({sale:()=>startMode('sell'),buy:()=>{closeSheet();purchaseForm(ck.vid&&view==='credit'?ck.vid:'')},buygrid:()=>startMode('buy'),newpo:()=>startMode('po'),endbuy:()=>{mode='sell';ck.po='';rSell();drawNav();cartBar()},
     buyv:()=>purchaseForm(ds.id),newpov:()=>{startMode('po');ck.vid=ds.id},
     pay:()=>payForm(''),vpay:()=>vpayForm(''),vpayv:()=>vpayForm(ds.id),exp:expForm,cashio:cashForm,
@@ -1147,12 +1303,16 @@ document.addEventListener('click',e=>{
     purchgo:()=>{ui.seg='purch';go('book')},backupgo:()=>{ui.seg='set';go('book')},
     exportpurch:()=>{const pl=purchOf();exportSheet({name:`Purchases ${ui.rf} to ${ui.rt}`,title:t('purchReg'),sub:rangeLabel(),opts:[['bills',t('billsV')],['day',t('dayV')],['item',t('itemV')],['sup',t('supV')],['all',t('all')]],tables:x=>x==='bills'?[tPBills(pl)]:x==='day'?[tPDays(pl)]:x==='item'?[tPItems(pl)]:x==='sup'?[tPSup(pl)]:[tPDays(pl),tPItems(pl),tPSup(pl),tPBills(pl)]})},
     delpur:()=>confirmDel(ds.id,ds.d),
+    billcopy:()=>{const e=getE(ds.id,ds.d);if(e)copy(billText(e))},billimg:()=>exportBill('png',ds.id,ds.d),billpdf:()=>exportBill('pdf',ds.id,ds.d),
+    editsale:()=>editSale(ds.id,ds.d),retsale:()=>retForm('s',ds.id,ds.d),retpur:()=>retForm('p',ds.id,ds.d),doret:doRet,delentry:()=>confirmDel(ds.id,ds.d),
+    adjp:()=>adjForm(ds.id),doadj:doAdj,histp:()=>itemHist(ds.id),expgo:()=>{ui.scat='exp';ui.count=false;$('#v-stock').dataset.sh='';go('stock')},
     copydues:()=>copy(duesText()),
-    saveshop:async()=>{const d={name:$('#sn').value.trim(),phone:$('#sp').value.trim()};if(await guard(()=>db.doc('settings/shop').set(d))){S=d;drawNav();toast(t('saved')+' ✓')}},
+    saveshop:async()=>{const d={name:$('#sn').value.trim(),phone:$('#sp').value.trim(),addr:$('#sa').value.trim(),pan:$('#spn').value.trim(),foot:$('#sft').value.trim()};if(await guard(()=>db.doc('settings/shop').set(d))){S={...S,...d};drawNav();toast(t('saved')+' ✓')}},
     dlcsv:()=>saveFile(`Pasal entries ${today()}.csv`,csv([['date','time','type','paid by','customer/supplier','taken by','items','total','paid','due','note'],...entries().reverse().map(e=>[e.d,hm(e.ts),e.k+(e.dir?'-'+e.dir:''),e.k==='xfer'?e.from+'>'+e.to:(e.m||'cash'),e.cn||e.party||e.cat||'',e.by||'',(e.items||[]).map(i=>i.q+'x '+iname(i)+' @'+i.r).join('; '),e.tot??e.a,e.paid??'',e.k==='sale'||e.k==='buy'?r2(e.tot-e.paid):'',e.note||''])])),
     dldues:()=>saveFile(`Udharo list ${today()}.csv`,csv([['customer','phone','family','due'],...clist().filter(c=>c.b>0).sort((a,b)=>b.b-a.b).map(c=>[c.n,c.ph||'',(c.fam||[]).join('; '),c.b])])),
     dlstock:()=>saveFile(`Stock ${today()}.csv`,csv([['product','category','unit','stock','cost price','selling price','margin %','stock value'],...plist().map(p=>[p.n,cn(p.c),p.u,num(p.q),num(p.b),num(p.s),num(p.s)&&num(p.b)?r2((num(p.s)-num(p.b))/num(p.s)*100):'',r2(num(p.q)*num(p.b))])])),
-    dljson:()=>saveFile(`Pasal backup ${today()}.json`,JSON.stringify({at:new Date().toISOString(),shop:S,products:Object.fromEntries(P),customers:Object.fromEntries(C),vendors:Object.fromEntries(V),orders:Object.fromEntries(O),days:D},null,1)),
+    dljson:()=>{try{localStorage.setItem('pk_lastbk',String(Date.now()))}catch(e){}return saveFile(`Pasal backup ${today()}.json`,JSON.stringify({at:new Date().toISOString(),shop:S,products:Object.fromEntries(P),customers:Object.fromEntries(C),vendors:Object.fromEntries(V),orders:Object.fromEntries(O),days:D},null,1)).then(()=>render())},
+    setpin:pinSetup,dopin:pinSave,offpin:pinOff,remind:remindList,impsample:()=>impSample(ds.k),
   })[a]?.();
 });
 $('#cartBtn').addEventListener('click',()=>checkout());
@@ -1168,6 +1328,10 @@ document.addEventListener('change',async e=>{const x=e.target;
 });
 document.addEventListener('input',e=>{const x=e.target;
   if(x.id==='cpaid'&&!$('#qa')&&!$('#pbtot')){x.dataset.touched='1';refreshTot();return}
+  if(x.id==='cdisc'){ck.disc=x.value;refreshTot();return}
+  if(x.id==='ajq'){adjCalc();return}
+  if(x.id==='bsq'){ui.bsq=x.value;bookSearch();return}
+  if(x.dataset.rq!==undefined){retCalc();return}
   if(x.dataset.pbf){pbInput(x);return}
   if(x.id==='cpaid'&&$('#pbtot')){x.dataset.touched='1';pbTot();return}
   if(x.id==='la'||x.id==='lf'||x.id==='lba'){lendCalc();return}
@@ -1198,6 +1362,7 @@ go(location.hash.slice(1)||'home');
   db.collection('vendors').onSnapshot(s=>{V=mp(s);mark('v',s);render()},err);
   db.collection('pos').onSnapshot(s=>{O=mp(s);mark('o',s);render()},err);
   db.collection('days').orderBy('d','desc').limit(500).onSnapshot(s=>{D=s.docs.map(d=>d.data());mark('d',s);render()},err);
+  db.doc('settings/lock').onSnapshot(s=>{LK.h=(s.exists&&s.data().h)||'';mark('l',s);showLock();if(view==='book'&&ui.seg==='set')rBook()},err);
   db.doc('settings/shop').onSnapshot(s=>{if(s.exists)S={...S,...s.data()};mark('s',s);drawNav()},err);
 })();
 }
