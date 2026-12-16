@@ -1,0 +1,39 @@
+plugins { id 'com.android.application' }
+
+def vName = project.findProperty('vn') ?: '1.0.0'
+def vCode = (project.findProperty('vc') ?: '1').toInteger()
+
+android {
+    namespace 'np.pasalkhata.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'np.pasalkhata.app'
+        minSdk 24
+        targetSdk 34
+        versionCode vCode
+        versionName vName
+    }
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('PK_KEYSTORE') ?: '../release.jks')
+            storePassword System.getenv('PK_KEYSTORE_PASSWORD') ?: ''
+            keyAlias 'pasal'
+            keyPassword System.getenv('PK_KEYSTORE_PASSWORD') ?: ''
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.release }
+        debug { signingConfig signingConfigs.release }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildFeatures { buildConfig true }
+    lint { checkReleaseBuilds false; abortOnError false }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
