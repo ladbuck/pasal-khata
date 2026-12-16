@@ -34,17 +34,22 @@ jobs:
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then echo "::error::Add the KEYSTORE_BASE64 and KEYSTORE_PASSWORD secrets (Settings > Secrets and variables > Actions)"; exit 1; fi
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            if [[ "$GITHUB_REF" == refs/tags/v* ]]; then echo "::error::Add the KEYSTORE_BASE64 and KEYSTORE_PASSWORD secrets (Settings > Secrets and variables > Actions)"; exit 1; fi
+            echo "::warning::No signing key secrets yet - building a test (debug) APK only"; echo "PK_DEBUG=1" >> "$GITHUB_ENV"; exit 0
+          fi
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
           echo "PK_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
 
       - name: Build signed APK
         env:
           PK_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-        run: gradle assembleRelease -Pvn=${{ steps.v.outputs.vn }} -Pvc=$((100 + GITHUB_RUN_NUMBER)) --no-daemon
+        run: |
+          T=Release; [ -n "$PK_DEBUG" ] && T=Debug
+          gradle assemble$T -Pvn=${{ steps.v.outputs.vn }} -Pvc=$((100 + GITHUB_RUN_NUMBER)) --no-daemon
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/release/app-release.apk "pasal-khata-${{ steps.v.outputs.vn }}.apk"
+        run: cp app/build/outputs/apk/*/app-*.apk "pasal-khata-${{ steps.v.outputs.vn }}.apk"
 
       - uses: actions/upload-artifact@v4
         with:

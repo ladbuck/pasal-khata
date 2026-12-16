@@ -23,7 +23,6 @@ android {
     }
     buildTypes {
         release { minifyEnabled false; signingConfig signingConfigs.release }
-        debug { signingConfig signingConfigs.release }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
