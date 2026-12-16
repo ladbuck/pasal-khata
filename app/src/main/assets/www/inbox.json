@@ -75,6 +75,98 @@
      "s": 30
     }
    ]
+  },
+  {
+   "party": "S. Brothers Suppliers",
+   "ph": "9845759043",
+   "addr": "Golfutar, Kathmandu",
+   "d": "2026-12-15",
+   "m": "cash",
+   "paid": 0,
+   "id": "sb-10624",
+   "bill": "SB-10624",
+   "tot": 2818.02,
+   "note": "Tax invoice, credit. VAT 13% included in cost. Nespers: 45 paid + 9 free",
+   "items": [
+    {
+     "n": "HRM Moong 29g",
+     "c": "snacks",
+     "u": "pcs",
+     "q": 20,
+     "r": 17.5,
+     "s": 0
+    },
+    {
+     "n": "HRM N.C 29g",
+     "c": "snacks",
+     "u": "pcs",
+     "q": 20,
+     "r": 17.5,
+     "s": 0
+    },
+    {
+     "n": "HRM Aloo Bhujia 29g",
+     "c": "snacks",
+     "u": "pcs",
+     "q": 10,
+     "r": 17.5,
+     "s": 0
+    },
+    {
+     "n": "HRM Moong Dal 360g",
+     "c": "snacks",
+     "u": "pcs",
+     "q": 2,
+     "r": 266.36,
+     "s": 0
+    },
+    {
+     "n": "Starchief Ajina 250g",
+     "c": "grocery",
+     "u": "pcs",
+     "q": 6,
+     "r": 50.0,
+     "s": 0
+    },
+    {
+     "n": "Nespers C. Fills 15g",
+     "c": "sweets",
+     "u": "pcs",
+     "q": 54,
+     "r": 14.08,
+     "s": 0
+    },
+    {
+     "n": "HRM Peanuts 180g",
+     "c": "snacks",
+     "u": "pcs",
+     "q": 3,
+     "r": 116.63,
+     "s": 0
+    }
+   ]
+  },
+  {
+   "party": "S. Brothers Suppliers",
+   "ph": "9845759043",
+   "addr": "Golfutar, Kathmandu",
+   "d": "2026-12-15",
+   "m": "cash",
+   "paid": 0,
+   "id": "sb-ch1-2097",
+   "bill": "CH1-2097",
+   "tot": 340,
+   "note": "Estimate, no VAT",
+   "items": [
+    {
+     "n": "Shreetara Ajina 50g",
+     "c": "grocery",
+     "u": "pcs",
+     "q": 20,
+     "r": 17,
+     "s": 0
+    }
+   ]
   }
  ]
 }
