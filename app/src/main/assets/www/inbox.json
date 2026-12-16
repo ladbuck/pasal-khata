@@ -1,0 +1,80 @@
+{
+ "bills": [
+  {
+   "party": "LN Suppliers",
+   "ph": "01-4535039",
+   "addr": "Kathmandu-5, Dhumbarahi",
+   "d": "2026-12-15",
+   "m": "cash",
+   "id": "ln-26205",
+   "bill": "LNSI-26205-83/84",
+   "tot": 2051,
+   "paid": 2051,
+   "note": "Tax invoice, VAT 13% included in cost",
+   "items": [
+    {
+     "n": "Kent Boringer Chicken Soup 71g",
+     "c": "noodles",
+     "u": "pcs",
+     "q": 6,
+     "r": 83.34,
+     "s": 0
+    },
+    {
+     "n": "Parle Hide & Seek Bourbon 108g",
+     "c": "biscuits",
+     "u": "pcs",
+     "q": 12,
+     "r": 45.01,
+     "s": 50
+    },
+    {
+     "n": "Parle-G 35g",
+     "c": "biscuits",
+     "u": "pcs",
+     "q": 48,
+     "r": 9.01,
+     "s": 10
+    },
+    {
+     "n": "Shree Punya Seto Teel 35g",
+     "c": "grocery",
+     "u": "pcs",
+     "q": 20,
+     "r": 15.0,
+     "s": 0
+    },
+    {
+     "n": "Kentcafe 2 in 1 Coffee",
+     "c": "tea",
+     "u": "pcs",
+     "q": 10,
+     "r": 27.89,
+     "s": 0
+    }
+   ]
+  },
+  {
+   "party": "LN Suppliers",
+   "ph": "01-4535039",
+   "addr": "Kathmandu-5, Dhumbarahi",
+   "d": "2026-12-15",
+   "m": "cash",
+   "id": "ln-26248",
+   "bill": "LNSI-26248-83/84",
+   "tot": 595,
+   "paid": 595,
+   "note": "Tax invoice, VAT 13% included in cost",
+   "items": [
+    {
+     "n": "Appy 180ml",
+     "c": "drinks",
+     "u": "pcs",
+     "q": 30,
+     "r": 19.83,
+     "s": 30
+    }
+   ]
+  }
+ ]
+}
