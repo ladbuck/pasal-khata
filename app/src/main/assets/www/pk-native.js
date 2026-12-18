@@ -125,6 +125,7 @@
             each(j.products, 'products'); each(j.customers, 'customers'); each(j.vendors, 'vendors'); each(j.orders, 'pos');
             (j.days || []).forEach(function (d) { if (d && d.d) put('days/' + d.d, d); });
             if (j.shop) put('settings/shop', j.shop);
+            if (j.settings) Object.keys(j.settings).forEach(function (k) { put('settings/' + k, j.settings[k]); });
             fire(); toast(T('Backup restored ✓', 'ब्याकअप फर्कियो ✓'));
           });
         });
