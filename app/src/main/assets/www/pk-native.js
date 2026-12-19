@@ -113,7 +113,11 @@
       var inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json,text/plain,*/*';
       inp.onchange = function () {
         var f = inp.files && inp.files[0]; if (!f) return;
-        f.text().then(function (txt) {
+        f.text().then(function (txt) { PK.restoreText(txt); });
+      };
+      inp.click();
+    },
+    restoreText: function (txt) {
           var j; try { j = JSON.parse(txt); } catch (e) { toast(T('This is not a Pasal Khata backup file', 'यो ब्याकअप फाइल होइन')); return; }
           if (!j || !(j.products || j.customers || j.days)) { toast(T('This is not a Pasal Khata backup file', 'यो ब्याकअप फाइल होइन')); return; }
           var n = function (o) { return o ? Object.keys(o).length : 0; };
@@ -128,9 +132,23 @@
             if (j.settings) Object.keys(j.settings).forEach(function (k) { put('settings/' + k, j.settings[k]); });
             fire(); toast(T('Backup restored ✓', 'ब्याकअप फर्कियो ✓'));
           });
-        });
-      };
-      inp.click();
+    },
+    drive: {
+      info: function () { try { return JSON.parse(A.driveInfo()); } catch (e) { return {}; } },
+      link: function (name, json) { A.driveLink(name, json); },
+      save: function (json, auto) { A.driveSave(json, !!auto); },
+      unlink: function () { A.driveUnlink(); document.dispatchEvent(new Event('pkdrive')); },
+      restore: function () { toast(T('Reading backup from Google Drive…', 'गुगल ड्राइभबाट पढ्दै…')); A.driveRead(); }
+    },
+    onDrive: function (ok, msg, auto) {
+      if (ok) { if (!auto) toast(T('Saved to Google Drive ✓', 'गुगल ड्राइभमा सेभ भयो ✓')); try { localStorage.setItem('pk_lastbk', String(Date.now())); } catch (e) {} }
+      else if (msg !== 'cancel' && !auto) toast(T('Could not save to Google Drive. Check internet, or choose the file again.', 'गुगल ड्राइभमा सेभ भएन। इन्टरनेट हेर्नुहोस् वा फाइल फेरि छान्नुहोस्।'));
+      document.dispatchEvent(new CustomEvent('pkdrive', { detail: { ok: ok, auto: auto, msg: msg } }));
+    },
+    onDriveRead: function (b64) {
+      if (!b64) { toast(T('Could not read the backup from Google Drive. Check internet.', 'गुगल ड्राइभबाट पढ्न सकिएन।')); return; }
+      var bin = atob(b64), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      PK.restoreText(new TextDecoder('utf-8').decode(u));
     }
   };
   window.addEventListener('load', function () { setTimeout(function () { PK.checkUpdate(false); }, 4000); });

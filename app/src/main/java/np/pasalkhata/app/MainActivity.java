@@ -6,6 +6,9 @@ import android.content.ClipboardManager;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.database.Cursor;
+import android.provider.OpenableColumns;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -45,12 +48,13 @@ import java.nio.charset.StandardCharsets;
 public class MainActivity extends Activity {
     static final String REPO = "ladbuck/pasal-khata";
     static final String HOST = "appassets.androidplatform.net";
-    static final int REQ_FILE = 41, REQ_INSTALL = 42;
+    static final int REQ_FILE = 41, REQ_INSTALL = 42, REQ_DRIVE = 43;
 
     WebView web;
     ValueCallback<Uri[]> fileCb;
     File dbDir;
     String pendingUpdateUrl;
+    String pendingDriveJson;
     final Handler ui = new Handler(Looper.getMainLooper());
 
     @Override
@@ -122,6 +126,20 @@ public class MainActivity extends Activity {
             if (res == RESULT_OK && data != null && data.getData() != null) r = new Uri[]{data.getData()};
             fileCb.onReceiveValue(r);
             fileCb = null;
+        } else if (req == REQ_DRIVE) {
+            final String json = pendingDriveJson;
+            pendingDriveJson = null;
+            if (res != RESULT_OK || data == null || data.getData() == null) {
+                js("window.PK&&PK.onDrive(false,'cancel',false)");
+                return;
+            }
+            final Uri u = data.getData();
+            try {
+                getContentResolver().takePersistableUriPermission(u, Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+            } catch (Exception ignored) {
+            }
+            prefs().edit().putString("uri", u.toString()).putString("name", displayName(u)).apply();
+            new Thread(() -> driveWriteNow(json, false)).start();
         } else if (req == REQ_INSTALL && pendingUpdateUrl != null) {
             if (Build.VERSION.SDK_INT < 26 || getPackageManager().canRequestPackageInstalls()) {
                 download(pendingUpdateUrl);
@@ -145,6 +163,51 @@ public class MainActivity extends Activity {
             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(i);
         } catch (Exception ignored) {
+        }
+    }
+
+    SharedPreferences prefs() {
+        return getSharedPreferences("drive", MODE_PRIVATE);
+    }
+
+    String displayName(Uri u) {
+        try (Cursor c = getContentResolver().query(u, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (c != null && c.moveToFirst()) return c.getString(0);
+        } catch (Exception ignored) {
+        }
+        return "Pasal Khata backup.json";
+    }
+
+    static String q(String s) {
+        return JSONObject.quote(s == null ? "" : s);
+    }
+
+    void driveWriteNow(String json, boolean auto) {
+        String us = prefs().getString("uri", "");
+        if (us.isEmpty() || json == null) {
+            js("window.PK&&PK.onDrive(false,'nolink'," + auto + ")");
+            return;
+        }
+        Uri u = Uri.parse(us);
+        byte[] bytes = json.getBytes(StandardCharsets.UTF_8);
+        String err = null;
+        for (String mode : new String[]{"wt", "w", "rwt"}) {
+            try (OutputStream o = getContentResolver().openOutputStream(u, mode)) {
+                if (o == null) throw new Exception("null stream");
+                o.write(bytes);
+                o.flush();
+                err = null;
+                break;
+            } catch (Exception e) {
+                err = String.valueOf(e.getMessage());
+            }
+        }
+        if (err == null) {
+            long now = System.currentTimeMillis();
+            prefs().edit().putLong("at", now).putLong("size", bytes.length).apply();
+            js("window.PK&&PK.onDrive(true," + q(prefs().getString("name", "")) + "," + auto + ")");
+        } else {
+            js("window.PK&&PK.onDrive(false," + q(err) + "," + auto + ")");
         }
     }
 
@@ -300,6 +363,70 @@ public class MainActivity extends Activity {
     }
 
     class Bridge {
+        @JavascriptInterface
+        public void driveLink(final String name, final String json) {
+            pendingDriveJson = json;
+            ui.post(() -> {
+                try {
+                    Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                    i.addCategory(Intent.CATEGORY_OPENABLE);
+                    i.setType("application/json");
+                    i.putExtra(Intent.EXTRA_TITLE, name);
+                    startActivityForResult(i, REQ_DRIVE);
+                } catch (Exception e) {
+                    pendingDriveJson = null;
+                    js("window.PK&&PK.onDrive(false,'nopicker',false)");
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void driveSave(final String json, final boolean auto) {
+            new Thread(() -> driveWriteNow(json, auto)).start();
+        }
+
+        @JavascriptInterface
+        public String driveInfo() {
+            try {
+                JSONObject o = new JSONObject();
+                o.put("linked", !prefs().getString("uri", "").isEmpty());
+                o.put("name", prefs().getString("name", ""));
+                o.put("at", prefs().getLong("at", 0));
+                o.put("size", prefs().getLong("size", 0));
+                return o.toString();
+            } catch (Exception e) {
+                return "{}";
+            }
+        }
+
+        @JavascriptInterface
+        public void driveUnlink() {
+            String us = prefs().getString("uri", "");
+            try {
+                if (!us.isEmpty()) getContentResolver().releasePersistableUriPermission(Uri.parse(us), Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+            } catch (Exception ignored) {
+            }
+            prefs().edit().clear().apply();
+        }
+
+        @JavascriptInterface
+        public void driveRead() {
+            new Thread(() -> {
+                String us = prefs().getString("uri", "");
+                try (InputStream in = getContentResolver().openInputStream(Uri.parse(us))) {
+                    if (in == null) throw new Exception("null");
+                    ByteArrayOutputStream bo = new ByteArrayOutputStream();
+                    byte[] b = new byte[16384];
+                    int n;
+                    while ((n = in.read(b)) > 0) bo.write(b, 0, n);
+                    String b64 = Base64.encodeToString(bo.toByteArray(), Base64.NO_WRAP);
+                    js("window.PK&&PK.onDriveRead('" + b64 + "')");
+                } catch (Exception e) {
+                    js("window.PK&&PK.onDriveRead('')");
+                }
+            }).start();
+        }
+
         @JavascriptInterface
         public String loadAll() {
             StringBuilder sb = new StringBuilder("{");
