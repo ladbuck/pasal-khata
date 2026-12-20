@@ -28,6 +28,17 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 import androidx.core.content.FileProvider;
+
+import com.google.android.gms.auth.GoogleAuthUtil;
+import com.google.android.gms.auth.api.identity.AuthorizationRequest;
+import com.google.android.gms.auth.api.identity.AuthorizationResult;
+import com.google.android.gms.auth.api.identity.Identity;
+import com.google.android.gms.common.api.Scope;
+
+import java.util.Collections;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 import androidx.webkit.WebViewAssetLoader;
 
 import org.json.JSONArray;
@@ -48,13 +59,17 @@ import java.nio.charset.StandardCharsets;
 public class MainActivity extends Activity {
     static final String REPO = "ladbuck/pasal-khata";
     static final String HOST = "appassets.androidplatform.net";
-    static final int REQ_FILE = 41, REQ_INSTALL = 42, REQ_DRIVE = 43;
+    static final int REQ_FILE = 41, REQ_INSTALL = 42, REQ_DRIVE = 43, REQ_GAUTH = 44;
+    static final String GSCOPE = "https://www.googleapis.com/auth/drive.file";
+    static final String GFOLDER = "Pasal Khata", GMAIN = "Pasal Khata backup.json";
 
     WebView web;
     ValueCallback<Uri[]> fileCb;
     File dbDir;
     String pendingUpdateUrl;
     String pendingDriveJson;
+    interface TokenCb { void ok(String token); void fail(String why); }
+    TokenCb pendingAuth;
     final Handler ui = new Handler(Looper.getMainLooper());
 
     @Override
@@ -126,6 +141,17 @@ public class MainActivity extends Activity {
             if (res == RESULT_OK && data != null && data.getData() != null) r = new Uri[]{data.getData()};
             fileCb.onReceiveValue(r);
             fileCb = null;
+        } else if (req == REQ_GAUTH) {
+            TokenCb cb = pendingAuth;
+            pendingAuth = null;
+            if (cb == null) return;
+            try {
+                AuthorizationResult r = Identity.getAuthorizationClient(this).getAuthorizationResultFromIntent(data);
+                if (r.getAccessToken() != null) cb.ok(r.getAccessToken());
+                else cb.fail("cancel");
+            } catch (Exception e) {
+                cb.fail("cancel");
+            }
         } else if (req == REQ_DRIVE) {
             final String json = pendingDriveJson;
             pendingDriveJson = null;
@@ -209,6 +235,157 @@ public class MainActivity extends Activity {
         } else {
             js("window.PK&&PK.onDrive(false," + q(err) + "," + auto + ")");
         }
+    }
+
+    // ---------- Google Drive (drive.file) ----------
+    SharedPreferences gp() {
+        return getSharedPreferences("gdrive", MODE_PRIVATE);
+    }
+
+    void gAuth(final boolean interactive, final TokenCb cb) {
+        ui.post(() -> {
+            try {
+                AuthorizationRequest req = AuthorizationRequest.builder().setRequestedScopes(Collections.singletonList(new Scope(GSCOPE))).build();
+                Identity.getAuthorizationClient(this).authorize(req).addOnSuccessListener(r -> {
+                    if (r.hasResolution()) {
+                        if (!interactive) {
+                            cb.fail("needsignin");
+                            return;
+                        }
+                        try {
+                            pendingAuth = cb;
+                            startIntentSenderForResult(r.getPendingIntent().getIntentSender(), REQ_GAUTH, null, 0, 0, 0);
+                        } catch (Exception e) {
+                            pendingAuth = null;
+                            cb.fail(String.valueOf(e.getMessage()));
+                        }
+                    } else if (r.getAccessToken() != null) {
+                        cb.ok(r.getAccessToken());
+                    } else {
+                        cb.fail("notoken");
+                    }
+                }).addOnFailureListener(e -> cb.fail(String.valueOf(e.getMessage())));
+            } catch (Exception e) {
+                cb.fail(String.valueOf(e.getMessage()));
+            }
+        });
+    }
+
+    static class HttpErr extends Exception {
+        final int code;
+        HttpErr(int c, String m) { super(c + " " + m); code = c; }
+    }
+
+    static String http(String method, String url, String token, String ctype, byte[] body) throws Exception {
+        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+        String m = method;
+        if ("PATCH".equals(method)) {
+            m = "POST";
+            c.setRequestProperty("X-HTTP-Method-Override", "PATCH");
+        }
+        c.setRequestMethod(m);
+        c.setConnectTimeout(20000);
+        c.setReadTimeout(60000);
+        c.setRequestProperty("Authorization", "Bearer " + token);
+        if (body != null) {
+            c.setDoOutput(true);
+            c.setRequestProperty("Content-Type", ctype);
+            c.setFixedLengthStreamingMode(body.length);
+            try (OutputStream o = c.getOutputStream()) { o.write(body); }
+        }
+        int code = c.getResponseCode();
+        InputStream in = code >= 400 ? c.getErrorStream() : c.getInputStream();
+        ByteArrayOutputStream bo = new ByteArrayOutputStream();
+        if (in != null) {
+            byte[] b = new byte[16384];
+            int n;
+            while ((n = in.read(b)) > 0) bo.write(b, 0, n);
+            in.close();
+        }
+        c.disconnect();
+        String s = new String(bo.toByteArray(), StandardCharsets.UTF_8);
+        if (code >= 400) throw new HttpErr(code, s.length() > 300 ? s.substring(0, 300) : s);
+        return s;
+    }
+
+    static final String API = "https://www.googleapis.com/drive/v3/files";
+    static final String UP = "https://www.googleapis.com/upload/drive/v3/files";
+
+    static String enc(String s) throws Exception { return URLEncoder.encode(s, "UTF-8"); }
+
+    JSONArray gFind(String token, String q, String order) throws Exception {
+        String u = API + "?spaces=drive&pageSize=50&fields=" + enc("files(id,name,modifiedTime,size)") + "&q=" + enc(q) + (order != null ? "&orderBy=" + enc(order) : "");
+        return new JSONObject(http("GET", u, token, null, null)).optJSONArray("files");
+    }
+
+    String gFolder(String token) throws Exception {
+        String cached = gp().getString("folder", "");
+        if (!cached.isEmpty()) {
+            try {
+                JSONObject f = new JSONObject(http("GET", API + "/" + cached + "?fields=id,trashed", token, null, null));
+                if (!f.optBoolean("trashed")) return cached;
+            } catch (Exception ignored) {
+            }
+        }
+        JSONArray a = gFind(token, "name='" + GFOLDER + "' and mimeType='application/vnd.google-apps.folder' and trashed=false", null);
+        String id;
+        if (a != null && a.length() > 0) id = a.getJSONObject(0).getString("id");
+        else {
+            JSONObject meta = new JSONObject().put("name", GFOLDER).put("mimeType", "application/vnd.google-apps.folder");
+            id = new JSONObject(http("POST", API + "?fields=id", token, "application/json; charset=UTF-8", meta.toString().getBytes(StandardCharsets.UTF_8))).getString("id");
+        }
+        gp().edit().putString("folder", id).apply();
+        return id;
+    }
+
+    JSONObject gPut(String token, String folder, String name, byte[] data) throws Exception {
+        JSONArray a = gFind(token, "name='" + name.replace("'", "\\'") + "' and '" + folder + "' in parents and trashed=false", null);
+        if (a != null && a.length() > 0) {
+            String id = a.getJSONObject(0).getString("id");
+            return new JSONObject(http("PATCH", UP + "/" + id + "?uploadType=media&fields=id,modifiedTime,size", token, "application/json", data));
+        }
+        String bd = "pkb" + System.currentTimeMillis();
+        JSONObject meta = new JSONObject().put("name", name).put("mimeType", "application/json").put("parents", new JSONArray().put(folder));
+        ByteArrayOutputStream bo = new ByteArrayOutputStream();
+        bo.write(("--" + bd + "\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n" + meta + "\r\n--" + bd + "\r\nContent-Type: application/json\r\n\r\n").getBytes(StandardCharsets.UTF_8));
+        bo.write(data);
+        bo.write(("\r\n--" + bd + "--").getBytes(StandardCharsets.UTF_8));
+        return new JSONObject(http("POST", UP + "?uploadType=multipart&fields=id,modifiedTime,size", token, "multipart/related; boundary=" + bd, bo.toByteArray()));
+    }
+
+    interface GJob { String run(String token) throws Exception; }
+
+    // runs job with a token; on 401 clears token and retries once
+    void gRun(final boolean interactive, final String kind, final GJob job) {
+        gAuth(interactive, new TokenCb() {
+            public void ok(final String token) {
+                new Thread(() -> {
+                    try {
+                        String r = job.run(token);
+                        gDone(kind, true, r);
+                    } catch (HttpErr e) {
+                        if (e.code == 401) {
+                            try { GoogleAuthUtil.clearToken(MainActivity.this, token); } catch (Exception ignored) { }
+                            gAuth(false, new TokenCb() {
+                                public void ok(final String t2) {
+                                    new Thread(() -> {
+                                        try { gDone(kind, true, job.run(t2)); } catch (Exception e2) { gDone(kind, false, String.valueOf(e2.getMessage())); }
+                                    }).start();
+                                }
+                                public void fail(String why) { gDone(kind, false, why); }
+                            });
+                        } else gDone(kind, false, e.getMessage());
+                    } catch (Exception e) {
+                        gDone(kind, false, String.valueOf(e.getMessage()));
+                    }
+                }).start();
+            }
+            public void fail(String why) { gDone(kind, false, why); }
+        });
+    }
+
+    void gDone(String kind, boolean ok, String data) {
+        js("window.PK&&PK.onG(" + q(kind) + "," + ok + "," + q(data) + ")");
     }
 
     void js(final String code) {
@@ -363,6 +540,70 @@ public class MainActivity extends Activity {
     }
 
     class Bridge {
+        @JavascriptInterface
+        public String gInfo() {
+            try {
+                return new JSONObject().put("signed", gp().getBoolean("signed", false)).put("email", gp().getString("email", ""))
+                        .put("at", gp().getLong("at", 0)).put("size", gp().getLong("size", 0)).toString();
+            } catch (Exception e) {
+                return "{}";
+            }
+        }
+
+        @JavascriptInterface
+        public void gSignIn() {
+            gRun(true, "signin", token -> {
+                String email = "";
+                try {
+                    JSONObject a = new JSONObject(http("GET", "https://www.googleapis.com/drive/v3/about?fields=user(emailAddress,displayName)", token, null, null));
+                    email = a.getJSONObject("user").optString("emailAddress", "");
+                } catch (Exception ignored) {
+                }
+                gFolder(token);
+                gp().edit().putBoolean("signed", true).putString("email", email).apply();
+                JSONArray f = gFind(token, "name='" + GMAIN + "' and '" + gFolder(token) + "' in parents and trashed=false", null);
+                JSONObject r = new JSONObject().put("email", email);
+                if (f != null && f.length() > 0) r.put("cloud", f.getJSONObject(0));
+                return r.toString();
+            });
+        }
+
+        @JavascriptInterface
+        public void gSync(final String json, final boolean auto) {
+            if (!gp().getBoolean("signed", false)) { gDone("sync", false, "nosignin"); return; }
+            gRun(!auto, auto ? "autosync" : "sync", token -> {
+                byte[] data = json.getBytes(StandardCharsets.UTF_8);
+                String folder = gFolder(token);
+                JSONObject main = gPut(token, folder, GMAIN, data);
+                String day = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
+                gPut(token, folder, "Pasal Khata backup " + day + ".json", data);
+                try {
+                    JSONArray old = gFind(token, "name contains 'Pasal Khata backup 2' and '" + folder + "' in parents and trashed=false", "name desc");
+                    for (int i = 10; old != null && i < old.length(); i++)
+                        http("DELETE", API + "/" + old.getJSONObject(i).getString("id"), token, null, null);
+                } catch (Exception ignored) {
+                }
+                gp().edit().putLong("at", System.currentTimeMillis()).putLong("size", data.length).apply();
+                return main.toString();
+            });
+        }
+
+        @JavascriptInterface
+        public void gRestore() {
+            gRun(true, "restore", token -> {
+                String folder = gFolder(token);
+                JSONArray f = gFind(token, "name='" + GMAIN + "' and '" + folder + "' in parents and trashed=false", null);
+                if (f == null || f.length() == 0) throw new Exception("nofile");
+                String body = http("GET", API + "/" + f.getJSONObject(0).getString("id") + "?alt=media", token, null, null);
+                return Base64.encodeToString(body.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP);
+            });
+        }
+
+        @JavascriptInterface
+        public void gSignOut() {
+            gp().edit().clear().apply();
+        }
+
         @JavascriptInterface
         public void driveLink(final String name, final String json) {
             pendingDriveJson = json;

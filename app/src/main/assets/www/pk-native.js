@@ -12,14 +12,15 @@
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   var META = { fromCache: false, hasPendingWrites: false };
   function snapD(p) { var v = st[p]; return { id: p.split('/').pop(), exists: !!v, data: function () { return v ? clone(v) : undefined; }, metadata: META }; }
-  function save(p) { if (!A.put(p, JSON.stringify(st[p]))) throw { code: 'unavailable', message: 'Could not save on phone' }; }
+  function changed(p) { try { document.dispatchEvent(new CustomEvent('pkchange', { detail: p })); } catch (e) {} }
+  function save(p) { if (!A.put(p, JSON.stringify(st[p]))) throw { code: 'unavailable', message: 'Could not save on phone' }; changed(p); }
   function doc(p) {
     return {
       id: p.split('/').pop(), path: p,
       get: function () { return Promise.resolve(snapD(p)); },
       set: function (d) { return new Promise(function (ok, no) { try { st[p] = clone(d); save(p); fire(); ok(); } catch (e) { no(e); } }); },
       update: function (d) { return new Promise(function (ok, no) { if (!st[p]) return no({ code: 'invalid_argument', message: 'missing' }); try { merge(st[p], d); save(p); fire(); ok(); } catch (e) { no(e); } }); },
-      delete: function () { delete st[p]; A.del(p); fire(); return Promise.resolve(); },
+      delete: function () { delete st[p]; A.del(p); changed(p); fire(); return Promise.resolve(); },
       onSnapshot: function (f) { var g = function () { f(snapD(p)); }; L.add(g); setTimeout(g, 0); return function () { L.delete(g); }; },
       collection: function (sub) { return col(p + '/' + sub); }
     };
@@ -132,6 +133,26 @@
             if (j.settings) Object.keys(j.settings).forEach(function (k) { put('settings/' + k, j.settings[k]); });
             fire(); toast(T('Backup restored ✓', 'ब्याकअप फर्कियो ✓'));
           });
+    },
+    g: {
+      info: function () { try { return JSON.parse(A.gInfo()); } catch (e) { return {}; } },
+      signIn: function () { A.gSignIn(); },
+      sync: function (json, auto) { A.gSync(json, !!auto); },
+      restore: function () { toast(T('Reading backup from Google Drive…', 'गुगल ड्राइभबाट पढ्दै…')); A.gRestore(); },
+      signOut: function () { A.gSignOut(); document.dispatchEvent(new CustomEvent('pkg', { detail: { kind: 'signout', ok: true } })); }
+    },
+    onG: function (kind, ok, data) {
+      var d = null; try { d = JSON.parse(data); } catch (e) { d = data; }
+      if (kind === 'restore') {
+        if (ok) { PK.onDriveRead(data); return; }
+        toast(data === 'nofile' ? T('No backup found in this Google Drive yet.', 'यो गुगल ड्राइभमा अहिलेसम्म ब्याकअप छैन।') : T('Could not read from Google Drive. Check internet.', 'गुगल ड्राइभबाट पढ्न सकिएन।'));
+      } else if (kind === 'sync') {
+        toast(ok ? T('Synced to Google Drive ✓', 'गुगल ड्राइभमा सिङ्क भयो ✓') : (data === 'cancel' ? T('Sign-in cancelled', 'साइन इन रद्द') : T('Could not sync. Check internet and try again.', 'सिङ्क भएन। इन्टरनेट हेरेर फेरि प्रयास गर्नुहोस्।')));
+      } else if (kind === 'signin') {
+        if (!ok && data !== 'cancel') toast(T('Google sign-in failed: ', 'गुगल साइन इन भएन: ') + String(data).slice(0, 120));
+      }
+      if (ok && (kind === 'sync' || kind === 'autosync')) { try { localStorage.setItem('pk_lastbk', String(Date.now())); } catch (e) {} }
+      document.dispatchEvent(new CustomEvent('pkg', { detail: { kind: kind, ok: ok, data: d } }));
     },
     drive: {
       info: function () { try { return JSON.parse(A.driveInfo()); } catch (e) { return {}; } },
