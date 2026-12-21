@@ -570,11 +570,30 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void gSync(final String json, final boolean auto) {
-            if (!gp().getBoolean("signed", false)) { gDone("sync", false, "nosignin"); return; }
+            gSync2(json, auto, false);
+        }
+
+        // Before replacing the main backup, make sure nobody else (another phone, or an older
+        // install) wrote it since this phone last did. If so, stop and let the user choose.
+        @JavascriptInterface
+        public void gSync2(final String json, final boolean auto, final boolean force) {
+            if (!gp().getBoolean("signed", false)) { gDone(auto ? "autosync" : "sync", false, "nosignin"); return; }
             gRun(!auto, auto ? "autosync" : "sync", token -> {
                 byte[] data = json.getBytes(StandardCharsets.UTF_8);
                 String folder = gFolder(token);
+                if (!force) {
+                    JSONArray cur = gFind(token, "name='" + GMAIN + "' and '" + folder + "' in parents and trashed=false", null);
+                    if (cur != null && cur.length() > 0) {
+                        JSONObject c0 = cur.getJSONObject(0);
+                        String mod = c0.optString("modifiedTime", "");
+                        String mine = gp().getString("gmod", "");
+                        boolean synced = gp().getLong("at", 0) > 0;
+                        if (mine.isEmpty() ? !synced : !mine.equals(mod))
+                            throw new Exception("conflict|" + mod + "|" + c0.optString("size", "0"));
+                    }
+                }
                 JSONObject main = gPut(token, folder, GMAIN, data);
+                gp().edit().putString("gmod", main.optString("modifiedTime", "")).apply();
                 String day = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
                 gPut(token, folder, "Pasal Khata backup " + day + ".json", data);
                 try {
@@ -594,9 +613,17 @@ public class MainActivity extends Activity {
                 String folder = gFolder(token);
                 JSONArray f = gFind(token, "name='" + GMAIN + "' and '" + folder + "' in parents and trashed=false", null);
                 if (f == null || f.length() == 0) throw new Exception("nofile");
+                gp().edit().putString("gpend", f.getJSONObject(0).optString("modifiedTime", "")).apply();
                 String body = http("GET", API + "/" + f.getJSONObject(0).getString("id") + "?alt=media", token, null, null);
                 return Base64.encodeToString(body.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP);
             });
+        }
+
+        // the user restored the Drive copy: it is now this phone's own
+        @JavascriptInterface
+        public void gAdopt() {
+            String p = gp().getString("gpend", "");
+            if (!p.isEmpty()) gp().edit().putString("gmod", p).putLong("at", System.currentTimeMillis()).apply();
         }
 
         @JavascriptInterface
@@ -695,9 +722,10 @@ public class MainActivity extends Activity {
             try {
                 File f = fileFor(path);
                 File tmp = new File(f.getPath() + ".tmp");
-                try (OutputStream out = new FileOutputStream(tmp)) {
+                try (FileOutputStream out = new FileOutputStream(tmp)) {
                     out.write(json.getBytes(StandardCharsets.UTF_8));
                     out.flush();
+                    out.getFD().sync();
                 }
                 return tmp.renameTo(f);
             } catch (Exception e) {

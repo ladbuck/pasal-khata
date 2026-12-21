@@ -4,24 +4,28 @@
   if (!A) return;
   var st = {};
   try { st = JSON.parse(A.loadAll() || '{}') || {}; } catch (e) { st = {}; }
-  var L = new Set(), fq = 0;
-  function fire() { if (fq) return; fq = setTimeout(function () { fq = 0; L.forEach(function (f) { try { f(); } catch (e) { console.error(e); } }); }, 0); }
+  var L = new Set(), fq = 0, chg = null, ver = {}, cc = {};
+  function fire(p) {
+    if (p === undefined) chg = '*'; else if (chg !== '*') (chg = chg || new Set()).add(p);
+    if (fq) return;
+    fq = setTimeout(function () { fq = 0; var c = chg; chg = null; L.forEach(function (f) { try { if (c === '*' || !f.m || f.m(c)) f(); } catch (e) { console.error(e); } }); }, 0);
+  }
   function clone(v) { return JSON.parse(JSON.stringify(v)); }
   function isObj(v) { return v && typeof v === 'object' && !Array.isArray(v); }
   function merge(a, b) { for (var k in b) { if (isObj(b[k]) && isObj(a[k])) merge(a[k], b[k]); else a[k] = b[k] === undefined ? null : clone(b[k]); } return a; }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   var META = { fromCache: false, hasPendingWrites: false };
-  function snapD(p) { var v = st[p]; return { id: p.split('/').pop(), exists: !!v, data: function () { return v ? clone(v) : undefined; }, metadata: META }; }
+  function snapD(p) { var v = st[p]; return { id: p.split('/').pop(), exists: !!v, data: function () { if (!v) return undefined; var k = ver[p] || 0, h = cc[p]; if (h && h[0] === k && h[1] === v) return h[2]; var c = clone(v); cc[p] = [k, v, c]; return c; }, metadata: META }; }
   function changed(p) { try { document.dispatchEvent(new CustomEvent('pkchange', { detail: p })); } catch (e) {} }
-  function save(p) { if (!A.put(p, JSON.stringify(st[p]))) throw { code: 'unavailable', message: 'Could not save on phone' }; changed(p); }
+  function save(p) { ver[p] = (ver[p] || 0) + 1; if (!A.put(p, JSON.stringify(st[p]))) throw { code: 'unavailable', message: 'Could not save on phone' }; changed(p); }
   function doc(p) {
     return {
       id: p.split('/').pop(), path: p,
       get: function () { return Promise.resolve(snapD(p)); },
-      set: function (d) { return new Promise(function (ok, no) { try { st[p] = clone(d); save(p); fire(); ok(); } catch (e) { no(e); } }); },
-      update: function (d) { return new Promise(function (ok, no) { if (!st[p]) return no({ code: 'invalid_argument', message: 'missing' }); try { merge(st[p], d); save(p); fire(); ok(); } catch (e) { no(e); } }); },
-      delete: function () { delete st[p]; A.del(p); changed(p); fire(); return Promise.resolve(); },
-      onSnapshot: function (f) { var g = function () { f(snapD(p)); }; L.add(g); setTimeout(g, 0); return function () { L.delete(g); }; },
+      set: function (d) { return new Promise(function (ok, no) { try { st[p] = clone(d); save(p); fire(p); ok(); } catch (e) { no(e); } }); },
+      update: function (d) { return new Promise(function (ok, no) { if (!st[p]) return no({ code: 'invalid_argument', message: 'missing' }); try { merge(st[p], d); save(p); fire(p); ok(); } catch (e) { no(e); } }); },
+      delete: function () { delete st[p]; ver[p] = (ver[p] || 0) + 1; A.del(p); changed(p); fire(p); return Promise.resolve(); },
+      onSnapshot: function (f) { var g = function () { f(snapD(p)); }; g.m = function (c) { return c.has(p); }; L.add(g); setTimeout(g, 0); return function () { L.delete(g); }; },
       collection: function (sub) { return col(p + '/' + sub); }
     };
   }
@@ -42,7 +46,7 @@
       doc: function (id) { return doc(c + '/' + (id || uid())); },
       add: function (d) { var r = doc(c + '/' + uid()); return r.set(d).then(function () { return r; }); },
       get: function () { return Promise.resolve(run()); },
-      onSnapshot: function (f) { var g = function () { f(run()); }; L.add(g); setTimeout(g, 0); return function () { L.delete(g); }; }
+      onSnapshot: function (f) { var g = function () { f(run()); }; g.m = function (ch) { var hit = false; ch.forEach(function (k) { if (k.indexOf(c + '/') === 0 && k.split('/').length === depth) hit = true; }); return hit; }; L.add(g); setTimeout(g, 0); return function () { L.delete(g); }; }
     };
     return q;
   }
@@ -118,13 +122,14 @@
       };
       inp.click();
     },
-    restoreText: function (txt) {
+    restoreText: function (txt, fromG) {
           var j; try { j = JSON.parse(txt); } catch (e) { toast(T('This is not a Pasal Khata backup file', 'यो ब्याकअप फाइल होइन')); return; }
           if (!j || !(j.products || j.customers || j.days)) { toast(T('This is not a Pasal Khata backup file', 'यो ब्याकअप फाइल होइन')); return; }
           var n = function (o) { return o ? Object.keys(o).length : 0; };
           ask(T('Restore backup?', 'ब्याकअप फर्काउने?'), T('This replaces everything in this app with the backup: ', 'यो एपको सबै डाटा ब्याकअपले बदलिन्छ: ') + n(j.products) + T(' products, ', ' सामान, ') + n(j.customers) + T(' customers, ', ' ग्राहक, ') + (j.days || []).length + T(' days of entries.', ' दिनको कारोबार।'), T('Yes, restore', 'हो, फर्काउनुहोस्')).then(function (yes) {
             if (!yes) return;
-            A.clearAll(); st = {};
+            if (fromG && A.gAdopt) A.gAdopt();
+            A.clearAll(); st = {}; cc = {};
             var put = function (p, v) { if (v && typeof v === 'object') { st[p] = v; A.put(p, JSON.stringify(v)); } };
             var each = function (o, colName) { if (o) Object.keys(o).forEach(function (k) { put(colName + '/' + k, o[k]); }); };
             each(j.products, 'products'); each(j.customers, 'customers'); each(j.vendors, 'vendors'); each(j.orders, 'pos');
@@ -137,16 +142,16 @@
     g: {
       info: function () { try { return JSON.parse(A.gInfo()); } catch (e) { return {}; } },
       signIn: function () { A.gSignIn(); },
-      sync: function (json, auto) { A.gSync(json, !!auto); },
+      sync: function (json, auto, force) { if (A.gSync2) A.gSync2(json, !!auto, !!force); else A.gSync(json, !!auto); },
       restore: function () { toast(T('Reading backup from Google Drive…', 'गुगल ड्राइभबाट पढ्दै…')); A.gRestore(); },
       signOut: function () { A.gSignOut(); document.dispatchEvent(new CustomEvent('pkg', { detail: { kind: 'signout', ok: true } })); }
     },
     onG: function (kind, ok, data) {
       var d = null; try { d = JSON.parse(data); } catch (e) { d = data; }
       if (kind === 'restore') {
-        if (ok) { PK.onDriveRead(data); return; }
+        if (ok) { PK.onDriveRead(data, true); return; }
         toast(data === 'nofile' ? T('No backup found in this Google Drive yet.', 'यो गुगल ड्राइभमा अहिलेसम्म ब्याकअप छैन।') : T('Could not read from Google Drive. Check internet.', 'गुगल ड्राइभबाट पढ्न सकिएन।'));
-      } else if (kind === 'sync') {
+      } else if (kind === 'sync' && String(data).indexOf('conflict') !== 0) {
         toast(ok ? T('Synced to Google Drive ✓', 'गुगल ड्राइभमा सिङ्क भयो ✓') : (data === 'cancel' ? T('Sign-in cancelled', 'साइन इन रद्द') : T('Could not sync. Check internet and try again.', 'सिङ्क भएन। इन्टरनेट हेरेर फेरि प्रयास गर्नुहोस्।')));
       } else if (kind === 'signin') {
         if (!ok && data !== 'cancel') toast(T('Google sign-in failed: ', 'गुगल साइन इन भएन: ') + String(data).slice(0, 120));
@@ -166,10 +171,10 @@
       else if (msg !== 'cancel' && !auto) toast(T('Could not save to Google Drive. Check internet, or choose the file again.', 'गुगल ड्राइभमा सेभ भएन। इन्टरनेट हेर्नुहोस् वा फाइल फेरि छान्नुहोस्।'));
       document.dispatchEvent(new CustomEvent('pkdrive', { detail: { ok: ok, auto: auto, msg: msg } }));
     },
-    onDriveRead: function (b64) {
+    onDriveRead: function (b64, fromG) {
       if (!b64) { toast(T('Could not read the backup from Google Drive. Check internet.', 'गुगल ड्राइभबाट पढ्न सकिएन।')); return; }
       var bin = atob(b64), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-      PK.restoreText(new TextDecoder('utf-8').decode(u));
+      PK.restoreText(new TextDecoder('utf-8').decode(u), fromG);
     }
   };
   window.addEventListener('load', function () { setTimeout(function () { PK.checkUpdate(false); }, 4000); });
