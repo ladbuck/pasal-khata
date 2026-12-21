@@ -108,6 +108,7 @@ h2 .lk{margin-left:auto;font-size:14px;font-weight:700;color:var(--acc);padding:
 .pcc .add.o{background:var(--acc2);color:var(--acc)}
 .pcc .sb{width:38px;height:38px;border-radius:11px;background:var(--acc2);color:var(--acc);font-size:20px;font-weight:800}
 .pcc .qv{flex:1;text-align:center;font-weight:800;font-size:16px}
+.pc .ed{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:var(--card);color:var(--mut);display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 0 0 1px var(--line)}.pc .ed svg{width:15px;height:15px}
 .pc .rm{position:absolute;top:-9px;right:-9px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-size:16px;font-weight:800;box-shadow:var(--sh)}
 .chg{font-size:11.5px;font-weight:700;color:var(--amb);background:var(--ambbg);border-radius:8px;padding:3px 7px;align-self:flex-start}
 .modeb{display:flex;align-items:center;gap:10px;background:var(--grnbg);color:var(--grn);border-radius:16px;padding:12px 14px;margin:4px 0 6px;font-weight:700;font-size:14px}
@@ -544,7 +545,7 @@ function grid(){
     if(multi)ctl=`<button class="add ${inU?'o':''}" data-add="${esc(p.id)}">${inU?inU+' '+esc(p.u||'')+' · ':''}${t('choose')} ▾</button>`;
     else if(one)ctl=`<button class="sb" data-step="${esc(key)}" data-n="-1" aria-label="minus">−</button><span class="qv">${one.q}</span><button class="sb" data-step="${esc(key)}" data-n="1" aria-label="plus">+</button>`;
     else ctl=`<button class="add" data-add="${esc(p.id)}">${t('add')}</button>`;
-    return `<div class="pc ${inU?'in':''}">${inU?`<button class="rm" data-rmp="${esc(p.id)}" aria-label="${t('remove')}">×</button>`:''}<button class="pcm" data-add="${esc(p.id)}">${cav(p.c)}<span class="n">${esc(p.n)}</span><span class="s ${isLow(p)?'red':''}">${p.svc?t('menuB'):nf(p.q)+' '+esc(p.u||'')+' '+t('inStock')}</span>${ch?`<span class="chg">${num(ch.s)>num(ch.ps)?'↑':'↓'} ${t('was')} ${nf(ch.ps)}</span>`:''}<span class="p">${pr?rs2(pr):`<span class="badge">${t('noPrice')}</span>`}${multi&&mode==='sell'?` <small class="mut" style="font-size:12px">/${esc(p.u||'')}</small>`:''}</span></button><div class="pcc">${ctl}</div></div>`}).join('')+newTile(q):emptyProd(q);
+    return `<div class="pc ${inU?'in':''}"><button class="ed" data-prod="${esc(p.id)}" aria-label="${t('editProduct')}">${I.edit}</button>${inU?`<button class="rm" data-rmp="${esc(p.id)}" aria-label="${t('remove')}">×</button>`:''}<button class="pcm" data-add="${esc(p.id)}">${cav(p.c)}<span class="n">${esc(p.n)}</span><span class="s ${isLow(p)?'red':''}">${p.svc?t('menuB'):nf(p.q)+' '+esc(p.u||'')+' '+t('inStock')}</span>${ch?`<span class="chg">${num(ch.s)>num(ch.ps)?'↑':'↓'} ${t('was')} ${nf(ch.ps)}</span>`:''}<span class="p">${pr?rs2(pr):`<span class="badge">${t('noPrice')}</span>`}${multi&&mode==='sell'?` <small class="mut" style="font-size:12px">/${esc(p.u||'')}</small>`:''}</span></button><div class="pcc">${ctl}</div></div>`}).join('')+newTile(q):emptyProd(q);
 }
 function newTile(q){return `<button class="pc" data-act="newpq" style="align-items:center;justify-content:center;text-align:center;border:2px dashed var(--line);box-shadow:none;background:transparent;min-height:150px;color:var(--acc);font-weight:800;gap:8px;padding:12px">${I.plus}<span>${q?t('addAs')+'<br>“'+esc(ui.q.trim())+'”':t('addProd1')}</span></button>`}
 function emptyProd(q){if(q||P.size)return `<div class="empty" style="grid-column:1/-1">${t('nothing')}</div>`+newTile(q);
@@ -952,7 +953,7 @@ function slist(force){
   const ps=plist().filter(p=>(!ui.count||!p.svc)&&(ui.scat==='all'||(ui.scat==='low'?isLow(p):ui.scat==='exp'?expSoon(p):p.c===ui.scat))&&(!q||String(p.n).toLowerCase().includes(q)));
   const ob=$('#orderlow');if(ob)ob.hidden=!(ui.scat==='low'&&!ui.count&&ps.length);
   box.innerHTML=ps.length?ps.map(p=>{const mg=num(p.s)&&num(p.b)?(num(p.s)-num(p.b))/num(p.s)*100:NaN;const ch=chg(p);
-   return ui.count?`<div class="row" style="flex-wrap:wrap">${cav(p.c)}<div class="t"><b>${esc(p.n)}</b><small>${esc(cn(p.c))} · ${esc(p.u||'')}</small></div>
+   return ui.count?`<div class="row" style="flex-wrap:wrap">${cav(p.c)}<div class="t"><b>${esc(p.n)}</b><small>${esc(cn(p.c))} · ${esc(p.u||'')}</small></div><button class="btn sm" data-prod="${esc(p.id)}" style="flex:0 0 auto">${I.edit}${t('editT')}</button>
     <div class="cnt"><div><label>${t('stockQ')}</label><input class="in" inputmode="decimal" data-f="q" data-pid="${esc(p.id)}" value="${num(p.q)}"></div>
     <div><label>${t('cost')}</label><input class="in" inputmode="decimal" data-f="b" data-pid="${esc(p.id)}" value="${num(p.b)||''}"></div>
     <div><label>${t('price')}</label><input class="in" inputmode="decimal" data-f="s" data-pid="${esc(p.id)}" value="${num(p.s)||''}"></div></div></div>`
