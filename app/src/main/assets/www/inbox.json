@@ -168,5 +168,2613 @@
     }
    ]
   }
+ ],
+ "products": [
+  {
+   "id": "stock-2026-12-22",
+   "title": "Shop count 22 Dec 2026",
+   "items": [
+    {
+     "n": "Parle-G",
+     "c": "biscuits",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Parle-G 35g"
+      },
+      {
+       "n": "Parle-G",
+       "s0": 10
+      }
+     ]
+    },
+    {
+     "n": "Parle Monaco Classic Regular",
+     "c": "biscuits",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Monaco",
+       "s0": 20
+      }
+     ]
+    },
+    {
+     "n": "Parle Hide & Seek Bourbon",
+     "c": "biscuits",
+     "u": "pkt",
+     "s": 50,
+     "lo": 3,
+     "al": [
+      {
+       "n": "Parle Hide & Seek Bourbon 108g"
+      }
+     ]
+    },
+    {
+     "n": "Parle Kreams Gold Pineapple (big pack)",
+     "c": "biscuits",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Parle Kreams Gold Pineapple (small pack)",
+     "c": "biscuits",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Parle Top Rich Buttery Crackers",
+     "c": "biscuits",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Butter Cracker",
+       "s0": 20
+      }
+     ]
+    },
+    {
+     "n": "Parle Happy Happy Choco-Chip Cookies",
+     "c": "biscuits",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Parle Festo Milk Shortcake",
+     "c": "biscuits",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Kwality Marie",
+     "c": "biscuits",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Kwality Bonbon Chocolate Biscuits",
+     "c": "biscuits",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Kwality Nutri Diet Digestive (cream/green pack)",
+     "c": "biscuits",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Nutri Diet Digestive",
+       "s0": 50
+      }
+     ]
+    },
+    {
+     "n": "Kwality Nutri Diet Digestive Oats & Milk (blue pack)",
+     "c": "biscuits",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Kwality Casino Salty Snacks Biscuits 25g",
+     "c": "biscuits",
+     "u": "pkt",
+     "s": 10,
+     "lo": 3
+    },
+    {
+     "n": "Kwality Tasty Tasty Salt & Sweet Biscuits",
+     "c": "biscuits",
+     "u": "pkt",
+     "s": 15,
+     "lo": 3
+    },
+    {
+     "n": "Britannia NutriChoice Digestive Original 500g",
+     "c": "biscuits",
+     "u": "pkt",
+     "s": 250,
+     "lo": 3,
+     "al": [
+      {
+       "n": "Britannia Digestive",
+       "s0": 60
+      }
+     ]
+    },
+    {
+     "n": "Britannia Marie Gold",
+     "c": "biscuits",
+     "u": "pkt",
+     "s": 10,
+     "lo": 3
+    },
+    {
+     "n": "Nebico Sugar Free Digestive",
+     "c": "biscuits",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Bisk Farm Top Herbs",
+     "c": "biscuits",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Khajurico Vita Milk 25g",
+     "c": "biscuits",
+     "u": "pkt",
+     "s": 10,
+     "lo": 3
+    },
+    {
+     "n": "Oreo Original",
+     "c": "biscuits",
+     "u": "pkt",
+     "s": 25,
+     "lo": 3
+    },
+    {
+     "n": "Sunfeast Dark Fantasy Choco Fills",
+     "c": "biscuits",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Dark Fantasy Choco Fills",
+       "s0": 50
+      }
+     ]
+    },
+    {
+     "n": "Parle Milk Rusk (blue pack) 182g",
+     "c": "biscuits",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Parle Real Elaichi Rusk (maroon pack) 72.8g",
+     "c": "biscuits",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Khajurico Puff (orange striped pack)",
+     "c": "biscuits",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Khajurico Puffino Sesame Bar",
+     "c": "biscuits",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Puffino Sesame Bar",
+       "s0": 10
+      }
+     ]
+    },
+    {
+     "n": "Wai Wai Classic Instant Noodles",
+     "c": "noodles",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Wai Wai Noodles",
+       "s0": 25
+      }
+     ]
+    },
+    {
+     "n": "Wai Wai Chicken Flavoured Instant Noodles (green pack)",
+     "c": "noodles",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Wai Wai Chicken Bhujiya",
+     "c": "noodles",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Wai Wai Quick Chicken Pizza",
+     "c": "noodles",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Wai Wai Quick Spicy Cheese",
+     "c": "noodles",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Wai Wai Quick Spicy Cheese",
+       "s0": 30
+      }
+     ]
+    },
+    {
+     "n": "Wai Wai Quick Masala Curry (veg)",
+     "c": "noodles",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Wai Wai Quick Masala Curry",
+       "s0": 25
+      }
+     ]
+    },
+    {
+     "n": "CG SoYum Nepali Keema Noodles, Chicken 130g",
+     "c": "noodles",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Rara Instant Noodles, Chicken Soup Base 60g",
+     "c": "noodles",
+     "u": "pkt",
+     "s": 20,
+     "lo": 3
+    },
+    {
+     "n": "Current 2x Spicy (black pack)",
+     "c": "noodles",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Current Hot 'n' Spicy Chilli + Pepper (red pack)",
+     "c": "noodles",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Current Hot Noodles",
+       "s0": 60
+      }
+     ]
+    },
+    {
+     "n": "Current Naga Chilli Chicken",
+     "c": "noodles",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Current Hot 'n' Lemon Veggie Soup Noodles 100g",
+     "c": "noodles",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Devil's Hot Chicken Noodles 3x Spicy",
+     "c": "noodles",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Devil's Hot Chicken Noodles",
+       "s0": 70
+      }
+     ]
+    },
+    {
+     "n": "Hankook Buldak Hot Chicken Ramen (black pack) 130g",
+     "c": "noodles",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Hankook Buldak Hot Chicken Ramen 2x Spicy (red pack) 130g",
+     "c": "noodles",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Hankook Carbonara Cheesy Hot Chicken Ramen (pink pack) 130g",
+     "c": "noodles",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Gajjabko Piro Akabare Chilli (गज्जबको पिरो)",
+     "c": "noodles",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "2PM Korean Ramen 100g",
+     "c": "noodles",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "2PM Akabare Chicken 2x Spicy 100g",
+     "c": "noodles",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Asian Agro Veg Chowmein",
+     "c": "noodles",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Asian Agro Sinke Chowmein, stick noodles (सिन्के चाउमिन)",
+     "c": "noodles",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Macpa Whole Grain Pasta, shells",
+     "c": "noodles",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Dettol Original Soap, Mega Saver Pack 150g",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Dettol Original Soap, Buy 4 Get 1 Free",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Dove Cream Beauty Bathing Bar, 3-bar box 3x100g",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Lifebuoy Germ Expert Soap",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Lux Even-Toned Glow, Rose (pink)",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Lux Flaw-less Glow, Jasmine (orange)",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Lux Fresh Glow Plus, Lotus (blue) 100g",
+     "c": "personal",
+     "u": "pcs",
+     "s": 50,
+     "lo": 3
+    },
+    {
+     "n": "Liril Lime Rush",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Pears Pure & Gentle with Mint Extracts (blue) 125g",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Pears Soap",
+       "s0": 80
+      }
+     ]
+    },
+    {
+     "n": "Dhoni Laundry Soap, 4-piece pack",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Dhoni Soap",
+       "s0": 30
+      }
+     ]
+    },
+    {
+     "n": "Xpert Laundry Soap",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Exo Anti-Bacterial Dishwash Bar, Ginger",
+     "c": "household",
+     "u": "pcs",
+     "s": 6,
+     "lo": 10
+    },
+    {
+     "n": "Shilpa Gold Dishwash Bar",
+     "c": "household",
+     "u": "pcs",
+     "s": 10,
+     "lo": 10
+    },
+    {
+     "n": "Patanjali Super Dishwash Bar",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Ariel Complete+ Semi-Auto & Hand-Wash",
+     "c": "household",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Tide Double Power+ Lemon & Mint",
+     "c": "household",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Tide Deep Clean Lemon & Mint",
+     "c": "household",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Taaza Detergent Powder (blue pack)",
+     "c": "household",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Dhoni Xtraa Active Detergent Powder",
+     "c": "household",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Max Detergent Powder with Herbs, Neem & Fresh Rose",
+     "c": "household",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Godrej Expert Rich Crème Hair Colour, Natural Brown 4.00",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Godrej Expert Rich Crème Hair Colour, Burgundy 4.16",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Godrej Expert Rich Crème Hair Colour, Natural Black 1.00",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Godrej Nupur Henna, 100% Pure",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Colgate MaxFresh Spicy Fresh (red gel) 150g",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Colgate MaxFresh",
+       "s0": 100
+      }
+     ]
+    },
+    {
+     "n": "Colgate Strong Teeth (big box)",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Colgate Strong Teeth (small box)",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Closeup Everfresh Red Hot 150g",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Closeup Toothpaste",
+       "s0": 90
+      }
+     ]
+    },
+    {
+     "n": "Dabur Red Paste (big box, free toothbrush inside)",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Dabur Red Paste (small box)",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Hilife Kurum Kurum Chiura (Crispy Beaten Rice)",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Hilife Corn Flakes, Original",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "HM Kurum Kurum Chiura (Crispy Beaten Rice) 400g",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "HM Bhuja / Puffed Rice (भुजा), big pack",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "HM Bhuja / Puffed Rice (भुजा), small pack",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Shiv Shankar Bhuja (शिव शंकर भुजा), big orange pack",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Shiv Shankar Bhuja (शिव शंकर भुजा), small yellow pack 100g",
+     "c": "grocery",
+     "u": "pkt",
+     "s": 30,
+     "lo": 3,
+     "exp": "2027-01-14"
+    },
+    {
+     "n": "HM Premium Besan",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "HM Premium Maida (Fine Wheat Flour)",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Gyan Bhog Chakki Atta, Wheat Flour (ज्ञान चक्की आटा) 2kg",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "HM Premium Sooji (सुजी)",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "HM Premium Soya Chunks (सोयाबिन मस्यौरा)",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Brown & Polson Cornflour",
+     "c": "grocery",
+     "u": "pkt",
+     "s": 65,
+     "lo": 3
+    },
+    {
+     "n": "Barari Roasted Vermicelli (Sewai)",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Sachamoti Sabudana (Tapioca Sago) 200g",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Yoki Panipuri with Masala",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Shree Tara Baking Powder",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Kent Boringer Cream of Chicken Soup",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Kent Boringer Chicken Soup 71g"
+      }
+     ]
+    },
+    {
+     "n": "Kent Boringer Cream of Mushroom Soup",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Bakers Chicken Soup Piece (soup cubes)",
+     "c": "grocery",
+     "u": "pkt",
+     "s": 50,
+     "lo": 3
+    },
+    {
+     "n": "Barari Prawn Crackers, Jumbo Pack",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Roza Fried Mackerel with Chilli Sauce can 140g",
+     "c": "grocery",
+     "u": "can",
+     "lo": 3
+    },
+    {
+     "n": "Roza Sardine in Tomato Sauce can 185g",
+     "c": "grocery",
+     "u": "can",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Roza Sardine (can)",
+       "s0": 150
+      }
+     ]
+    },
+    {
+     "n": "Maya Pashupati Papad",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Supari (Betel Nut), small pouch",
+     "c": "grocery",
+     "u": "pkt",
+     "s": 10,
+     "lo": 3
+    },
+    {
+     "n": "Madhu Sweet Supari, Mouth Freshener (मधु स्वीट सुपारी)",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Paicho Mix Achar (मिक्स अचार)",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Baking Soda, white jar with two-star logo",
+     "c": "grocery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Dabur Glucose-D (jar, free glass offer)",
+     "c": "grocery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Druk Tomato Ketchup (big bottle) 500g",
+     "c": "grocery",
+     "u": "btl",
+     "s": 210,
+     "lo": 3
+    },
+    {
+     "n": "Druk Tomato Ketchup (small bottle)",
+     "c": "grocery",
+     "u": "btl",
+     "lo": 3
+    },
+    {
+     "n": "Druk Soya Sauce",
+     "c": "grocery",
+     "u": "btl",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Soya Sauce",
+       "s0": 60
+      }
+     ]
+    },
+    {
+     "n": "Druk Synthetic Vinegar (big bottle)",
+     "c": "grocery",
+     "u": "btl",
+     "s": 100,
+     "lo": 3
+    },
+    {
+     "n": "Druk Synthetic Vinegar (small bottle)",
+     "c": "grocery",
+     "u": "btl",
+     "lo": 3
+    },
+    {
+     "n": "Paicho Mixed Jam (पैचो मिक्स जाम)",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Siddhi Ganesh Ilam Chhurpi, Cow Milk 500g",
+     "c": "grocery",
+     "u": "pkt",
+     "s": 900,
+     "lo": 3
+    },
+    {
+     "n": "Daily Fresh Lachha Parautha, Atta",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Sensodyne Sensitive, Soft",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Colgate Zig Zag",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Colgate Super Flexi, Medium",
+     "c": "personal",
+     "u": "pcs",
+     "s": 18,
+     "lo": 3
+    },
+    {
+     "n": "Palm Green Toothbrush",
+     "c": "personal",
+     "u": "pcs",
+     "s": 39,
+     "lo": 3
+    },
+    {
+     "n": "Clear toothbrush with cap",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Coldrub Nasal Stick (keyring inhaler)",
+     "c": "health",
+     "u": "pcs",
+     "s": 50,
+     "lo": 3
+    },
+    {
+     "n": "Sancho 5ml",
+     "c": "health",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Strepsils Ginger & Lemon Lozenges",
+     "c": "health",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Eno Fruit Salt, Lemon Flavour",
+     "c": "health",
+     "u": "pcs",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Eno Sachet",
+       "s0": 15
+      }
+     ]
+    },
+    {
+     "n": "Dettol Medicated Plasters, Washproof (jar)",
+     "c": "health",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Face Mask, blue",
+     "c": "health",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Face Mask, black",
+     "c": "health",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Royal Sun Cotton Buds",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Xoriovs Nail Clipper",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Nail Clipper",
+       "s0": 50
+      }
+     ]
+    },
+    {
+     "n": "OBN Nail Polish Remover Pads, Strawberry",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Kleen Shave KS II Twin Blade Razor",
+     "c": "personal",
+     "u": "pcs",
+     "s": 35,
+     "lo": 3
+    },
+    {
+     "n": "Himalaya Lip Balm 10g",
+     "c": "personal",
+     "u": "pcs",
+     "s": 40,
+     "lo": 3
+    },
+    {
+     "n": "Aura Mandarin Orange Lip Balm 10ml",
+     "c": "personal",
+     "u": "pcs",
+     "s": 55,
+     "lo": 3
+    },
+    {
+     "n": "Ace's Lip Ointment, Strawberry 10g",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Odonil Air Freshener, Lavender Meadows",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Odonil",
+       "s0": 80
+      }
+     ]
+    },
+    {
+     "n": "Muskan Steel Scrubber (मुस्कान)",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Green Scrub Pad",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Golden Sponge Scrubber",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Toothpicks (jar with dollar design)",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Toothpicks",
+       "s0": 20
+      }
+     ]
+    },
+    {
+     "n": "Panasonic AA Battery, Special",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Eveready AAA Battery, 912",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Eveready AAA Battery (2)",
+       "s0": 40
+      }
+     ]
+    },
+    {
+     "n": "Surya Moon Star Wax Matches / Main Salai (सूर्य मुन स्टार मैन सलाई)",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Good Knight Mini Jumbo Mosquito Coil (Godrej)",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "White Candle",
+     "c": "household",
+     "u": "pcs",
+     "s": 20,
+     "lo": 3
+    },
+    {
+     "n": "Sparko Gas Lighter",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Harpic Power Plus 10x Toilet Cleaner, Original Fresh",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Nepal Fresh Black Cobra Black Phenyl 1L",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Colin Glass & Household Cleaner (spray)",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "All Out Ultra Liquid Refill, Floral",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Good Knight Flash Liquid Refill (Godrej)",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Good Knight Refill",
+       "s0": 110
+      }
+     ]
+    },
+    {
+     "n": "Laxmanrekhaa Cockroach Killer (लक्ष्मणरेखा)",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Black Electrical Tape (to confirm)",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Fevikwik Instant Glue (small sachet)",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "RuRu Pitambari Metal Cleaning Powder (रुरु पिताम्बरी)",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Paper Coffee Cups (packet)",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Anand Plastic Plate, round",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Plastic Glass, clear",
+     "c": "household",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Samjhana Gold Masala Tea (सम्झना गोल्ड) 500g",
+     "c": "tea",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Sai Dip Premium CTC Tea (साईं दिप) 500g",
+     "c": "tea",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Sai Dip Premium CTC Tea 50g",
+     "c": "tea",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Sai Dip Premium CTC Tea (smallest pack)",
+     "c": "tea",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Tokla Special CTC Tea (टोकला चिया) 200g",
+     "c": "tea",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Tokla Tea",
+       "s0": 90
+      }
+     ]
+    },
+    {
+     "n": "Nescafe Classic Coffee (small sachet)",
+     "c": "tea",
+     "u": "pcs",
+     "s": 4,
+     "lo": 10,
+     "al": [
+      {
+       "n": "Nescafe Sachet",
+       "s0": 15
+      }
+     ]
+    },
+    {
+     "n": "Nescafe 3 in 1 Creamy Delight (stick)",
+     "c": "tea",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Kentcafe Boringer 2 in 1 Original Coffee Mix, no added sugar (stick)",
+     "c": "tea",
+     "u": "pcs",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Kentcafe 2 in 1 Coffee"
+      }
+     ]
+    },
+    {
+     "n": "Savitri's Kanchenjunga Agarbatti",
+     "c": "puja",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Mangaldeep Scent Incense, 3 in 1 (black box)",
+     "c": "puja",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Mangaldeep Champa Puja Agarbatti (चम्पा)",
+     "c": "puja",
+     "u": "pkt",
+     "s": 10,
+     "lo": 3
+    },
+    {
+     "n": "Kashi Narayan Incense Sticks, 8 inch",
+     "c": "puja",
+     "u": "pkt",
+     "s": 10,
+     "lo": 3
+    },
+    {
+     "n": "Shree Shyam Products Double Damaru Abir / Simrik and Keshari (डब्बल डमरु अबिर)",
+     "c": "puja",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Khada, orange with Buddhist print (खादा)",
+     "c": "puja",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Cello Techno Tip Ball Pen, 0.6mm, blue",
+     "c": "stationery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Cello Techno Tip Ball Pen, 0.6mm, black",
+     "c": "stationery",
+     "u": "pcs",
+     "s": 20,
+     "lo": 3
+    },
+    {
+     "n": "Nataraj Gelix II Gel Pens, 0.6mm (pack)",
+     "c": "stationery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Claro Yuku Pens, 0.6mm (pack)",
+     "c": "stationery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Clear pen with black cap",
+     "c": "stationery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Clear pen with sky blue cap",
+     "c": "stationery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Pink pen",
+     "c": "stationery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Blue ink cartridge for ink pen (to confirm)",
+     "c": "stationery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Black triangular pencil with eraser",
+     "c": "stationery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Black and silver pencil",
+     "c": "stationery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Blue pencil with red end",
+     "c": "stationery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "DOMS Pencil Sharpeners (box)",
+     "c": "stationery",
+     "u": "pcs",
+     "s": 5.0,
+     "packs": [
+      {
+       "l": "Box",
+       "x": 20,
+       "r": 100
+      }
+     ],
+     "lo": 10
+    },
+    {
+     "n": "DOMS Dust Free Erasers (box)",
+     "c": "stationery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Guangbo Eraser H06033 (green)",
+     "c": "stationery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "DOMS Q 30cm Scale (box)",
+     "c": "stationery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "DL Scissors DL3158, stainless steel",
+     "c": "stationery",
+     "u": "pcs",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Dlon Scissors",
+       "s0": 80
+      }
+     ]
+    },
+    {
+     "n": "Clear Sticky Tape, small roll",
+     "c": "stationery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Cart Carriers Playing Cards No. 888",
+     "c": "stationery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Bin Wang Playing Cards No. 999",
+     "c": "stationery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Gift Envelope, red with gold Ganesh",
+     "c": "stationery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Gift Envelope, red with Ganesh, Swastik and gold border",
+     "c": "stationery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Air Mail Envelope",
+     "c": "stationery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "White Envelope, plain",
+     "c": "stationery",
+     "u": "pcs",
+     "s": 10,
+     "lo": 10
+    },
+    {
+     "n": "BMC Roghni Mirch (Chilli Powder)",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "BMC Meat Masala (मीट मसाला)",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "BMC Chickmas (Chicken Masala)",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "BMC Chickmas Masala",
+       "s0": 10
+      }
+     ]
+    },
+    {
+     "n": "Jasmine Turmeric Powder (yellow pack)",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "BMC Special Momo Masala",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Jasmine Turmeric Powder (gold pack)",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Jasmine Chilly Powder",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Jasmine Cumin Powder",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Weldone Pure Turmeric Powder",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Shree Punya Cumin Powder (जीरा धुलो)",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Shree Punya Cumin Seeds / Jeera (yellow pack)",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Shree Punya Cumin Seeds / Jeera (big red pack)",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Shree Punya White Sesame / Til (blue pack)",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Shree Punya Seto Teel 35g"
+      }
+     ]
+    },
+    {
+     "n": "Shree Punya Black Sesame / Kalo Til (green pack)",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Shree Punya White crystals, looks like Ajinomoto / MSG (green pack)",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Nature Fest Gota Masala, Sesame / Til (pink pack)",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Nature Fest Fennel Seeds (गोटा सौंफ)",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Nature Fest Fenugreek Seeds (गोटा मेथी)",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Magic Spices Fenugreek / Methi",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Magic Spices Sesame / Til",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Magic Spices Carom Seeds / Jwano",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Mister Chef Gold Monosodium Glutamate (MSG) 50g",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Abhinandan Black Salt",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Aayo Nun Iodised Salt (आयो नून) 1kg",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Salt 1kg",
+       "s0": 30
+      }
+     ]
+    },
+    {
+     "n": "Black Pepper, small pouch",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Cardamom and Clove, small pouch",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Whole Garam Masala mix, small pouch",
+     "c": "grocery",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Super Like Scented Khaini / Surti (सुपर लाईक)",
+     "c": "tobacco",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Super Power Hi-Pack Jambo, Lime Mixed Tobacco (सुपर पावर)",
+     "c": "tobacco",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Tobacco, green pack with walking stick picture",
+     "c": "tobacco",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Current Kesar Gutkha (करेन्ट गुटखा)",
+     "c": "tobacco",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Bhola Gold Gutkha (भोला गोल्ड गुटखा)",
+     "c": "tobacco",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Megha Shree Gutkha",
+     "c": "tobacco",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Surya Luxury Kings (gold and red pack)",
+     "c": "tobacco",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Surya Luxury Blue",
+     "c": "tobacco",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Surya 24 Carat (black pack)",
+     "c": "tobacco",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Shikhar Ice Rush",
+     "c": "tobacco",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Captain Filter Kings",
+     "c": "tobacco",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Pilot Filter",
+     "c": "tobacco",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Khukuri (खुकुरी)",
+     "c": "tobacco",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Marlboro Vista Double Mix",
+     "c": "tobacco",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Coca-Cola 250ml",
+     "c": "drinks",
+     "u": "btl",
+     "s": 50,
+     "lo": 3
+    },
+    {
+     "n": "Coca-Cola 500ml",
+     "c": "drinks",
+     "u": "btl",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Coca-Cola 500ml",
+       "s0": 70
+      }
+     ]
+    },
+    {
+     "n": "Coca-Cola 1L",
+     "c": "drinks",
+     "u": "btl",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Coca-Cola 1L",
+       "s0": 120
+      }
+     ]
+    },
+    {
+     "n": "Coca-Cola Family Pack 1.5L",
+     "c": "drinks",
+     "u": "btl",
+     "lo": 3
+    },
+    {
+     "n": "Coca-Cola 2.25L",
+     "c": "drinks",
+     "u": "btl",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Coca-Cola 2.25L",
+       "s0": 240
+      }
+     ]
+    },
+    {
+     "n": "Coca-Cola Coke Zero 250ml",
+     "c": "drinks",
+     "u": "btl",
+     "lo": 3
+    },
+    {
+     "n": "Coca-Cola (glass bottle)",
+     "c": "drinks",
+     "u": "btl",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Coca-Cola 250ml (glass)",
+       "s0": 40
+      }
+     ]
+    },
+    {
+     "n": "Sprite 250ml",
+     "c": "drinks",
+     "u": "btl",
+     "s": 50,
+     "lo": 3
+    },
+    {
+     "n": "Sprite 500ml",
+     "c": "drinks",
+     "u": "btl",
+     "s": 90,
+     "lo": 3,
+     "al": [
+      {
+       "n": "Sprite 500ml",
+       "s0": 70
+      }
+     ]
+    },
+    {
+     "n": "Sprite 1L",
+     "c": "drinks",
+     "u": "btl",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Sprite 1L",
+       "s0": 120
+      }
+     ]
+    },
+    {
+     "n": "Sprite 1.5L",
+     "c": "drinks",
+     "u": "btl",
+     "lo": 3
+    },
+    {
+     "n": "Sprite 2.25L",
+     "c": "drinks",
+     "u": "btl",
+     "lo": 3
+    },
+    {
+     "n": "Sprite (glass bottle) 250ml",
+     "c": "drinks",
+     "u": "btl",
+     "lo": 3
+    },
+    {
+     "n": "Fanta Orange 250ml",
+     "c": "drinks",
+     "u": "btl",
+     "lo": 3
+    },
+    {
+     "n": "Fanta Orange 500ml",
+     "c": "drinks",
+     "u": "btl",
+     "s": 90,
+     "exp": "2026-03-31",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Fanta 500ml",
+       "s0": 70
+      }
+     ]
+    },
+    {
+     "n": "Fanta Orange 1L",
+     "c": "drinks",
+     "u": "btl",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Fanta 1L",
+       "s0": 120
+      }
+     ]
+    },
+    {
+     "n": "Fanta Orange (glass bottle)",
+     "c": "drinks",
+     "u": "btl",
+     "lo": 3
+    },
+    {
+     "n": "Appy Fizz Sparkling Apple Drink",
+     "c": "drinks",
+     "u": "btl",
+     "lo": 3
+    },
+    {
+     "n": "Appy Apple Drink",
+     "c": "drinks",
+     "u": "pcs",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Appy 180ml"
+      },
+      {
+       "n": "Appy",
+       "s0": 25
+      }
+     ]
+    },
+    {
+     "n": "Frooti Mango Drink",
+     "c": "drinks",
+     "u": "pcs",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Frooti",
+       "s0": 25
+      }
+     ]
+    },
+    {
+     "n": "Real Burrst Guava 170ml",
+     "c": "drinks",
+     "u": "pcs",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Real Burrst Guava",
+       "s0": 30
+      }
+     ]
+    },
+    {
+     "n": "Real Burrst Mixed Fruit 170ml",
+     "c": "drinks",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Life Litchi",
+     "c": "drinks",
+     "u": "btl",
+     "lo": 3
+    },
+    {
+     "n": "Life Nimboo Pani (small bottle)",
+     "c": "drinks",
+     "u": "btl",
+     "lo": 3
+    },
+    {
+     "n": "Life Nimboo Pani, Family Pack 2.25L",
+     "c": "drinks",
+     "u": "btl",
+     "lo": 3
+    },
+    {
+     "n": "Bloom Litchi Drink (white bottle)",
+     "c": "drinks",
+     "u": "btl",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Litchi Drink",
+       "s0": 30
+      }
+     ]
+    },
+    {
+     "n": "Cavin's Milkshake, Vanilla",
+     "c": "drinks",
+     "u": "btl",
+     "lo": 3
+    },
+    {
+     "n": "Cavin's Milkshake, Strawberry",
+     "c": "drinks",
+     "u": "btl",
+     "lo": 3
+    },
+    {
+     "n": "Cavin's Milkshake, Chocolate",
+     "c": "drinks",
+     "u": "btl",
+     "lo": 3
+    },
+    {
+     "n": "Arna Energy Drink can 330ml",
+     "c": "drinks",
+     "u": "can",
+     "lo": 3
+    },
+    {
+     "n": "Lion Costa Brava Energy Drink, Classic can 330ml",
+     "c": "drinks",
+     "u": "can",
+     "lo": 3
+    },
+    {
+     "n": "Xtreme Energy Drink, Classic can",
+     "c": "drinks",
+     "u": "can",
+     "lo": 3
+    },
+    {
+     "n": "Kinley Soda",
+     "c": "drinks",
+     "u": "btl",
+     "lo": 3
+    },
+    {
+     "n": "Yechula Drinking Water",
+     "c": "drinks",
+     "u": "btl",
+     "lo": 3
+    },
+    {
+     "n": "Drinking Water, big blue jar",
+     "c": "drinks",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Lotte Choco Pie, Original (box)",
+     "c": "sweets",
+     "u": "pcs",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Lotte Choco Pie",
+       "s0": 25
+      }
+     ]
+    },
+    {
+     "n": "Bonfire Smoky Popping Candy, Strawberry (box) 30x7g",
+     "c": "sweets",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Angry Birds CC Stick Candy, Mix Fruit, with tattoo (box)",
+     "c": "sweets",
+     "u": "pcs",
+     "s": 10,
+     "lo": 10
+    },
+    {
+     "n": "Nestle KitKat",
+     "c": "sweets",
+     "u": "pcs",
+     "lo": 3,
+     "al": [
+      {
+       "n": "KitKat",
+       "s0": 30
+      }
+     ]
+    },
+    {
+     "n": "Cadbury Dairy Milk Chocolate",
+     "c": "sweets",
+     "u": "pcs",
+     "s": 20,
+     "lo": 3,
+     "al": [
+      {
+       "n": "Dairy Milk",
+       "s0": 40
+      }
+     ]
+    },
+    {
+     "n": "Hoppin' Fruity Friends Gummies, with surprise toy",
+     "c": "sweets",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Chupa Chups Bubble Gum Lollipop, Cola (blue)",
+     "c": "sweets",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Chupa Chups Bubble Gum Lollipop, Cherry (red)",
+     "c": "sweets",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Chupa Chups Bubble Gum Lollipop, Sour Green Apple (green)",
+     "c": "sweets",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Chupa Chups Bubble Gum Lollipop, Strawberry (pink)",
+     "c": "sweets",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Alpenliebe Lollipop, Caramel",
+     "c": "sweets",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Alpenliebe Lollipop, Cream Strawberry",
+     "c": "sweets",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Alpenliebe Eclairs Pop Lollipop, Choco Center",
+     "c": "sweets",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Chupa Chups Sour Bites, Mixed Fruit",
+     "c": "sweets",
+     "u": "pcs",
+     "s": 20,
+     "lo": 3
+    },
+    {
+     "n": "Chupa Chups Sour Belts, 3 flavours",
+     "c": "sweets",
+     "u": "pcs",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Chupa Chups Belts",
+       "s0": 10
+      }
+     ]
+    },
+    {
+     "n": "Titaura with red sauce, small pouch (to confirm)",
+     "c": "sweets",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Titaura, dry with chilli, small pouch (to confirm)",
+     "c": "sweets",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "HG Thin Slick Spicy Piece, 3 pieces 21g",
+     "c": "snacks",
+     "u": "pkt",
+     "s": 10,
+     "lo": 3
+    },
+    {
+     "n": "HG Shaolen Art, spicy sticks 17g",
+     "c": "snacks",
+     "u": "pkt",
+     "s": 10,
+     "lo": 3
+    },
+    {
+     "n": "Wei Da Food Salat Potato Snack 18g",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Mismas 3 Angles",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "3 Angles Achaari Masti",
+       "s0": 20
+      }
+     ]
+    },
+    {
+     "n": "Hilife Choco Plus, Moons & Stars (purple) 20g",
+     "c": "snacks",
+     "u": "pkt",
+     "s": 20,
+     "lo": 3
+    },
+    {
+     "n": "Hilife Choco Plus, Vanilla (blue)",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Hilife Choco Plus (yellow)",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Nespers Choco Fills",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Nespers C. Fills 15g"
+      }
+     ]
+    },
+    {
+     "n": "Kurkure Masala Munch",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Kurkure",
+       "s0": 20
+      }
+     ]
+    },
+    {
+     "n": "Kwiks Chicken Crackers",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Kwiks Chicken Crackers",
+       "s0": 20
+      }
+     ]
+    },
+    {
+     "n": "Kwiks Cheese Balls",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Kwiks Cheese Balls",
+       "s0": 20
+      }
+     ]
+    },
+    {
+     "n": "2PM Cheese Balls 18g",
+     "c": "snacks",
+     "u": "pkt",
+     "s": 20,
+     "lo": 3,
+     "al": [
+      {
+       "n": "2PM Cheese Balls",
+       "s0": 20
+      }
+     ]
+    },
+    {
+     "n": "U-n-Me Cheese Rings",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "U-n-Me Cheese Rings",
+       "s0": 20
+      }
+     ]
+    },
+    {
+     "n": "WOW Popcorn, Cheese",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Haldiram's Bhujia (small hanging pack)",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Bhujia",
+       "s0": 20
+      }
+     ]
+    },
+    {
+     "n": "Haldiram's Bhujia (bigger pack)",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Haldiram's Aloo Bhujia",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "HRM Aloo Bhujia 29g"
+      },
+      {
+       "n": "Aloo Bhujia",
+       "s0": 20
+      }
+     ]
+    },
+    {
+     "n": "Haldiram's Moong Dal",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "HRM Moong 29g"
+      }
+     ]
+    },
+    {
+     "n": "Haldiram's Salted Peanuts (small hanging pack)",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Salted Peanuts",
+       "s0": 20
+      }
+     ]
+    },
+    {
+     "n": "Haldiram's Salted Peanuts, Original (bigger pack)",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "HRM Peanuts 180g"
+      }
+     ]
+    },
+    {
+     "n": "Haldiram's Matar (green peas)",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Matar (green peas)",
+       "s0": 20
+      }
+     ]
+    },
+    {
+     "n": "Haldiram's Nut Cracker",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3,
+     "al": [
+      {
+       "n": "HRM N.C 29g"
+      },
+      {
+       "n": "Nut Crackers",
+       "s0": 20
+      }
+     ]
+    },
+    {
+     "n": "Haldiram's Khatta Meetha",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Haldiram's Navrattan",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Haldiram's All in One (small hanging pack)",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Haldiram's All in One (bigger pack)",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Capten Chatta Chatpate (चट्ट चटपटे)",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Capten Chatpate (green pack)",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Lay's Chile Limon (big pack)",
+     "c": "snacks",
+     "u": "pkt",
+     "s": 80,
+     "lo": 3
+    },
+    {
+     "n": "Lay's India's Magic Masala (big pack)",
+     "c": "snacks",
+     "u": "pkt",
+     "s": 80,
+     "lo": 3
+    },
+    {
+     "n": "Lay's American Style Cream & Onion (big pack)",
+     "c": "snacks",
+     "u": "pkt",
+     "s": 80,
+     "lo": 3
+    },
+    {
+     "n": "Lay's Spanish Tomato Tango (big pack)",
+     "c": "snacks",
+     "u": "pkt",
+     "s": 80,
+     "lo": 3
+    },
+    {
+     "n": "Lay's India's Magic Masala (small pack)",
+     "c": "snacks",
+     "u": "pkt",
+     "s": 50,
+     "lo": 3
+    },
+    {
+     "n": "Lay's American Style Cream & Onion (small pack)",
+     "c": "snacks",
+     "u": "pkt",
+     "s": 50,
+     "lo": 3
+    },
+    {
+     "n": "Lay's Spanish Tomato Tango (small pack)",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Current Cheese Balls",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Current Hot 'n' Spicy Sticks",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Current Achari Sticks",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Kab's Jackpot Cheese Balls",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Kab's Jackpot K-Puff Corn, Jalapeño Cheese",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Kab's Jackpot Peri-Peri Stix",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Kab's Jackpot Achari Masti Stix",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "2PM Fire Balls, 2x Spicy",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Spicy Chips, clear packet with no label",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Shuva Shree Potato Chips (big bag) 500g",
+     "c": "snacks",
+     "u": "pkt",
+     "s": 275,
+     "lo": 3
+    },
+    {
+     "n": "Melamchi Food Motu Rolls",
+     "c": "snacks",
+     "u": "pkt",
+     "exp": "2026-03-31",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Moti Rolls",
+       "s0": 10
+      }
+     ]
+    },
+    {
+     "n": "Chinese Spicy Roll, Chatpata Mix Masala",
+     "c": "snacks",
+     "u": "pkt",
+     "lo": 3
+    },
+    {
+     "n": "Dhara Kachchi Ghani Mustard Oil (धारा तोरीको तेल) 1L",
+     "c": "grocery",
+     "u": "pcs",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Dhara Mustard Oil 1L",
+       "s0": 340
+      }
+     ]
+    },
+    {
+     "n": "Dhara Kachchi Ghani Mustard Oil (धारा तोरीको तेल) 500ml",
+     "c": "grocery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Sun-Moon Refined Sunflower Oil 1L",
+     "c": "grocery",
+     "u": "pcs",
+     "lo": 3,
+     "al": [
+      {
+       "n": "Sunflower Oil 1L pouch",
+       "s0": 280
+      },
+      {
+       "n": "Sunflower Oil"
+      }
+     ]
+    },
+    {
+     "n": "Sun-Moon Refined Sunflower Oil 500ml",
+     "c": "grocery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Dhakal Bakery Twisted bread, name looks like \"Swiss\" (to confirm)",
+     "c": "bakery",
+     "u": "pcs",
+     "s": 100,
+     "exp": "2026-12-23",
+     "lo": 3
+    },
+    {
+     "n": "Dhakal Bakery Cream Doughnut 60g",
+     "c": "bakery",
+     "u": "pcs",
+     "s": 35,
+     "exp": "2026-12-25",
+     "lo": 3
+    },
+    {
+     "n": "Dhakal Bakery Sandwich White Bread",
+     "c": "bakery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Dhakal Bakery Mini White Bread 130g",
+     "c": "bakery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Buns with sesame, pack of 4",
+     "c": "bakery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Chocolate Doughnut with white sprinkles",
+     "c": "bakery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Plain Ring Doughnut",
+     "c": "bakery",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Sunsilk Shampoo, Hair Fall (gold)",
+     "c": "personal",
+     "u": "pcs",
+     "s": 2,
+     "lo": 10
+    },
+    {
+     "n": "Sunsilk Shampoo, Thick & Long (pink)",
+     "c": "personal",
+     "u": "pcs",
+     "s": 2,
+     "lo": 10
+    },
+    {
+     "n": "Sunsilk Shampoo, Black Shine (black)",
+     "c": "personal",
+     "u": "pcs",
+     "s": 2,
+     "lo": 10
+    },
+    {
+     "n": "Head & Shoulders Anti-Dandruff Shampoo, Daily Clean",
+     "c": "personal",
+     "u": "pcs",
+     "s": 2,
+     "lo": 10
+    },
+    {
+     "n": "Clinic Plus Shampoo, Strong & Long",
+     "c": "personal",
+     "u": "pcs",
+     "s": 2,
+     "lo": 10,
+     "al": [
+      {
+       "n": "Clinic Plus Sachet",
+       "s0": 5
+      }
+     ]
+    },
+    {
+     "n": "Dove Conditioner, Intense Repair",
+     "c": "personal",
+     "u": "pcs",
+     "s": 4,
+     "lo": 10
+    },
+    {
+     "n": "Vasmol Yogiraaj Ayurvedic Oil, Thanda Tel 2.3ml",
+     "c": "personal",
+     "u": "pcs",
+     "lo": 3
+    },
+    {
+     "n": "Raj Devi Quality Chicken Sausage 500g",
+     "c": "grocery",
+     "u": "pkt",
+     "s": 405,
+     "exp": "2027-06-30",
+     "lo": 3
+    },
+    {
+     "n": "Raj Devi Buff Sausage 500g",
+     "c": "grocery",
+     "u": "pkt",
+     "exp": "2027-06-16",
+     "lo": 3
+    }
+   ]
+  }
  ]
 }
