@@ -11,6 +11,12 @@
     fq = setTimeout(function () { fq = 0; var c = chg; chg = null; L.forEach(function (f) { try { if (c === '*' || !f.m || f.m(c)) f(); } catch (e) { console.error(e); } }); }, 0);
   }
   function clone(v) { return JSON.parse(JSON.stringify(v)); }
+  // backups on Google Drive are gzip files now; older ones are plain JSON. Read either.
+  function bytesText(u) {
+    if (u && u.length > 2 && u[0] === 0x1f && u[1] === 0x8b && window.DecompressionStream)
+      return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    return Promise.resolve(new TextDecoder('utf-8').decode(u));
+  }
   function isObj(v) { return v && typeof v === 'object' && !Array.isArray(v); }
   function merge(a, b) { for (var k in b) { if (isObj(b[k]) && isObj(a[k])) merge(a[k], b[k]); else a[k] = b[k] === undefined ? null : clone(b[k]); } return a; }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
@@ -115,10 +121,10 @@
       else { var c = banner('<b>' + T('Update failed. Check internet and try again.', 'अपडेट भएन। फेरि प्रयास गर्नुहोस्।') + '</b><button class="l">' + T('Close', 'बन्द') + '</button>'); c.querySelector('.l').onclick = closeBanner; }
     },
     restore: function () {
-      var inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json,text/plain,*/*';
+      var inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,.gz,application/json,application/gzip,text/plain,*/*';
       inp.onchange = function () {
         var f = inp.files && inp.files[0]; if (!f) return;
-        f.text().then(function (txt) { PK.restoreText(txt); });
+        f.arrayBuffer().then(function (b) { return bytesText(new Uint8Array(b)); }).then(function (txt) { PK.restoreText(txt); }, function () { toast(T('This is not a Pasal Khata backup file', 'यो ब्याकअप फाइल होइन')); });
       };
       inp.click();
     },
@@ -171,10 +177,11 @@
       else if (msg !== 'cancel' && !auto) toast(T('Could not save to Google Drive. Check internet, or choose the file again.', 'गुगल ड्राइभमा सेभ भएन। इन्टरनेट हेर्नुहोस् वा फाइल फेरि छान्नुहोस्।'));
       document.dispatchEvent(new CustomEvent('pkdrive', { detail: { ok: ok, auto: auto, msg: msg } }));
     },
+    onHide: function () { try { document.dispatchEvent(new CustomEvent('pkhide')); } catch (e) {} },
     onDriveRead: function (b64, fromG) {
       if (!b64) { toast(T('Could not read the backup from Google Drive. Check internet.', 'गुगल ड्राइभबाट पढ्न सकिएन।')); return; }
       var bin = atob(b64), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-      PK.restoreText(new TextDecoder('utf-8').decode(u), fromG);
+      bytesText(u).then(function (txt) { PK.restoreText(txt, fromG); }, function () { toast(T('This is not a Pasal Khata backup file', 'यो ब्याकअप फाइल होइन')); });
     }
   };
   window.addEventListener('load', function () { setTimeout(function () { PK.checkUpdate(false); }, 4000); });

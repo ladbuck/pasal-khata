@@ -50,6 +50,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.zip.GZIPOutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLDecoder;
@@ -61,7 +62,9 @@ public class MainActivity extends Activity {
     static final String HOST = "appassets.androidplatform.net";
     static final int REQ_FILE = 41, REQ_INSTALL = 42, REQ_DRIVE = 43, REQ_GAUTH = 44;
     static final String GSCOPE = "https://www.googleapis.com/auth/drive.file";
-    static final String GFOLDER = "Pasal Khata", GMAIN = "Pasal Khata backup.json";
+    static final String GFOLDER = "Pasal Khata", GMAIN = "Pasal Khata backup.json", GMAINZ = "Pasal Khata backup.json.gz";
+    // main backup: the compressed file if there is one, else the older plain one
+    static String qMain(String folder) { return "(name='" + GMAINZ + "' or name='" + GMAIN + "') and '" + folder + "' in parents and trashed=false"; }
 
     WebView web;
     ValueCallback<Uri[]> fileCb;
@@ -125,6 +128,13 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Bridge(), "AndroidPK");
         if (state != null) web.restoreState(state);
         else web.loadUrl("https://" + HOST + "/assets/www/index.html");
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        // the app is going to the background: let the page save to Google Drive now
+        try { if (web != null) web.evaluateJavascript("window.PK&&PK.onHide&&PK.onHide()", null); } catch (Exception ignored) { }
     }
 
     @Override
@@ -277,6 +287,16 @@ public class MainActivity extends Activity {
     }
 
     static String http(String method, String url, String token, String ctype, byte[] body) throws Exception {
+        return new String(httpB(method, url, token, ctype, body), StandardCharsets.UTF_8);
+    }
+
+    static byte[] gzip(byte[] b) throws Exception {
+        ByteArrayOutputStream bo = new ByteArrayOutputStream(Math.max(1024, b.length / 6));
+        try (GZIPOutputStream z = new GZIPOutputStream(bo)) { z.write(b); }
+        return bo.toByteArray();
+    }
+
+    static byte[] httpB(String method, String url, String token, String ctype, byte[] body) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         String m = method;
         if ("PATCH".equals(method)) {
@@ -303,9 +323,11 @@ public class MainActivity extends Activity {
             in.close();
         }
         c.disconnect();
-        String s = new String(bo.toByteArray(), StandardCharsets.UTF_8);
-        if (code >= 400) throw new HttpErr(code, s.length() > 300 ? s.substring(0, 300) : s);
-        return s;
+        if (code >= 400) {
+            String s = new String(bo.toByteArray(), StandardCharsets.UTF_8);
+            throw new HttpErr(code, s.length() > 300 ? s.substring(0, 300) : s);
+        }
+        return bo.toByteArray();
     }
 
     static final String API = "https://www.googleapis.com/drive/v3/files";
@@ -339,15 +361,16 @@ public class MainActivity extends Activity {
     }
 
     JSONObject gPut(String token, String folder, String name, byte[] data) throws Exception {
+        String mime = name.endsWith(".gz") ? "application/gzip" : "application/json";
         JSONArray a = gFind(token, "name='" + name.replace("'", "\\'") + "' and '" + folder + "' in parents and trashed=false", null);
         if (a != null && a.length() > 0) {
             String id = a.getJSONObject(0).getString("id");
-            return new JSONObject(http("PATCH", UP + "/" + id + "?uploadType=media&fields=id,modifiedTime,size", token, "application/json", data));
+            return new JSONObject(http("PATCH", UP + "/" + id + "?uploadType=media&fields=id,modifiedTime,size", token, mime, data));
         }
         String bd = "pkb" + System.currentTimeMillis();
-        JSONObject meta = new JSONObject().put("name", name).put("mimeType", "application/json").put("parents", new JSONArray().put(folder));
+        JSONObject meta = new JSONObject().put("name", name).put("mimeType", mime).put("parents", new JSONArray().put(folder));
         ByteArrayOutputStream bo = new ByteArrayOutputStream();
-        bo.write(("--" + bd + "\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n" + meta + "\r\n--" + bd + "\r\nContent-Type: application/json\r\n\r\n").getBytes(StandardCharsets.UTF_8));
+        bo.write(("--" + bd + "\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n" + meta + "\r\n--" + bd + "\r\nContent-Type: " + mime + "\r\n\r\n").getBytes(StandardCharsets.UTF_8));
         bo.write(data);
         bo.write(("\r\n--" + bd + "--").getBytes(StandardCharsets.UTF_8));
         return new JSONObject(http("POST", UP + "?uploadType=multipart&fields=id,modifiedTime,size", token, "multipart/related; boundary=" + bd, bo.toByteArray()));
@@ -561,7 +584,7 @@ public class MainActivity extends Activity {
                 }
                 gFolder(token);
                 gp().edit().putBoolean("signed", true).putString("email", email).apply();
-                JSONArray f = gFind(token, "name='" + GMAIN + "' and '" + gFolder(token) + "' in parents and trashed=false", null);
+                JSONArray f = gFind(token, qMain(gFolder(token)), "modifiedTime desc");
                 JSONObject r = new JSONObject().put("email", email);
                 if (f != null && f.length() > 0) r.put("cloud", f.getJSONObject(0));
                 return r.toString();
@@ -579,10 +602,11 @@ public class MainActivity extends Activity {
         public void gSync2(final String json, final boolean auto, final boolean force) {
             if (!gp().getBoolean("signed", false)) { gDone(auto ? "autosync" : "sync", false, "nosignin"); return; }
             gRun(!auto, auto ? "autosync" : "sync", token -> {
-                byte[] data = json.getBytes(StandardCharsets.UTF_8);
+                byte[] raw = json.getBytes(StandardCharsets.UTF_8);
+                byte[] data = gzip(raw);
                 String folder = gFolder(token);
+                JSONArray cur = gFind(token, qMain(folder), "modifiedTime desc");
                 if (!force) {
-                    JSONArray cur = gFind(token, "name='" + GMAIN + "' and '" + folder + "' in parents and trashed=false", null);
                     if (cur != null && cur.length() > 0) {
                         JSONObject c0 = cur.getJSONObject(0);
                         String mod = c0.optString("modifiedTime", "");
@@ -592,17 +616,24 @@ public class MainActivity extends Activity {
                             throw new Exception("conflict|" + mod + "|" + c0.optString("size", "0"));
                     }
                 }
-                JSONObject main = gPut(token, folder, GMAIN, data);
+                JSONObject main = gPut(token, folder, GMAINZ, data);
                 gp().edit().putString("gmod", main.optString("modifiedTime", "")).apply();
+                // the old plain main file is now out of date: move it to Drive's bin (kept 30 days)
+                for (int i = 0; cur != null && i < cur.length(); i++) {
+                    JSONObject o = cur.getJSONObject(i);
+                    if (GMAIN.equals(o.optString("name"))) {
+                        try { http("PATCH", API + "/" + o.getString("id"), token, "application/json; charset=UTF-8", "{\"trashed\":true}".getBytes(StandardCharsets.UTF_8)); } catch (Exception ignored) { }
+                    }
+                }
                 String day = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
-                gPut(token, folder, "Pasal Khata backup " + day + ".json", data);
+                gPut(token, folder, "Pasal Khata backup " + day + ".json.gz", data);
                 try {
                     JSONArray old = gFind(token, "name contains 'Pasal Khata backup 2' and '" + folder + "' in parents and trashed=false", "name desc");
                     for (int i = 10; old != null && i < old.length(); i++)
                         http("DELETE", API + "/" + old.getJSONObject(i).getString("id"), token, null, null);
                 } catch (Exception ignored) {
                 }
-                gp().edit().putLong("at", System.currentTimeMillis()).putLong("size", data.length).apply();
+                gp().edit().putLong("at", System.currentTimeMillis()).putLong("size", data.length).putLong("raw", raw.length).apply();
                 return main.toString();
             });
         }
@@ -611,11 +642,11 @@ public class MainActivity extends Activity {
         public void gRestore() {
             gRun(true, "restore", token -> {
                 String folder = gFolder(token);
-                JSONArray f = gFind(token, "name='" + GMAIN + "' and '" + folder + "' in parents and trashed=false", null);
+                JSONArray f = gFind(token, qMain(folder), "modifiedTime desc");
                 if (f == null || f.length() == 0) throw new Exception("nofile");
                 gp().edit().putString("gpend", f.getJSONObject(0).optString("modifiedTime", "")).apply();
-                String body = http("GET", API + "/" + f.getJSONObject(0).getString("id") + "?alt=media", token, null, null);
-                return Base64.encodeToString(body.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP);
+                byte[] body = httpB("GET", API + "/" + f.getJSONObject(0).getString("id") + "?alt=media", token, null, null);
+                return Base64.encodeToString(body, Base64.NO_WRAP);
             });
         }
 
