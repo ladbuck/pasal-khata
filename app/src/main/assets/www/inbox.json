@@ -2776,5 +2776,326 @@
     }
    ]
   }
+ ],
+ "customers": [
+  {
+   "id": "cust-2026-12-22",
+   "title": "Customer list 22 Dec 2026",
+   "items": [
+    {
+     "n": "Rabin",
+     "fam": [
+      "Prem Dai",
+      "Radha",
+      "Aayusha",
+      "Nikita"
+     ]
+    },
+    {
+     "n": "Sandesh",
+     "fam": [
+      "Norah",
+      "Aama",
+      "Jagriti",
+      "Budi"
+     ]
+    },
+    {
+     "n": "Chandra",
+     "fam": [
+      "Uma",
+      "Pratik",
+      "Prapti"
+     ]
+    },
+    {
+     "n": "Muna",
+     "fam": [
+      "John",
+      "Aamosh",
+      "Sadikshya",
+      "Sajan"
+     ]
+    },
+    {
+     "n": "Saurav",
+     "fam": [
+      "Goma",
+      "Saugat",
+      "Baba"
+     ]
+    },
+    {
+     "n": "Budhi",
+     "fam": [
+      "Bikesh",
+      "Nikesh",
+      "Bina"
+     ]
+    },
+    {
+     "n": "Sarita",
+     "fam": [
+      "Sanu Dai",
+      "Prajwol",
+      "Sanish"
+     ]
+    },
+    {
+     "n": "Lila",
+     "fam": [
+      "Prakash",
+      "Simran",
+      "Sehun"
+     ]
+    },
+    {
+     "n": "Mina Shrestha",
+     "fam": [
+      "Devraj",
+      "Jenisha",
+      "Divyanshi"
+     ]
+    },
+    {
+     "n": "Yuvraj (Jalsort)",
+     "fam": [
+      "Sobin",
+      "Sabina",
+      "Sanjita",
+      "Susila"
+     ]
+    },
+    {
+     "n": "Anuraag",
+     "fam": [
+      "Sunil Dai",
+      "Roza Didi",
+      "Mimi",
+      "Buhari"
+     ]
+    },
+    {
+     "n": "Maya",
+     "fam": [
+      "Xori"
+     ]
+    },
+    {
+     "n": "Karan",
+     "fam": [
+      "Akshya"
+     ]
+    },
+    {
+     "n": "Laxmi",
+     "fam": [
+      "Lakshya"
+     ]
+    },
+    {
+     "n": "Engineer",
+     "fam": [
+      "Xori",
+      "Budi",
+      "Xori 2"
+     ]
+    },
+    {
+     "n": "Aagadi ko Budi",
+     "fam": []
+    },
+    {
+     "n": "Aachyra",
+     "fam": [
+      "Budi",
+      "Bhai"
+     ]
+    },
+    {
+     "n": "Mama",
+     "fam": [
+      "Xora",
+      "Buhari",
+      "Kaamgarnay Bahini"
+     ]
+    },
+    {
+     "n": "Gita Aunty",
+     "fam": [
+      "Buda"
+     ]
+    },
+    {
+     "n": "Basanti",
+     "fam": [
+      "Devendra",
+      "Yudeain"
+     ]
+    },
+    {
+     "n": "Maratha",
+     "fam": [
+      "Budi"
+     ]
+    },
+    {
+     "n": "Ghafadi Uncle",
+     "fam": [
+      "Kaamgarnay"
+     ]
+    },
+    {
+     "n": "Thapa Aunty",
+     "fam": []
+    },
+    {
+     "n": "Army",
+     "fam": [
+      "Budi",
+      "Xora",
+      "Xori"
+     ]
+    },
+    {
+     "n": "Sajid (Father)",
+     "fam": []
+    },
+    {
+     "n": "Sagina",
+     "fam": [
+      "Ram + Krishna",
+      "Unnat"
+     ]
+    },
+    {
+     "n": "Drishti",
+     "fam": [
+      "Didi"
+     ]
+    },
+    {
+     "n": "Aman",
+     "fam": []
+    },
+    {
+     "n": "Parth",
+     "fam": []
+    },
+    {
+     "n": "Aman 2",
+     "fam": []
+    },
+    {
+     "n": "Bipin",
+     "fam": []
+    },
+    {
+     "n": "Bishu",
+     "fam": []
+    },
+    {
+     "n": "Arun",
+     "fam": []
+    },
+    {
+     "n": "Raja",
+     "fam": []
+    },
+    {
+     "n": "Sparash",
+     "fam": []
+    },
+    {
+     "n": "Amir",
+     "fam": []
+    },
+    {
+     "n": "Sumit",
+     "fam": []
+    },
+    {
+     "n": "Bishnu",
+     "fam": []
+    },
+    {
+     "n": "Ruhi",
+     "fam": []
+    },
+    {
+     "n": "Naresh Shrestha",
+     "fam": []
+    },
+    {
+     "n": "Anju",
+     "fam": [
+      "Aama",
+      "Xora",
+      "Xori",
+      "Buda"
+     ]
+    },
+    {
+     "n": "Sumitra",
+     "fam": [
+      "Aayusha"
+     ]
+    },
+    {
+     "n": "Madhu",
+     "fam": []
+    },
+    {
+     "n": "Sita",
+     "fam": []
+    },
+    {
+     "n": "Chandra Gurung",
+     "fam": [
+      "Laxmi Gurung"
+     ]
+    },
+    {
+     "n": "Dr.",
+     "fam": [
+      "Budi",
+      "Xora",
+      "Didi"
+     ]
+    },
+    {
+     "n": "Surendra Rai",
+     "fam": [
+      "Whitehouse"
+     ]
+    },
+    {
+     "n": "Unique",
+     "fam": []
+    },
+    {
+     "n": "Shirish Shrestha",
+     "fam": []
+    },
+    {
+     "n": "Prakash Chandra Thakur",
+     "fam": []
+    },
+    {
+     "n": "Yuvraj",
+     "fam": [
+      "Udi + Aama"
+     ]
+    },
+    {
+     "n": "Bigyan Dahal",
+     "fam": []
+    },
+    {
+     "n": "Ram Chandra",
+     "fam": []
+    }
+   ]
+  }
  ]
 }
